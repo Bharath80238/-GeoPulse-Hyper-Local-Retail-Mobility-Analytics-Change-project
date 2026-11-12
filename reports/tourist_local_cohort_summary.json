@@ -1,0 +1,11 @@
+{
+    "sensors_profiled": 58,
+    "mean_tourist_leisure_index": 26.63,
+    "cohort_distribution": {
+        "Neighborhood Daily-Needs Node": 26,
+        "CBD Commuter-Anchored Precinct": 22,
+        "Balanced Dual-Cohort Flagship": 9,
+        "Destination Tourist & Leisure Hub": 1
+    },
+    "top_tourist_precinct": "Waterfront City"
+}
