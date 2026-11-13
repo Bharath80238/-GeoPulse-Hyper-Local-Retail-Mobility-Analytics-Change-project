@@ -1,0 +1,10 @@
+{
+    "sensors_evaluated": 58,
+    "mean_kiosk_score": 62.91,
+    "tier_counts": {
+        "Tier B: Weekday Impulse Beverage/Coffee Cart": 43,
+        "Tier A: High-Yield Experiential Pop-Up": 8,
+        "Tier C: Seasonal Weekend Market Stall": 7
+    },
+    "top_kiosk_site": "Swa123_T"
+}

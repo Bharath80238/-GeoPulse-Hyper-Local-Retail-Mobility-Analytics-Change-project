@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,primary_corridor,avg_hourly_footfall,dwell_potential_index,white_space_opportunity_index,peak_burst_ratio,popup_kiosk_suitability_score,recommended_popup_tier
+4,Swa123_T,Central Retail Core (Bourke St Mall),Connecting Grid Laneway / Secondary Street,1454.06,64.42,75.89,5.54,77.51,Tier A: High-Yield Experiential Pop-Up
+16,Col270_T,Central Retail Core (Bourke St Mall),Collins Street Luxury Strip,691.59,67.14,68.08,6.71,77.45,Tier A: High-Yield Experiential Pop-Up
+19,LtB210_T,Central Retail Core (Bourke St Mall),Swanston Street Promenade,610.06,68.43,71.53,4.17,77.2,Tier A: High-Yield Experiential Pop-Up
+1,Bou292_T,Central Retail Core (Bourke St Mall),Bourke Street Spine,896.73,67.46,63.37,6.21,74.95,Tier A: High-Yield Experiential Pop-Up
+5,PriNW_T,Flinders Transit Hub (Commuter Spine),Connecting Grid Laneway / Secondary Street,948.07,54.72,76.64,5.84,74.3,Tier A: High-Yield Experiential Pop-Up
+2,Bou283_T,Central Retail Core (Bourke St Mall),Bourke Street Spine,1081.31,67.71,63.06,6.51,74.11,Tier A: High-Yield Experiential Pop-Up
+53,Col254_T,Central Retail Core (Bourke St Mall),Collins Street Luxury Strip,766.85,62.4,68.83,4.13,73.04,Tier A: High-Yield Experiential Pop-Up
+45,Swa148_T,Central Retail Core (Bourke St Mall),Swanston Street Promenade,927.81,61.24,72.57,3.84,72.38,Tier A: High-Yield Experiential Pop-Up
+15,QV_T,Central Retail Core (Bourke St Mall),Connecting Grid Laneway / Secondary Street,700.28,62.03,56.91,5.24,70.49,Tier B: Weekday Impulse Beverage/Coffee Cart
+39,AlfPl_T,Chinatown & East End Dining,Connecting Grid Laneway / Secondary Street,199.47,60.6,56.49,6.59,70.19,Tier B: Weekday Impulse Beverage/Coffee Cart
+3,Swa295_T,Central Retail Core (Bourke St Mall),Connecting Grid Laneway / Secondary Street,1085.88,63.69,60.69,4.2,69.67,Tier B: Weekday Impulse Beverage/Coffee Cart
+49,Eli501_T,Flinders Transit Hub (Commuter Spine),Connecting Grid Laneway / Secondary Street,186.84,68.83,42.04,4.97,68.96,Tier B: Weekday Impulse Beverage/Coffee Cart
+29,AG_T,Chinatown & East End Dining,Connecting Grid Laneway / Secondary Street,444.95,57.09,58.85,6.94,68.88,Tier B: Weekday Impulse Beverage/Coffee Cart
+41,Swa31,Central Retail Core (Bourke St Mall),Swanston Street Promenade,1928.47,55.94,83.8,2.81,68.85,Tier B: Weekday Impulse Beverage/Coffee Cart
+20,LtB170_T,Chinatown & East End Dining,Bourke Street Spine,404.34,68.36,53.51,3.91,68.52,Tier B: Weekday Impulse Beverage/Coffee Cart
+36,Que85_T,Central Retail Core (Bourke St Mall),Connecting Grid Laneway / Secondary Street,332.96,55.31,65.3,4.01,67.73,Tier B: Weekday Impulse Beverage/Coffee Cart
+14,SanBri_T,Southbank Promenade & Waterfront,Southbank Waterfront,326.18,49.48,66.8,12.04,67.57,Tier B: Weekday Impulse Beverage/Coffee Cart
+6,FliS_T,Flinders Transit Hub (Commuter Spine),Flinders Street Transit Strip,1019.91,47.67,70.44,6.01,67.51,Tier B: Weekday Impulse Beverage/Coffee Cart
+22,Eli274_T,Flinders Transit Hub (Commuter Spine),Flinders Street Transit Strip,1804.27,54.65,80.36,2.98,67.48,Tier B: Weekday Impulse Beverage/Coffee Cart
+62,Lat224_T,Flinders Transit Hub (Commuter Spine),Connecting Grid Laneway / Secondary Street,148.19,63.74,60.78,3.21,66.62,Tier B: Weekday Impulse Beverage/Coffee Cart
+52,Eli263_T,Central Retail Core (Bourke St Mall),Elizabeth Street Corridor,452.37,59.66,55.4,4.24,66.57,Tier B: Weekday Impulse Beverage/Coffee Cart
+47,Eli250_T,Central Retail Core (Bourke St Mall),Elizabeth Street Corridor,1004.26,60.02,66.66,3.18,66.49,Tier B: Weekday Impulse Beverage/Coffee Cart
+21,Rus180_T,Central Retail Core (Bourke St Mall),Bourke Street Spine,651.38,64.54,63.8,2.63,65.88,Tier B: Weekday Impulse Beverage/Coffee Cart
+40,Spr201_T,Chinatown & East End Dining,Lonsdale / Chinatown,298.11,57.01,49.95,4.78,65.36,Tier B: Weekday Impulse Beverage/Coffee Cart
+30,Lon189_T,Central Retail Core (Bourke St Mall),Lonsdale / Chinatown,537.36,62.45,64.47,2.69,65.32,Tier B: Weekday Impulse Beverage/Coffee Cart
+26,Eli483_T,Flinders Transit Hub (Commuter Spine),Elizabeth Street Corridor,581.54,65.55,50.85,3.6,65.25,Tier B: Weekday Impulse Beverage/Coffee Cart
+28,VAC_T,Southbank Promenade & Waterfront,Connecting Grid Laneway / Secondary Street,1063.57,53.08,65.37,3.82,65.01,Tier B: Weekday Impulse Beverage/Coffee Cart
+48,QVMQ_T,Flinders Transit Hub (Commuter Spine),Connecting Grid Laneway / Secondary Street,282.2,64.96,37.33,5.24,64.72,Tier B: Weekday Impulse Beverage/Coffee Cart
+37,Lyg260_T,Northern University Corridor,Connecting Grid Laneway / Secondary Street,158.21,66.18,34.21,5.14,63.85,Tier B: Weekday Impulse Beverage/Coffee Cart
+56,Lon364_T,Central Retail Core (Bourke St Mall),Elizabeth Street Corridor,351.14,60.52,54.27,3.47,63.14,Tier B: Weekday Impulse Beverage/Coffee Cart
+35,SouthB_T,Southbank Promenade & Waterfront,Southbank Waterfront,1056.1,56.27,65.86,2.86,62.88,Tier B: Weekday Impulse Beverage/Coffee Cart
+31,Lyg161_T,Northern University Corridor,Connecting Grid Laneway / Secondary Street,255.56,63.95,32.69,5.65,62.01,Tier B: Weekday Impulse Beverage/Coffee Cart
+7,Fed_T,Chinatown & East End Dining,Connecting Grid Laneway / Secondary Street,262.81,53.66,51.75,25.46,61.4,Tier B: Weekday Impulse Beverage/Coffee Cart
+25,MCEC_T,Southbank Promenade & Waterfront,Connecting Grid Laneway / Secondary Street,1066.16,51.9,62.0,3.4,61.11,Tier B: Weekday Impulse Beverage/Coffee Cart
+55,Eli380_T,Flinders Transit Hub (Commuter Spine),Elizabeth Street Corridor,981.4,57.33,62.29,2.53,60.94,Tier B: Weekday Impulse Beverage/Coffee Cart
+11,WatCit_T,Docklands Harbourside Precinct,Connecting Grid Laneway / Secondary Street,117.71,70.26,30.75,62.14,60.65,Tier B: Weekday Impulse Beverage/Coffee Cart
+59,RMIT_T,Flinders Transit Hub (Commuter Spine),Connecting Grid Laneway / Secondary Street,132.67,48.54,49.2,4.82,60.58,Tier B: Weekday Impulse Beverage/Coffee Cart
+58,Bou688_T,Flinders Transit Hub (Commuter Spine),Bourke Street Spine,823.07,45.54,60.31,3.96,59.77,Tier B: Weekday Impulse Beverage/Coffee Cart
+50,Lyg309_T,Northern University Corridor,Connecting Grid Laneway / Secondary Street,282.01,63.06,36.53,4.07,59.58,Tier B: Weekday Impulse Beverage/Coffee Cart
+51,Fra118_T,Flinders Transit Hub (Commuter Spine),Connecting Grid Laneway / Secondary Street,130.63,63.38,46.22,2.92,59.12,Tier B: Weekday Impulse Beverage/Coffee Cart
+42,UM1_T,Northern University Corridor,Swanston Street Promenade,223.82,58.29,32.42,7.33,59.09,Tier B: Weekday Impulse Beverage/Coffee Cart
+27,Vic_T,Flinders Transit Hub (Commuter Spine),Connecting Grid Laneway / Secondary Street,147.14,60.37,40.49,3.63,58.4,Tier B: Weekday Impulse Beverage/Coffee Cart
+46,Pel147_T,Northern University Corridor,Connecting Grid Laneway / Secondary Street,91.29,57.77,31.28,5.32,58.34,Tier B: Weekday Impulse Beverage/Coffee Cart
+23,Col623_T,Flinders Transit Hub (Commuter Spine),Collins Street Luxury Strip,416.91,46.32,51.93,4.33,58.31,Tier B: Weekday Impulse Beverage/Coffee Cart
+12,NewQ_T,Docklands Harbourside Precinct,Connecting Grid Laneway / Secondary Street,198.58,65.15,34.25,52.14,57.92,Tier B: Weekday Impulse Beverage/Coffee Cart
+8,WebBN_T,Southbank Promenade & Waterfront,Connecting Grid Laneway / Secondary Street,88.2,51.76,39.87,11.83,57.89,Tier B: Weekday Impulse Beverage/Coffee Cart
+54,Swa607_T,Northern University Corridor,Swanston Street Promenade,129.36,55.29,34.69,4.64,57.45,Tier B: Weekday Impulse Beverage/Coffee Cart
+61,RMIT14_T,Flinders Transit Hub (Commuter Spine),Connecting Grid Laneway / Secondary Street,444.78,57.45,50.57,2.79,57.31,Tier B: Weekday Impulse Beverage/Coffee Cart
+34,Fli32_T,Chinatown & East End Dining,Flinders Street Transit Strip,138.77,53.35,46.27,3.56,56.6,Tier B: Weekday Impulse Beverage/Coffee Cart
+43,UM2_T,Northern University Corridor,Swanston Street Promenade,117.08,56.03,28.98,4.89,56.55,Tier B: Weekday Impulse Beverage/Coffee Cart
+24,Col620_T,Flinders Transit Hub (Commuter Spine),Collins Street Luxury Strip,1449.22,41.87,55.12,3.88,53.9,Tier B: Weekday Impulse Beverage/Coffee Cart
+44,UM3_T,Northern University Corridor,Swanston Street Promenade,64.84,53.86,27.8,4.04,51.15,Tier C: Seasonal Weekend Market Stall
+9,Col700_T,Flinders Transit Hub (Commuter Spine),Connecting Grid Laneway / Secondary Street,336.07,35.49,51.09,14.14,50.92,Tier C: Seasonal Weekend Market Stall
+17,Col15_T,Chinatown & East End Dining,Collins Street Luxury Strip,457.08,47.21,29.53,7.37,50.56,Tier C: Seasonal Weekend Market Stall
+10,BouHbr_T,Docklands Harbourside Precinct,Connecting Grid Laneway / Secondary Street,215.66,36.82,36.64,6.98,48.11,Tier C: Seasonal Weekend Market Stall
+13,Wil277_T,Flinders Transit Hub (Commuter Spine),Connecting Grid Laneway / Secondary Street,715.36,24.95,58.98,10.5,46.91,Tier C: Seasonal Weekend Market Stall
+18,Col12_T,Chinatown & East End Dining,Collins Street Luxury Strip,370.53,34.95,28.55,8.87,43.29,Tier C: Seasonal Weekend Market Stall
+57,BouBri_T,Flinders Transit Hub (Commuter Spine),Bourke Street Spine,800.31,31.29,52.1,19.97,43.24,Tier C: Seasonal Weekend Market Stall
