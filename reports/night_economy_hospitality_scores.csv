@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,night_volume_share_pct,late_night_share_pct,walkable_evening_vitality_score,night_economy_hospitality_index,projected_evening_revenue_aud,hospitality_tier
+31,Lygon St (West),Northern University Corridor,48.8,21.4,85.5,97.66,615240.82,24/7 Flagship Dining & Late-Night Strip
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),47.0,21.8,87.2,96.97,1360111.97,24/7 Flagship Dining & Late-Night Strip
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),48.0,19.7,78.8,92.88,1563379.37,24/7 Flagship Dining & Late-Night Strip
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,45.9,19.7,78.9,90.94,2101129.13,24/7 Flagship Dining & Late-Night Strip
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),43.8,19.5,77.8,88.29,1541936.86,24/7 Flagship Dining & Late-Night Strip
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),38.5,16.4,65.6,75.94,340943.89,24/7 Flagship Dining & Late-Night Strip
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),37.7,15.3,61.1,72.47,1928152.99,24/7 Flagship Dining & Late-Night Strip
+37,Lygon St (East),Northern University Corridor,39.6,14.2,56.9,71.76,354705.02,24/7 Flagship Dining & Late-Night Strip
+3,Melbourne Central,Central Retail Core (Bourke St Mall),36.5,14.7,58.7,69.89,7764890.33,Active Evening Hospitality Corridor
+14,Sandridge Bridge,Southbank Promenade & Waterfront,32.6,15.0,59.9,66.91,555114.24,Active Evening Hospitality Corridor
+12,New Quay,Docklands Harbourside Precinct,35.6,13.8,55.1,66.88,398647.35,Active Evening Hospitality Corridor
+50,Faraday St-Lygon St (West),Northern University Corridor,37.1,12.1,48.3,64.22,517092.96,Active Evening Hospitality Corridor
+7,Birrarung Marr,Chinatown & East End Dining,35.3,12.4,49.7,63.35,983612.29,Active Evening Hospitality Corridor
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),30.0,14.4,57.7,63.12,336589.91,Active Evening Hospitality Corridor
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),32.9,13.2,53.0,63.05,760278.55,Active Evening Hospitality Corridor
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),30.3,13.1,52.2,60.11,1544208.29,Active Evening Hospitality Corridor
+36,Queen St (West),Central Retail Core (Bourke St Mall),29.0,13.5,54.1,60.01,501523.47,Active Evening Hospitality Corridor
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),31.6,12.4,49.6,59.78,3013931.21,Active Evening Hospitality Corridor
+35,Southbank,Southbank Promenade & Waterfront,32.4,11.8,47.1,59.04,1854989.82,Active Evening Hospitality Corridor
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),31.9,11.8,47.3,58.69,1543926.43,Active Evening Hospitality Corridor
+54,Lincoln-Swanston(West),Northern University Corridor,30.6,11.8,47.3,57.45,220975.06,Active Evening Hospitality Corridor
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),29.0,11.4,45.7,54.97,225066.13,Active Evening Hospitality Corridor
+11,Waterfront City,Docklands Harbourside Precinct,29.8,11.1,44.4,54.95,192117.64,Active Evening Hospitality Corridor
+15,State Library,Central Retail Core (Bourke St Mall),29.7,11.1,44.4,54.85,1069158.27,Active Evening Hospitality Corridor
+4,Town Hall (West),Central Retail Core (Bourke St Mall),27.7,11.7,46.8,54.39,7943865.33,Active Evening Hospitality Corridor
+61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),30.3,10.4,41.8,53.86,680399.71,Active Evening Hospitality Corridor
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),27.3,11.6,46.3,53.72,1433955.42,Active Evening Hospitality Corridor
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),29.0,10.7,42.7,53.17,11171655.6,Active Evening Hospitality Corridor
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),29.4,10.2,40.8,52.41,541240.3,Active Evening Hospitality Corridor
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),27.1,10.9,43.5,51.84,836292.78,Active Evening Hospitality Corridor
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,29.1,9.9,39.6,51.4,661022.92,Active Evening Hospitality Corridor
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),28.6,9.4,37.5,49.67,5612554.95,Active Evening Hospitality Corridor
+34,Flinders St-Spark La,Chinatown & East End Dining,27.1,9.8,39.4,49.38,215687.21,Active Evening Hospitality Corridor
+28,The Arts Centre,Southbank Promenade & Waterfront,26.8,9.9,39.7,49.28,1543382.23,Active Evening Hospitality Corridor
+42,Grattan St-Swanston St (West),Northern University Corridor,25.4,10.2,40.8,48.61,318702.78,Active Evening Hospitality Corridor
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),26.1,9.5,38.1,47.66,228874.04,Early-Evening After-Work Trade
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,26.6,9.2,36.9,47.41,1534432.73,Early-Evening After-Work Trade
+44,Tin Alley-Swanston St (West),Northern University Corridor,24.9,7.9,31.6,42.61,87373.9,Early-Evening After-Work Trade
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),24.3,8.0,32.1,42.34,353217.12,Early-Evening After-Work Trade
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),23.4,8.3,33.2,42.15,982357.37,Early-Evening After-Work Trade
+10,Victoria Point,Docklands Harbourside Precinct,22.1,8.0,32.1,40.26,263391.99,Early-Evening After-Work Trade
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,21.3,8.1,32.4,39.67,316000.88,Early-Evening After-Work Trade
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),22.6,7.4,29.6,39.23,1692443.53,Early-Evening After-Work Trade
+46,Pelham St (S),Northern University Corridor,22.4,7.3,29.2,38.8,111627.43,Early-Evening After-Work Trade
+8,Webb Bridge,Southbank Promenade & Waterfront,21.1,7.1,28.5,37.15,106449.04,Early-Evening After-Work Trade
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),18.4,6.9,27.4,33.92,719868.68,Early-Evening After-Work Trade
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),18.6,6.2,25.0,32.67,382703.61,Early-Evening After-Work Trade
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),18.1,6.2,24.9,32.13,832092.15,Early-Evening After-Work Trade
+43,Monash Rd-Swanston St (West),Northern University Corridor,19.2,5.7,22.7,31.86,122891.83,Early-Evening After-Work Trade
+17,Collins Place (South),Chinatown & East End Dining,17.1,6.5,25.9,31.79,374636.45,Early-Evening After-Work Trade
+53,Collins St (North),Central Retail Core (Bourke St Mall),18.0,5.6,22.3,30.48,708471.62,Early-Evening After-Work Trade
+39,Alfred Place,Chinatown & East End Dining,16.9,5.8,23.1,29.91,187765.78,Early-Evening After-Work Trade
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),15.8,5.7,22.9,28.75,880866.63,Early-Evening After-Work Trade
+18,Collins Place (North),Chinatown & East End Dining,16.0,5.5,21.8,28.28,290317.19,Early-Evening After-Work Trade
+16,Australia on Collins,Central Retail Core (Bourke St Mall),14.4,6.0,23.8,27.96,505771.6,Daytime-Only Precinct
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),14.1,4.5,18.2,24.32,273120.3,Daytime-Only Precinct
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),13.3,3.8,15.1,21.69,461104.27,Daytime-Only Precinct
+59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),17.8,0.7,5.0,19.91,137019.51,Daytime-Only Precinct
