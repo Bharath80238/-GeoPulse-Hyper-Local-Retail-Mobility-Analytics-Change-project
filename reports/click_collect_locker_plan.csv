@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,bopis_suitability_score,rent_per_sqm_aud,locker_deployment_score,projected_daily_parcel_handovers,recommended_locker_bank
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),75.49,4643.24,56.85,139,Standard 48-Compartment Transit Wall
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),65.77,7034.71,55.48,193,Standard 48-Compartment Transit Wall
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),50.23,3635.09,54.67,113,Standard 48-Compartment Transit Wall
+18,Collins Place (North),Chinatown & East End Dining,64.24,2025.09,52.76,67,Standard 48-Compartment Transit Wall
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),58.56,6482.0,52.68,166,Standard 48-Compartment Transit Wall
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),58.83,5687.94,52.36,170,Standard 48-Compartment Transit Wall
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),46.35,3229.75,51.8,94,Compact 24-Compartment Storefront Kiosk
+14,Sandridge Bridge,Southbank Promenade & Waterfront,52.84,1900.45,51.79,58,Compact 24-Compartment Storefront Kiosk
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),57.96,12773.78,51.56,315,Compact 24-Compartment Storefront Kiosk
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),46.18,1284.87,51.04,26,Compact 24-Compartment Storefront Kiosk
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),47.28,3929.02,50.75,112,Compact 24-Compartment Storefront Kiosk
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),52.9,3094.92,50.51,77,Compact 24-Compartment Storefront Kiosk
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),52.35,2054.64,49.82,60,Compact 24-Compartment Storefront Kiosk
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),62.22,5239.73,49.77,135,Compact 24-Compartment Storefront Kiosk
+59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),54.66,1116.86,49.61,25,Compact 24-Compartment Storefront Kiosk
+35,Southbank,Southbank Promenade & Waterfront,53.5,6389.82,49.51,177,Compact 24-Compartment Storefront Kiosk
+36,Queen St (West),Central Retail Core (Bourke St Mall),51.32,1930.12,49.13,55,Compact 24-Compartment Storefront Kiosk
+10,Victoria Point,Docklands Harbourside Precinct,54.41,1729.2,48.9,36,Compact 24-Compartment Storefront Kiosk
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),49.26,6849.73,48.82,162,Compact 24-Compartment Storefront Kiosk
+53,Collins St (North),Central Retail Core (Bourke St Mall),60.42,5271.37,48.38,126,Compact 24-Compartment Storefront Kiosk
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),60.37,2810.41,48.06,55,Compact 24-Compartment Storefront Kiosk
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,48.85,2535.22,46.58,70,Compact 24-Compartment Storefront Kiosk
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,40.29,7152.54,46.23,63,Compact 24-Compartment Storefront Kiosk
+15,State Library,Central Retail Core (Bourke St Mall),49.76,4821.24,46.21,111,Compact 24-Compartment Storefront Kiosk
+7,Birrarung Marr,Chinatown & East End Dining,46.04,4353.81,46.18,41,Compact 24-Compartment Storefront Kiosk
+17,Collins Place (South),Chinatown & East End Dining,54.67,2934.18,45.23,71,Compact 24-Compartment Storefront Kiosk
+39,Alfred Place,Chinatown & East End Dining,51.91,1612.0,45.19,30,Compact 24-Compartment Storefront Kiosk
+16,Australia on Collins,Central Retail Core (Bourke St Mall),57.5,4703.98,45.07,107,Compact 24-Compartment Storefront Kiosk
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),52.87,2755.64,44.77,63,Compact 24-Compartment Storefront Kiosk
+34,Flinders St-Spark La,Chinatown & East End Dining,43.43,1154.76,44.69,25,Compact 24-Compartment Storefront Kiosk
+8,Webb Bridge,Southbank Promenade & Waterfront,41.66,731.97,43.62,25,Compact 24-Compartment Storefront Kiosk
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),51.31,10029.49,43.53,213,Compact 24-Compartment Storefront Kiosk
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),52.97,6156.96,43.19,133,Compact 24-Compartment Storefront Kiosk
+61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),43.57,3007.42,43.0,65,Compact 24-Compartment Storefront Kiosk
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),48.77,5622.47,42.7,119,Compact 24-Compartment Storefront Kiosk
+44,Tin Alley-Swanston St (West),Northern University Corridor,34.92,509.12,42.42,25,Compact 24-Compartment Storefront Kiosk
+28,The Arts Centre,Southbank Promenade & Waterfront,46.07,6427.33,42.17,152,Compact 24-Compartment Storefront Kiosk
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),38.57,1126.02,41.87,25,Compact 24-Compartment Storefront Kiosk
+3,Melbourne Central,Central Retail Core (Bourke St Mall),40.51,35614.41,41.82,155,Compact 24-Compartment Storefront Kiosk
+54,Lincoln-Swanston(West),Northern University Corridor,36.05,1047.75,40.93,25,Compact 24-Compartment Storefront Kiosk
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),51.1,7466.66,40.77,151,Compact 24-Compartment Storefront Kiosk
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),43.53,32853.21,40.49,138,Compact 24-Compartment Storefront Kiosk
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),42.99,64491.55,40.21,263,Compact 24-Compartment Storefront Kiosk
+31,Lygon St (West),Northern University Corridor,24.94,1407.08,39.1,34,Compact 24-Compartment Storefront Kiosk
+4,Town Hall (West),Central Retail Core (Bourke St Mall),41.59,48010.4,38.78,193,Compact 24-Compartment Storefront Kiosk
+46,Pelham St (S),Northern University Corridor,35.1,723.03,38.78,25,Compact 24-Compartment Storefront Kiosk
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,40.53,1655.77,38.6,39,Compact 24-Compartment Storefront Kiosk
+37,Lygon St (East),Northern University Corridor,27.29,1299.59,37.21,25,Compact 24-Compartment Storefront Kiosk
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),36.89,3444.14,36.81,73,Compact 24-Compartment Storefront Kiosk
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,38.06,6438.11,36.71,132,Compact 24-Compartment Storefront Kiosk
+43,Monash Rd-Swanston St (West),Northern University Corridor,33.94,928.66,35.06,25,Compact 24-Compartment Storefront Kiosk
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),31.84,1272.31,35.04,25,Compact 24-Compartment Storefront Kiosk
+50,Faraday St-Lygon St (West),Northern University Corridor,26.35,1555.56,35.0,34,Compact 24-Compartment Storefront Kiosk
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),29.74,1627.85,34.4,25,Compact 24-Compartment Storefront Kiosk
+12,New Quay,Docklands Harbourside Precinct,25.37,1624.7,33.55,25,Over-the-Counter Pickup Only
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),31.01,1622.29,32.94,32,Over-the-Counter Pickup Only
+42,Grattan St-Swanston St (West),Northern University Corridor,29.22,1820.49,31.83,25,Over-the-Counter Pickup Only
+11,Waterfront City,Docklands Harbourside Precinct,20.1,935.38,28.48,25,Over-the-Counter Pickup Only

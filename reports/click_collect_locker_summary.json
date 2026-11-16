@@ -1,0 +1,10 @@
+{
+    "locations_modeled": 58,
+    "total_projected_daily_parcels": 5168,
+    "bank_distribution": {
+        "Compact 24-Compartment Storefront Kiosk": 48,
+        "Standard 48-Compartment Transit Wall": 6,
+        "Over-the-Counter Pickup Only": 4
+    },
+    "top_locker_node": "Flagstaff Station"
+}
