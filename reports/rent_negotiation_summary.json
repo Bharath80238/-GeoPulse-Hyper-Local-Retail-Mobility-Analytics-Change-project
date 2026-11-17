@@ -1,0 +1,10 @@
+{
+    "leases_evaluated": 58,
+    "mean_tenant_leverage_index": 30.94,
+    "posture_counts": {
+        "Landlord Market: Expect Competition for Leasehold": 43,
+        "Trophy Site: Landlord Premium": 14,
+        "Balanced Negotiation: Target Escalation Clause Cap": 1
+    },
+    "highest_tenant_leverage_site": "Bourke Street Mall (North)"
+}

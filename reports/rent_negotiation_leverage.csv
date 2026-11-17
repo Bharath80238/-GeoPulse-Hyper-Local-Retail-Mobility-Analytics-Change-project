@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,mean_overlap_cri,rain_vulnerability_pct,sustainable_rent_to_gmv_ratio,tenant_negotiation_leverage_index,negotiation_posture
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),28.68,33.0,0.12,46.76,Balanced Negotiation: Target Escalation Clause Cap
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),33.62,34.0,0.12,44.03,Landlord Market: Expect Competition for Leasehold
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),27.77,30.0,0.1,42.8,Landlord Market: Expect Competition for Leasehold
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),31.5,31.0,0.12,42.53,Landlord Market: Expect Competition for Leasehold
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),26.3,36.0,0.1,41.83,Landlord Market: Expect Competition for Leasehold
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),23.57,42.0,0.1,41.71,Landlord Market: Expect Competition for Leasehold
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),24.69,36.0,0.12,39.91,Landlord Market: Expect Competition for Leasehold
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),28.4,33.0,0.1,39.43,Landlord Market: Expect Competition for Leasehold
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),19.75,34.0,0.12,39.19,Landlord Market: Expect Competition for Leasehold
+14,Sandridge Bridge,Southbank Promenade & Waterfront,15.26,52.0,0.1,38.87,Landlord Market: Expect Competition for Leasehold
+18,Collins Place (North),Chinatown & East End Dining,38.92,35.0,0.1,38.46,Landlord Market: Expect Competition for Leasehold
+35,Southbank,Southbank Promenade & Waterfront,24.61,37.0,0.1,37.52,Landlord Market: Expect Competition for Leasehold
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),18.69,35.0,0.13,37.36,Landlord Market: Expect Competition for Leasehold
+53,Collins St (North),Central Retail Core (Bourke St Mall),38.36,26.0,0.12,36.76,Landlord Market: Expect Competition for Leasehold
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),21.68,35.0,0.12,36.51,Landlord Market: Expect Competition for Leasehold
+16,Australia on Collins,Central Retail Core (Bourke St Mall),35.53,27.0,0.12,36.14,Landlord Market: Expect Competition for Leasehold
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,26.02,36.0,0.14,35.11,Landlord Market: Expect Competition for Leasehold
+15,State Library,Central Retail Core (Bourke St Mall),25.18,26.0,0.12,35.03,Landlord Market: Expect Competition for Leasehold
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),28.05,31.0,0.15,34.97,Landlord Market: Expect Competition for Leasehold
+4,Town Hall (West),Central Retail Core (Bourke St Mall),31.7,26.0,0.15,34.76,Landlord Market: Expect Competition for Leasehold
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),26.03,36.0,0.1,34.71,Landlord Market: Expect Competition for Leasehold
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),22.43,32.0,0.1,34.69,Landlord Market: Expect Competition for Leasehold
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),24.13,35.0,0.15,34.41,Landlord Market: Expect Competition for Leasehold
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),17.16,45.0,0.12,33.97,Landlord Market: Expect Competition for Leasehold
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),24.0,27.0,0.1,33.55,Landlord Market: Expect Competition for Leasehold
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),23.75,32.0,0.13,33.49,Landlord Market: Expect Competition for Leasehold
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,22.21,34.0,0.1,33.09,Landlord Market: Expect Competition for Leasehold
+17,Collins Place (South),Chinatown & East End Dining,38.03,28.0,0.12,32.31,Landlord Market: Expect Competition for Leasehold
+61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),21.69,35.0,0.12,32.31,Landlord Market: Expect Competition for Leasehold
+11,Waterfront City,Docklands Harbourside Precinct,16.62,47.0,0.13,31.63,Landlord Market: Expect Competition for Leasehold
+12,New Quay,Docklands Harbourside Precinct,16.62,46.0,0.13,30.98,Landlord Market: Expect Competition for Leasehold
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),28.37,32.0,0.12,30.57,Landlord Market: Expect Competition for Leasehold
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),22.38,30.0,0.13,30.17,Landlord Market: Expect Competition for Leasehold
+28,The Arts Centre,Southbank Promenade & Waterfront,21.63,34.0,0.1,30.03,Landlord Market: Expect Competition for Leasehold
+31,Lygon St (West),Northern University Corridor,28.46,31.0,0.1,29.76,Landlord Market: Expect Competition for Leasehold
+39,Alfred Place,Chinatown & East End Dining,15.36,36.0,0.13,29.51,Landlord Market: Expect Competition for Leasehold
+3,Melbourne Central,Central Retail Core (Bourke St Mall),23.69,16.0,0.15,28.86,Landlord Market: Expect Competition for Leasehold
+59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),19.06,28.0,0.13,28.78,Landlord Market: Expect Competition for Leasehold
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),26.7,30.0,0.12,28.51,Landlord Market: Expect Competition for Leasehold
+43,Monash Rd-Swanston St (West),Northern University Corridor,25.5,31.0,0.13,28.02,Landlord Market: Expect Competition for Leasehold
+46,Pelham St (S),Northern University Corridor,19.93,37.0,0.13,28.02,Landlord Market: Expect Competition for Leasehold
+37,Lygon St (East),Northern University Corridor,26.44,32.0,0.13,27.7,Landlord Market: Expect Competition for Leasehold
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),21.17,32.0,0.12,27.33,Landlord Market: Expect Competition for Leasehold
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),20.91,32.0,0.13,26.61,Landlord Market: Expect Competition for Leasehold
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),28.66,16.0,0.12,24.5,Trophy Site: Landlord Premium
+44,Tin Alley-Swanston St (West),Northern University Corridor,21.59,30.0,0.13,24.22,Trophy Site: Landlord Premium
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),15.51,31.0,0.13,23.53,Trophy Site: Landlord Premium
+7,Birrarung Marr,Chinatown & East End Dining,13.84,35.0,0.14,23.38,Trophy Site: Landlord Premium
+42,Grattan St-Swanston St (West),Northern University Corridor,20.75,27.0,0.13,23.29,Trophy Site: Landlord Premium
+54,Lincoln-Swanston(West),Northern University Corridor,22.19,28.0,0.13,23.19,Trophy Site: Landlord Premium
+50,Faraday St-Lygon St (West),Northern University Corridor,14.09,30.0,0.1,22.64,Trophy Site: Landlord Premium
+34,Flinders St-Spark La,Chinatown & East End Dining,19.02,28.0,0.13,21.76,Trophy Site: Landlord Premium
+8,Webb Bridge,Southbank Promenade & Waterfront,0.0,43.0,0.13,20.15,Trophy Site: Landlord Premium
+10,Victoria Point,Docklands Harbourside Precinct,11.46,27.0,0.13,16.31,Trophy Site: Landlord Premium
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),0.0,34.0,0.12,14.9,Trophy Site: Landlord Premium
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,0.0,30.0,0.1,13.5,Trophy Site: Landlord Premium
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,0.0,29.0,0.1,12.85,Trophy Site: Landlord Premium
+36,Queen St (West),Central Retail Core (Bourke St Mall),0.0,27.0,0.1,11.55,Trophy Site: Landlord Premium
