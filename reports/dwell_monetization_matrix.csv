@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,corridor_velocity_classification,dwell_potential_index,storefront_visibility_index,dwell_capture_efficiency_score,monthly_paying_customers,revenue_per_1k_pedestrians_aud,dwell_monetization_tier
+2,Bou283_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),67.71,100.0,82.24,25140,788.7,High-Conversion Browse & Anchor Zone
+4,Swa123_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),64.42,100.0,80.43,11534,3017.01,High-Conversion Browse & Anchor Zone
+3,Swa295_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),63.69,100.0,80.03,8556,2996.86,High-Conversion Browse & Anchor Zone
+1,Bou292_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),67.46,93.41,79.14,20730,784.22,High-Conversion Browse & Anchor Zone
+45,Swa148_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),61.24,100.0,78.68,21824,797.96,High-Conversion Browse & Anchor Zone
+47,Eli250_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),60.02,100.0,78.01,7892,2989.2,High-Conversion Browse & Anchor Zone
+21,Rus180_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),64.54,91.6,76.72,18709,826.74,High-Conversion Browse & Anchor Zone
+55,Eli380_T,Flinders Transit Hub (Commuter Spine),Balanced Commercial Arterial (General Retail),57.33,100.0,76.53,23063,797.19,High-Conversion Browse & Anchor Zone
+19,LtB210_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),68.43,85.79,76.24,17309,816.69,High-Conversion Browse & Anchor Zone
+35,SouthB_T,Southbank Promenade & Waterfront,Balanced Commercial Arterial (General Retail),56.27,100.0,75.95,30427,829.28,High-Conversion Browse & Anchor Zone
+41,Swa31,Central Retail Core (Bourke St Mall),Balanced Commercial Arterial (General Retail),55.94,100.0,75.77,15493,3055.72,High-Conversion Browse & Anchor Zone
+22,Eli274_T,Flinders Transit Hub (Commuter Spine),Balanced Commercial Arterial (General Retail),54.65,100.0,75.06,43009,808.63,High-Conversion Browse & Anchor Zone
+5,PriNW_T,Flinders Transit Hub (Commuter Spine),Balanced Commercial Arterial (General Retail),54.72,98.76,74.54,27085,822.3,High-Conversion Browse & Anchor Zone
+28,VAC_T,Southbank Promenade & Waterfront,Balanced Commercial Arterial (General Retail),53.08,100.0,74.19,30606,828.28,High-Conversion Browse & Anchor Zone
+25,MCEC_T,Southbank Promenade & Waterfront,Balanced Commercial Arterial (General Retail),51.9,100.0,73.55,30657,827.66,High-Conversion Browse & Anchor Zone
+26,Eli483_T,Flinders Transit Hub (Commuter Spine),High-Dwell Retail Promenade (Experiential / Luxury / Dining),65.55,81.78,72.85,16400,811.74,High-Conversion Browse & Anchor Zone
+6,FliS_T,Flinders Transit Hub (Commuter Spine),Balanced Commercial Arterial (General Retail),47.67,100.0,71.22,23685,787.81,High-Conversion Browse & Anchor Zone
+53,Col254_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),62.4,79.88,70.27,17748,785.13,High-Conversion Browse & Anchor Zone
+58,Bou688_T,Flinders Transit Hub (Commuter Spine),High-Velocity Transit Conduit (QSR / Express Grab-and-Go),45.54,100.0,70.05,18930,780.23,High-Conversion Browse & Anchor Zone
+16,Col270_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),67.14,72.04,69.35,15838,776.87,Moderate Window-Shopping & Cafe Capture
+24,Col620_T,Flinders Transit Hub (Commuter Spine),High-Velocity Transit Conduit (QSR / Express Grab-and-Go),41.87,100.0,68.03,33769,790.46,Moderate Window-Shopping & Cafe Capture
+15,QV_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),62.03,72.95,66.94,16233,786.36,Moderate Window-Shopping & Cafe Capture
+20,LtB170_T,Chinatown & East End Dining,High-Dwell Retail Promenade (Experiential / Luxury / Dining),68.36,56.86,63.19,5008,1731.83,Moderate Window-Shopping & Cafe Capture
+52,Eli263_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),59.66,63.61,61.44,10420,781.44,Moderate Window-Shopping & Cafe Capture
+29,AG_T,Chinatown & East End Dining,Balanced Commercial Arterial (General Retail),57.09,62.57,59.56,12072,780.95,Moderate Window-Shopping & Cafe Capture
+30,Lon189_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),62.45,55.97,59.53,15379,823.8,Moderate Window-Shopping & Cafe Capture
+56,Lon364_T,Central Retail Core (Bourke St Mall),High-Dwell Retail Promenade (Experiential / Luxury / Dining),60.52,49.38,55.51,9783,801.99,Moderate Window-Shopping & Cafe Capture
+57,BouBri_T,Flinders Transit Hub (Commuter Spine),High-Velocity Transit Conduit (QSR / Express Grab-and-Go),31.29,83.37,54.73,17642,747.8,Moderate Window-Shopping & Cafe Capture
+48,QVMQ_T,Flinders Transit Hub (Commuter Spine),Low-Velocity Neighborhood Stroll (Boutique / Niche Services),64.96,39.68,53.58,7725,787.93,Moderate Window-Shopping & Cafe Capture
+50,Lyg309_T,Northern University Corridor,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),63.06,39.66,52.53,7407,756.03,Moderate Window-Shopping & Cafe Capture
+61,RMIT14_T,Flinders Transit Hub (Commuter Spine),Balanced Commercial Arterial (General Retail),57.45,46.33,52.45,10126,772.31,Moderate Window-Shopping & Cafe Capture
+23,Col623_T,Flinders Transit Hub (Commuter Spine),Balanced Commercial Arterial (General Retail),46.32,58.63,51.86,9278,754.95,Moderate Window-Shopping & Cafe Capture
+40,Spr201_T,Chinatown & East End Dining,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),57.01,41.92,50.22,7884,761.27,Moderate Window-Shopping & Cafe Capture
+49,Eli501_T,Flinders Transit Hub (Commuter Spine),Low-Velocity Neighborhood Stroll (Boutique / Niche Services),68.83,26.27,49.68,1855,918.61,Moderate Window-Shopping & Cafe Capture
+14,SanBri_T,Southbank Promenade & Waterfront,Balanced Commercial Arterial (General Retail),49.48,45.87,47.86,9049,798.58,Quick-Serve Impulse & Convenience Strip
+17,Col15_T,Chinatown & East End Dining,Balanced Commercial Arterial (General Retail),47.21,47.61,47.39,9879,733.21,Quick-Serve Impulse & Convenience Strip
+13,Wil277_T,Flinders Transit Hub (Commuter Spine),High-Velocity Transit Conduit (QSR / Express Grab-and-Go),24.95,74.52,47.26,15633,741.37,Quick-Serve Impulse & Convenience Strip
+31,Lyg161_T,Northern University Corridor,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),63.95,26.62,47.15,6700,754.64,Quick-Serve Impulse & Convenience Strip
+42,UM1_T,Northern University Corridor,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),58.29,31.47,46.22,2074,857.56,Quick-Serve Impulse & Convenience Strip
+36,Que85_T,Central Retail Core (Bourke St Mall),Balanced Commercial Arterial (General Retail),55.31,34.68,46.03,9191,794.53,Quick-Serve Impulse & Convenience Strip
+12,NewQ_T,Docklands Harbourside Precinct,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),65.15,20.69,45.14,1851,862.61,Quick-Serve Impulse & Convenience Strip
+11,WatCit_T,Docklands Harbourside Precinct,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),70.26,12.26,44.16,1065,837.83,Quick-Serve Impulse & Convenience Strip
+37,Lyg260_T,Northern University Corridor,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),66.18,16.48,43.82,1481,866.04,Quick-Serve Impulse & Convenience Strip
+51,Fra118_T,Flinders Transit Hub (Commuter Spine),Low-Velocity Neighborhood Stroll (Boutique / Niche Services),63.38,18.37,43.13,1283,908.84,Quick-Serve Impulse & Convenience Strip
+39,AlfPl_T,Chinatown & East End Dining,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),60.6,20.78,42.68,1837,852.02,Quick-Serve Impulse & Convenience Strip
+27,Vic_T,Flinders Transit Hub (Commuter Spine),Low-Velocity Neighborhood Stroll (Boutique / Niche Services),60.37,20.69,42.51,1449,911.67,Quick-Serve Impulse & Convenience Strip
+62,Lat224_T,Flinders Transit Hub (Commuter Spine),Low-Velocity Neighborhood Stroll (Boutique / Niche Services),63.74,15.44,42.01,1464,914.16,Quick-Serve Impulse & Convenience Strip
+7,Fed_T,Chinatown & East End Dining,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),53.66,27.38,41.83,3048,1621.87,Quick-Serve Impulse & Convenience Strip
+9,Col700_T,Flinders Transit Hub (Commuter Spine),Balanced Commercial Arterial (General Retail),35.49,47.26,40.79,3202,881.7,Quick-Serve Impulse & Convenience Strip
+54,Swa607_T,Northern University Corridor,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),55.29,18.19,38.59,1194,853.91,Quick-Serve Impulse & Convenience Strip
+43,UM2_T,Northern University Corridor,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),56.03,16.46,38.22,1058,836.27,Quick-Serve Impulse & Convenience Strip
+34,Fli32_T,Chinatown & East End Dining,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),53.35,19.51,38.12,1315,877.36,Quick-Serve Impulse & Convenience Strip
+18,Col12_T,Chinatown & East End Dining,Balanced Commercial Arterial (General Retail),34.95,38.6,36.59,9643,749.1,Quick-Serve Impulse & Convenience Strip
+46,Pel147_T,Northern University Corridor,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),57.77,9.51,36.05,823,835.03,Quick-Serve Impulse & Convenience Strip
+44,UM3_T,Northern University Corridor,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),53.86,9.12,33.73,580,827.84,Quick-Serve Impulse & Convenience Strip
+59,RMIT_T,Flinders Transit Hub (Commuter Spine),Low-Velocity Neighborhood Stroll (Boutique / Niche Services),48.54,13.82,32.92,1272,887.55,Quick-Serve Impulse & Convenience Strip
+8,WebBN_T,Southbank Promenade & Waterfront,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),51.76,9.19,32.6,834,875.01,Quick-Serve Impulse & Convenience Strip
+10,BouHbr_T,Docklands Harbourside Precinct,Low-Velocity Neighborhood Stroll (Boutique / Niche Services),36.82,22.46,30.36,1970,845.38,Quick-Serve Impulse & Convenience Strip
