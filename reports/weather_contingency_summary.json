@@ -1,0 +1,11 @@
+{
+    "sites_planned": 58,
+    "mean_wet_day_retention_pct": 69.62,
+    "playbook_counts": {
+        "Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos": 50,
+        "Critical Rain Risk: Pivot to Delivery": 4,
+        "High Resilience: Weatherproof Canopy / Underground Link": 3,
+        "Moderate Buffer: Deploy Rainy-Day Click-Collect Incentives": 1
+    },
+    "most_weather_resilient_site": "Melbourne Central-Elizabeth St (East)"
+}

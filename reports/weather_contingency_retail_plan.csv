@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,exposure_classification,wet_day_footfall_retention_pct,weather_protection_index,weather_contingency_resilience_score,contingency_playbook
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),Covered / Weather Protected Retail,131.0,101.1,100.0,High Resilience: Weatherproof Canopy / Underground Link
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),Covered / Weather Protected Retail,116.0,84.4,93.87,High Resilience: Weatherproof Canopy / Underground Link
+3,Melbourne Central,Central Retail Core (Bourke St Mall),Covered / Weather Protected Retail,116.0,84.4,92.04,High Resilience: Weatherproof Canopy / Underground Link
+59,Building 80 RMIT,Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,71.97,35.6,46.28,Moderate Buffer: Deploy Rainy-Day Click-Collect Incentives
+53,Collins Street (North),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,74.0,37.8,45.25,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+4,Town Hall (West),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,74.0,37.8,45.25,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+15,State Library,Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,74.0,37.8,45.25,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+17,Collins Place (South),Chinatown & East End Dining,Standard Open Street Boulevard,72.0,35.6,45.15,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+34,Flinders St-Spark La,Chinatown & East End Dining,Standard Open Street Boulevard,71.97,35.6,45.14,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+36,Queen St (West),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,73.0,36.7,44.19,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+16,Australia on Collins,Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,73.0,36.7,44.19,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,73.0,36.7,44.19,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,70.0,33.3,44.09,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,69.98,33.3,44.09,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,Standard Open Street Boulevard,71.02,34.4,44.02,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,69.0,32.2,43.03,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+42,Grattan St-Swanston St (West),Northern University Corridor,Standard Open Street Boulevard,73.01,36.7,42.62,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,68.05,31.1,41.98,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,68.0,31.1,41.96,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,67.99,31.1,41.96,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,68.0,31.1,41.96,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,68.0,31.1,41.96,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+54,Lincoln-Swanston (West),Northern University Corridor,Standard Open Street Boulevard,71.95,35.6,41.54,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,69.99,33.3,40.92,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,69.0,32.2,39.86,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,66.0,28.9,39.83,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,65.99,28.9,39.83,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+44,Tin Alley-Swanston St (West),Northern University Corridor,Standard Open Street Boulevard,70.06,33.3,39.38,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+50,Faraday St-Lygon St (West),Northern University Corridor,Standard Open Street Boulevard,70.0,33.3,39.36,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+10,Victoria Point,Docklands Harbourside Precinct,Standard Open Street Boulevard,72.97,36.7,38.85,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+61,RMIT Building 14,Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,65.0,27.8,38.77,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,65.0,27.8,38.77,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,64.98,27.8,38.76,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,Standard Open Street Boulevard,66.01,28.9,38.7,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+43,Monash Rd-Swanston St (West),Northern University Corridor,Standard Open Street Boulevard,69.0,32.2,38.29,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+31,Lygon St (West),Northern University Corridor,Standard Open Street Boulevard,68.97,32.2,38.28,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,66.99,30.0,37.73,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,67.0,30.0,37.73,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),Standard Open Street Boulevard,64.0,26.7,37.7,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,Standard Open Street Boulevard,70.0,33.3,37.68,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+18,Collins Place (North),Chinatown & East End Dining,Standard Open Street Boulevard,64.99,27.8,37.62,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+7,Birrarung Marr,Chinatown & East End Dining,Standard Open Street Boulevard,64.99,27.8,37.62,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+37,Lygon St (East),Northern University Corridor,Standard Open Street Boulevard,68.02,31.1,37.24,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,66.0,28.9,36.67,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+39,Alfred Place,Chinatown & East End Dining,Standard Open Street Boulevard,64.01,26.7,36.57,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,Standard Open Street Boulevard,64.01,26.7,36.57,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,65.0,27.8,35.6,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,64.0,26.7,34.54,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),Standard Open Street Boulevard,63.99,26.7,34.53,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+28,The Arts Centre,Southbank Promenade & Waterfront,Standard Open Street Boulevard,66.0,28.9,33.42,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+46,Pelham St (South),Northern University Corridor,Standard Open Street Boulevard,62.98,25.6,31.9,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+35,Southbank,Southbank Promenade & Waterfront,Standard Open Street Boulevard,63.0,25.6,30.23,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),High Exposure / Open Waterfront,58.0,20.0,30.1,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),High Exposure / Open Waterfront,55.0,16.7,26.9,Exposed Streetscape: Trigger Delivery & Umbrella Flash Promos
+8,Webb Bridge,Southbank Promenade & Waterfront,High Exposure / Open Waterfront,57.03,18.9,21.83,Critical Rain Risk: Pivot to Delivery
+12,New Quay,Docklands Harbourside Precinct,High Exposure / Open Waterfront,53.98,15.6,16.24,Critical Rain Risk: Pivot to Delivery
+11,Waterfront City,Docklands Harbourside Precinct,High Exposure / Open Waterfront,53.02,14.4,15.12,Critical Rain Risk: Pivot to Delivery
+14,Sandridge Bridge,Southbank Promenade & Waterfront,High Exposure / Open Waterfront,48.01,8.9,12.17,Critical Rain Risk: Pivot to Delivery
