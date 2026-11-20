@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,lisa_cluster,local_morans_i,spillover_capture_ratio,anchor_halo_spillover_index,projected_daily_halo_pedestrians,spillover_classification
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),1.334,3.79,100.0,1717,High-Halo Primary Anchor Node
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),1.449,3.55,100.0,1479,High-Halo Primary Anchor Node
+4,Town Hall (West),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),1.13,2.86,100.0,1504,High-Halo Primary Anchor Node
+3,Melbourne Central,Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.399,2.13,100.0,1218,High-Halo Primary Anchor Node
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.24,1.97,100.0,850,High-Halo Primary Anchor Node
+35,Southbank,Southbank Promenade & Waterfront,High-High (Prime Retail Hotspot),0.918,2.08,100.0,928,High-Halo Primary Anchor Node
+28,The Arts Centre,Southbank Promenade & Waterfront,High-High (Prime Retail Hotspot),0.745,2.09,100.0,442,High-Halo Primary Anchor Node
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,High-High (Prime Retail Hotspot),0.836,2.1,100.0,192,High-Halo Primary Anchor Node
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.761,1.82,100.0,1621,High-Halo Primary Anchor Node
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.233,1.28,100.0,956,High-Halo Primary Anchor Node
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),High-Low (Isolated Retail Island),-0.153,1.93,100.0,1082,High-Halo Primary Anchor Node
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.138,1.06,100.0,879,High-Halo Primary Anchor Node
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),0.754,1.86,100.0,1488,High-Halo Primary Anchor Node
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),0.214,2.85,100.0,484,High-Halo Primary Anchor Node
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.858,2.13,100.0,1274,High-Halo Primary Anchor Node
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),0.965,2.0,100.0,1355,High-Halo Primary Anchor Node
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.265,1.2,100.0,1503,High-Halo Primary Anchor Node
+15,State Library,Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.292,1.38,100.0,936,High-Halo Primary Anchor Node
+53,Collins St (North),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.584,1.51,100.0,1719,High-Halo Primary Anchor Node
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.72,1.76,100.0,1567,High-Halo Primary Anchor Node
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),High-Low (Isolated Retail Island),-0.137,1.14,100.0,469,High-Halo Primary Anchor Node
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.038,0.89,100.0,724,High-Halo Primary Anchor Node
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),0.503,1.62,100.0,484,High-Halo Primary Anchor Node
+16,Australia on Collins,Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),0.505,1.36,100.0,1719,High-Halo Primary Anchor Node
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),Low-High (Underperforming Corridor Island),-0.064,0.69,100.0,724,High-Halo Primary Anchor Node
+61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),High-Low (Isolated Retail Island),-0.044,0.87,100.0,412,High-Halo Primary Anchor Node
+14,Sandridge Bridge,Southbank Promenade & Waterfront,Low-High (Underperforming Corridor Island),-0.255,0.64,100.0,432,High-Halo Primary Anchor Node
+36,Queen St (West),Central Retail Core (Bourke St Mall),Low-High (Underperforming Corridor Island),-0.204,0.65,100.0,60,High-Halo Primary Anchor Node
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),Low-Low (Peripheral Coldspot),0.347,0.55,100.0,134,High-Halo Primary Anchor Node
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),Low-Low (Peripheral Coldspot),0.386,0.37,100.0,213,High-Halo Primary Anchor Node
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,Low-High (Underperforming Corridor Island),-0.005,0.79,100.0,432,High-Halo Primary Anchor Node
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),0.032,0.82,100.0,484,High-Halo Primary Anchor Node
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),Low-High (Underperforming Corridor Island),-0.43,0.29,100.0,1059,High-Halo Primary Anchor Node
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,High-High (Prime Retail Hotspot),0.094,0.87,100.0,673,High-Halo Primary Anchor Node
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),Low-Low (Peripheral Coldspot),0.725,0.29,100.0,77,High-Halo Primary Anchor Node
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),Low-Low (Peripheral Coldspot),0.152,0.26,100.0,389,High-Halo Primary Anchor Node
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),0.158,1.57,100.0,205,High-Halo Primary Anchor Node
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),0.059,1.41,100.0,129,High-Halo Primary Anchor Node
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,Low-Low (Peripheral Coldspot),0.001,0.59,100.0,54,High-Halo Primary Anchor Node
+17,Collins Place (South),Chinatown & East End Dining,High-Low (Isolated Retail Island),-0.033,0.9,100.0,210,High-Halo Primary Anchor Node
+59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),Low-High (Underperforming Corridor Island),-0.033,0.26,100.0,538,High-Halo Primary Anchor Node
+50,Faraday St-Lygon St (West),Northern University Corridor,Low-Low (Peripheral Coldspot),0.559,0.55,100.0,84,High-Halo Primary Anchor Node
+31,Lygon St (West),Northern University Corridor,Low-Low (Peripheral Coldspot),0.653,0.5,100.0,115,High-Halo Primary Anchor Node
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),Low-High (Underperforming Corridor Island),-0.054,0.66,100.0,205,High-Halo Primary Anchor Node
+34,Flinders St-Spark La,Chinatown & East End Dining,Low-Low (Peripheral Coldspot),0.287,0.27,100.0,174,High-Halo Primary Anchor Node
+18,Collins Place (North),Chinatown & East End Dining,Low-Low (Peripheral Coldspot),0.008,0.73,100.0,210,High-Halo Primary Anchor Node
+8,Webb Bridge,Southbank Promenade & Waterfront,Low-Low (Peripheral Coldspot),0.884,0.17,100.0,16,High-Halo Primary Anchor Node
+37,Lygon St (East),Northern University Corridor,Low-Low (Peripheral Coldspot),0.94,0.31,100.0,74,High-Halo Primary Anchor Node
+12,New Quay,Docklands Harbourside Precinct,Low-Low (Peripheral Coldspot),1.026,0.39,100.0,36,High-Halo Primary Anchor Node
+7,Birrarung Marr,Chinatown & East End Dining,Low-High (Underperforming Corridor Island),-0.244,0.52,100.0,127,High-Halo Primary Anchor Node
+42,Grattan St-Swanston St (West),Northern University Corridor,Low-Low (Peripheral Coldspot),0.898,0.44,100.0,107,High-Halo Primary Anchor Node
+54,Lincoln-Swanston(West),Northern University Corridor,Low-Low (Peripheral Coldspot),1.108,0.25,100.0,40,High-Halo Primary Anchor Node
+39,Alfred Place,Chinatown & East End Dining,Low-High (Underperforming Corridor Island),-0.404,0.39,100.0,375,High-Halo Primary Anchor Node
+10,Victoria Point,Docklands Harbourside Precinct,Low-Low (Peripheral Coldspot),0.249,0.42,100.0,39,High-Halo Primary Anchor Node
+11,Waterfront City,Docklands Harbourside Precinct,Low-Low (Peripheral Coldspot),1.23,0.23,100.0,21,High-Halo Primary Anchor Node
+43,Monash Rd-Swanston St (West),Northern University Corridor,Low-Low (Peripheral Coldspot),1.714,0.23,100.0,124,High-Halo Primary Anchor Node
+46,Pelham St (S),Northern University Corridor,Low-Low (Peripheral Coldspot),1.706,0.18,100.0,40,High-Halo Primary Anchor Node
+44,Tin Alley-Swanston St (West),Northern University Corridor,Low-Low (Peripheral Coldspot),1.997,0.13,100.0,84,High-Halo Primary Anchor Node
