@@ -1,0 +1,10 @@
+{
+    "corridors_scheduled": 58,
+    "total_daily_patrol_hours": 751.2,
+    "tier_breakdown": {
+        "Standard Periodic Concierge Walkthrough": 43,
+        "Targeted Surge Concierge (Peak Commute & Night)": 14,
+        "Continuous Dual-Marshal Peak & Late Patrol": 1
+    },
+    "highest_urgency_corridor": "Bourke St Bridge"
+}

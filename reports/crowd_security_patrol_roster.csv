@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,recommended_trading_window,congestion_pressure_score,late_night_share_pct,patrol_urgency_index,recommended_daily_patrol_hours,patrol_deployment_tier
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),Standard Business Hours (06:30 AM - 06:30 PM),86.99,6.9,83.11,23.3,Continuous Dual-Marshal Peak & Late Patrol
+12,New Quay,Docklands Harbourside Precinct,Extended Retail Hours (08:00 AM - 09:00 PM),54.08,13.8,67.88,19.0,Targeted Surge Concierge (Peak Commute & Night)
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),Standard Business Hours (06:30 AM - 06:30 PM),65.79,3.8,67.64,18.9,Targeted Surge Concierge (Peak Commute & Night)
+7,Birrarung Marr,Chinatown & East End Dining,Extended Retail Hours (08:00 AM - 09:00 PM),44.95,12.4,61.17,17.1,Targeted Surge Concierge (Peak Commute & Night)
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),Standard Business Hours (06:30 AM - 06:30 PM),53.18,4.5,60.35,16.9,Targeted Surge Concierge (Peak Commute & Night)
+11,Waterfront City,Docklands Harbourside Precinct,Extended Retail Hours (08:00 AM - 09:00 PM),44.41,11.1,59.86,16.8,Targeted Surge Concierge (Peak Commute & Night)
+4,Town Hall (West),Central Retail Core (Bourke St Mall),Extended Retail Hours (08:00 AM - 09:00 PM),40.5,11.7,57.15,16.0,Targeted Surge Concierge (Peak Commute & Night)
+14,Sandridge Bridge,Southbank Promenade & Waterfront,Extended Retail Hours (08:00 AM - 09:00 PM),34.66,15.0,56.74,15.9,Targeted Surge Concierge (Peak Commute & Night)
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),Extended Retail Hours (08:00 AM - 09:00 PM),38.66,11.6,56.67,15.9,Targeted Surge Concierge (Peak Commute & Night)
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),Extended Retail Hours (08:00 AM - 09:00 PM),34.19,13.1,55.02,15.4,Targeted Surge Concierge (Peak Commute & Night)
+31,Lygon St (West),Northern University Corridor,24-Hour Operation / Extended Nighttime License,24.56,21.4,55.01,15.4,Targeted Surge Concierge (Peak Commute & Night)
+10,Victoria Point,Docklands Harbourside Precinct,Standard Business Hours (06:30 AM - 06:30 PM),38.65,8.0,53.96,15.1,Targeted Surge Concierge (Peak Commute & Night)
+18,Collins Place (North),Chinatown & East End Dining,Standard Business Hours (06:30 AM - 06:30 PM),41.52,5.5,53.87,15.1,Targeted Surge Concierge (Peak Commute & Night)
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),Standard Business Hours (06:30 AM - 06:30 PM),38.2,5.7,51.96,14.5,Targeted Surge Concierge (Peak Commute & Night)
+17,Collins Place (South),Chinatown & East End Dining,Standard Business Hours (06:30 AM - 06:30 PM),36.13,6.5,51.28,14.4,Targeted Surge Concierge (Peak Commute & Night)
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),Standard Business Hours (06:30 AM - 06:30 PM),33.59,6.2,49.48,13.9,Standard Periodic Concierge Walkthrough
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,Extended Retail Hours (08:00 AM - 09:00 PM),29.09,9.9,49.46,13.8,Standard Periodic Concierge Walkthrough
+8,Webb Bridge,Southbank Promenade & Waterfront,Standard Business Hours (06:30 AM - 06:30 PM),31.67,7.1,48.96,13.7,Standard Periodic Concierge Walkthrough
+15,State Library,Central Retail Core (Bourke St Mall),Extended Retail Hours (08:00 AM - 09:00 PM),28.82,11.1,48.2,13.5,Standard Periodic Concierge Walkthrough
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),24-Hour Operation / Extended Nighttime License,24.73,19.7,47.62,13.3,Standard Periodic Concierge Walkthrough
+42,Grattan St-Swanston St (West),Northern University Corridor,Standard Business Hours (06:30 AM - 06:30 PM),25.04,10.2,47.17,13.2,Standard Periodic Concierge Walkthrough
+16,Australia on Collins,Central Retail Core (Bourke St Mall),Standard Business Hours (06:30 AM - 06:30 PM),29.86,6.0,47.01,13.2,Standard Periodic Concierge Walkthrough
+37,Lygon St (East),Northern University Corridor,Extended Retail Hours (08:00 AM - 09:00 PM),23.78,14.2,46.98,13.2,Standard Periodic Concierge Walkthrough
+3,Melbourne Central,Central Retail Core (Bourke St Mall),Extended Retail Hours (08:00 AM - 09:00 PM),29.38,14.7,46.88,13.1,Standard Periodic Concierge Walkthrough
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,24-Hour Operation / Extended Nighttime License,24.26,19.7,46.24,12.9,Standard Periodic Concierge Walkthrough
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),Standard Business Hours (06:30 AM - 06:30 PM),37.81,7.4,45.29,12.7,Standard Periodic Concierge Walkthrough
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),Extended Retail Hours (08:00 AM - 09:00 PM),20.76,14.4,44.55,12.5,Standard Periodic Concierge Walkthrough
+39,Alfred Place,Chinatown & East End Dining,Standard Business Hours (06:30 AM - 06:30 PM),25.68,5.8,44.27,12.4,Standard Periodic Concierge Walkthrough
+54,Lincoln-Swanston(West),Northern University Corridor,Extended Retail Hours (08:00 AM - 09:00 PM),25.23,11.8,43.98,12.3,Standard Periodic Concierge Walkthrough
+46,Pelham St (S),Northern University Corridor,Standard Business Hours (06:30 AM - 06:30 PM),25.17,7.3,43.42,12.2,Standard Periodic Concierge Walkthrough
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),Extended Retail Hours (08:00 AM - 09:00 PM),24.55,13.2,42.93,12.0,Standard Periodic Concierge Walkthrough
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),Standard Business Hours (06:30 AM - 06:30 PM),22.97,8.0,42.25,11.8,Standard Periodic Concierge Walkthrough
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),Extended Retail Hours (08:00 AM - 09:00 PM),32.85,12.4,42.18,11.8,Standard Periodic Concierge Walkthrough
+36,Queen St (West),Central Retail Core (Bourke St Mall),Extended Retail Hours (08:00 AM - 09:00 PM),23.81,13.5,41.73,11.7,Standard Periodic Concierge Walkthrough
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,Standard Business Hours (06:30 AM - 06:30 PM),24.94,8.1,41.61,11.7,Standard Periodic Concierge Walkthrough
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),Extended Retail Hours (08:00 AM - 09:00 PM),26.53,11.8,41.43,11.6,Standard Periodic Concierge Walkthrough
+50,Faraday St-Lygon St (West),Northern University Corridor,Extended Retail Hours (08:00 AM - 09:00 PM),24.17,12.1,41.15,11.5,Standard Periodic Concierge Walkthrough
+28,The Arts Centre,Southbank Promenade & Waterfront,Extended Retail Hours (08:00 AM - 09:00 PM),28.42,9.9,41.09,11.5,Standard Periodic Concierge Walkthrough
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),Standard Business Hours (06:30 AM - 06:30 PM),29.09,8.3,40.89,11.4,Standard Periodic Concierge Walkthrough
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),24-Hour Operation / Extended Nighttime License,21.31,21.8,40.86,11.4,Standard Periodic Concierge Walkthrough
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),Standard Business Hours (06:30 AM - 06:30 PM),28.97,6.2,40.8,11.4,Standard Periodic Concierge Walkthrough
+43,Monash Rd-Swanston St (West),Northern University Corridor,Standard Business Hours (06:30 AM - 06:30 PM),25.07,5.7,40.36,11.3,Standard Periodic Concierge Walkthrough
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),Extended Retail Hours (08:00 AM - 09:00 PM),32.44,10.7,39.94,11.2,Standard Periodic Concierge Walkthrough
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),Late Trade (11:00 AM - 02:00 AM),21.93,16.4,39.38,11.0,Standard Periodic Concierge Walkthrough
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,Extended Retail Hours (08:00 AM - 09:00 PM),28.59,9.2,38.91,10.9,Standard Periodic Concierge Walkthrough
+44,Tin Alley-Swanston St (West),Northern University Corridor,Standard Business Hours (06:30 AM - 06:30 PM),25.32,7.9,38.59,10.8,Standard Periodic Concierge Walkthrough
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),24-Hour Operation / Extended Nighttime License,20.75,19.5,38.54,10.8,Standard Periodic Concierge Walkthrough
+59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),Standard Business Hours (06:30 AM - 06:30 PM),28.18,0.7,38.24,10.7,Standard Periodic Concierge Walkthrough
+34,Flinders St-Spark La,Chinatown & East End Dining,Extended Retail Hours (08:00 AM - 09:00 PM),24.78,9.8,37.67,10.5,Standard Periodic Concierge Walkthrough
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),Extended Retail Hours (08:00 AM - 09:00 PM),23.99,10.2,37.1,10.4,Standard Periodic Concierge Walkthrough
+35,Southbank,Southbank Promenade & Waterfront,Extended Retail Hours (08:00 AM - 09:00 PM),25.88,11.8,36.91,10.3,Standard Periodic Concierge Walkthrough
+53,Collins St (North),Central Retail Core (Bourke St Mall),Standard Business Hours (06:30 AM - 06:30 PM),24.46,5.6,36.71,10.3,Standard Periodic Concierge Walkthrough
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),Extended Retail Hours (08:00 AM - 09:00 PM),25.72,9.4,36.35,10.2,Standard Periodic Concierge Walkthrough
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),Late Trade (11:00 AM - 02:00 AM),22.9,15.3,36.3,10.2,Standard Periodic Concierge Walkthrough
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),Extended Retail Hours (08:00 AM - 09:00 PM),20.96,10.9,36.29,10.2,Standard Periodic Concierge Walkthrough
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),Standard Business Hours (06:30 AM - 06:30 PM),21.75,9.5,35.86,10.0,Standard Periodic Concierge Walkthrough
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),Extended Retail Hours (08:00 AM - 09:00 PM),21.44,11.4,34.11,9.6,Standard Periodic Concierge Walkthrough
+61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),Extended Retail Hours (08:00 AM - 09:00 PM),22.57,10.4,33.51,9.4,Standard Periodic Concierge Walkthrough
