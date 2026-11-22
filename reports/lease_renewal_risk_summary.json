@@ -1,0 +1,11 @@
+{
+    "leases_audited": 58,
+    "mean_renewal_risk_score": 30.15,
+    "recommendation_counts": {
+        "Prime Anchor: Lock Long-Term Extension": 32,
+        "High Risk: Renegotiate Rent Down or Exit Corridor": 14,
+        "Watchlist: Cap Annual Escalation & Add Break Clause": 10,
+        "Stable Lease: Standard 5-Year Renewal Terms": 2
+    },
+    "highest_risk_site": "New Quay"
+}
