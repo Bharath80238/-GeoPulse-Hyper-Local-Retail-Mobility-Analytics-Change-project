@@ -1,0 +1,11 @@
+{
+    "territories_ranked": 58,
+    "mean_bundle_fit_score": 54.93,
+    "bundle_counts": {
+        "Package B: High-Growth Precinct Cluster Bundle": 20,
+        "Package C: Boutique Neighborhood Network Bundle": 17,
+        "Package A: Flagship + Transit Feeder Hub Bundle": 13,
+        "Single-Unit Micro-Lease Only": 8
+    },
+    "top_franchise_anchor": "Flinders La-Swanston St (West)"
+}
