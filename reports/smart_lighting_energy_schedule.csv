@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,night_volume_share_pct,late_night_share_pct,illumination_roi_score,projected_energy_reduction_pct,lighting_schedule_profile
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),13.3,3.8,32.17,40.7,Daylight Commuter: Auto-Dim 65% Post-20:00
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),14.1,4.5,25.92,40.02,Daylight Commuter: Auto-Dim 65% Post-20:00
+16,Australia on Collins,Central Retail Core (Bourke St Mall),14.4,6.0,37.18,39.76,Daylight Commuter: Auto-Dim 65% Post-20:00
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),15.8,5.7,45.3,38.57,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+18,Collins Place (North),Chinatown & East End Dining,16.0,5.5,29.26,38.4,Daylight Commuter: Auto-Dim 65% Post-20:00
+39,Alfred Place,Chinatown & East End Dining,16.9,5.8,27.79,37.64,Daylight Commuter: Auto-Dim 65% Post-20:00
+17,Collins Place (South),Chinatown & East End Dining,17.1,6.5,33.67,37.47,Daylight Commuter: Auto-Dim 65% Post-20:00
+59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),17.8,0.7,23.01,36.87,Aggressive Off-Peak Eco-Shutdown
+53,Collins St (North),Central Retail Core (Bourke St Mall),18.0,5.6,42.75,36.7,Daylight Commuter: Auto-Dim 65% Post-20:00
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),18.1,6.2,48.14,36.61,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),18.4,6.9,43.34,36.36,Daylight Commuter: Auto-Dim 65% Post-20:00
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),18.6,6.2,34.74,36.19,Daylight Commuter: Auto-Dim 65% Post-20:00
+43,Monash Rd-Swanston St (West),Northern University Corridor,19.2,5.7,29.0,35.68,Daylight Commuter: Auto-Dim 65% Post-20:00
+8,Webb Bridge,Southbank Promenade & Waterfront,21.1,7.1,31.92,34.06,Daylight Commuter: Auto-Dim 65% Post-20:00
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,21.3,8.1,37.12,33.89,Daylight Commuter: Auto-Dim 65% Post-20:00
+10,Victoria Point,Docklands Harbourside Precinct,22.1,8.0,35.72,33.22,Daylight Commuter: Auto-Dim 65% Post-20:00
+46,Pelham St (S),Northern University Corridor,22.4,7.3,33.67,32.96,Daylight Commuter: Auto-Dim 65% Post-20:00
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),22.6,7.4,54.65,32.79,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),23.4,8.3,53.14,32.11,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),24.3,8.0,40.32,31.34,Daylight Commuter: Auto-Dim 65% Post-20:00
+44,Tin Alley-Swanston St (West),Northern University Corridor,24.9,7.9,36.67,30.84,Daylight Commuter: Auto-Dim 65% Post-20:00
+42,Grattan St-Swanston St (West),Northern University Corridor,25.4,10.2,42.19,30.41,Daylight Commuter: Auto-Dim 65% Post-20:00
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),26.1,9.5,40.91,29.81,Daylight Commuter: Auto-Dim 65% Post-20:00
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,26.6,9.2,60.87,29.39,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+28,The Arts Centre,Southbank Promenade & Waterfront,26.8,9.9,61.73,29.22,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),27.1,10.9,54.12,28.96,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+34,Flinders St-Spark La,Chinatown & East End Dining,27.1,9.8,42.11,28.96,Daylight Commuter: Auto-Dim 65% Post-20:00
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),27.3,11.6,63.84,28.8,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+4,Town Hall (West),Central Retail Core (Bourke St Mall),27.7,11.7,64.38,28.46,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),28.6,9.4,63.35,27.69,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),29.0,11.4,45.71,27.35,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+36,Queen St (West),Central Retail Core (Bourke St Mall),29.0,13.5,51.18,27.35,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),29.0,10.7,64.98,27.35,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,29.1,9.9,51.28,27.27,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),29.4,10.2,49.67,27.01,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+15,State Library,Central Retail Core (Bourke St Mall),29.7,11.1,59.3,26.76,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+11,Waterfront City,Docklands Harbourside Precinct,29.8,11.1,46.18,26.67,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),30.0,14.4,50.69,26.5,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),30.3,13.1,68.63,26.25,High Late-Night Yield: Keep Full Brightness to 01:00
+61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),30.3,10.4,52.38,26.25,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+54,Lincoln-Swanston(West),Northern University Corridor,30.6,11.8,47.8,25.99,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),31.6,12.4,69.5,25.14,High Late-Night Yield: Keep Full Brightness to 01:00
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),31.9,11.8,69.3,24.89,High Late-Night Yield: Keep Full Brightness to 01:00
+35,Southbank,Southbank Promenade & Waterfront,32.4,11.8,69.88,24.46,High Late-Night Yield: Keep Full Brightness to 01:00
+14,Sandridge Bridge,Southbank Promenade & Waterfront,32.6,15.0,56.79,24.29,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),32.9,13.2,58.9,24.04,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+7,Birrarung Marr,Chinatown & East End Dining,35.3,12.4,55.98,22.0,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+12,New Quay,Docklands Harbourside Precinct,35.6,13.8,56.69,21.74,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+3,Melbourne Central,Central Retail Core (Bourke St Mall),36.5,14.7,77.2,20.98,High Late-Night Yield: Keep Full Brightness to 01:00
+50,Faraday St-Lygon St (West),Northern University Corridor,37.1,12.1,58.69,20.46,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),37.7,15.3,79.12,19.95,High Late-Night Yield: Keep Full Brightness to 01:00
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),38.5,16.4,61.37,19.27,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+37,Lygon St (East),Northern University Corridor,39.6,14.2,60.88,18.34,"Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00"
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),43.8,19.5,83.25,14.77,High Late-Night Yield: Keep Full Brightness to 01:00
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,45.9,19.7,78.75,12.98,High Late-Night Yield: Keep Full Brightness to 01:00
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),47.0,21.8,84.29,12.05,High Late-Night Yield: Keep Full Brightness to 01:00
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),48.0,19.7,87.16,11.2,High Late-Night Yield: Keep Full Brightness to 01:00
+31,Lygon St (West),Northern University Corridor,48.8,21.4,79.73,10.52,High Late-Night Yield: Keep Full Brightness to 01:00

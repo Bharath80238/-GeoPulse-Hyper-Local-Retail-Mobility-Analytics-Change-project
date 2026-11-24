@@ -1,0 +1,11 @@
+{
+    "corridors_optimized": 58,
+    "mean_energy_reduction_pct": 28.2,
+    "schedule_distribution": {
+        "Evening Taper: Full Power 17:00-22:00, 45% Dim Post-22:00": 27,
+        "Daylight Commuter: Auto-Dim 65% Post-20:00": 19,
+        "High Late-Night Yield: Keep Full Brightness to 01:00": 11,
+        "Aggressive Off-Peak Eco-Shutdown": 1
+    },
+    "top_energy_saving_site": "Flagstaff Station"
+}
