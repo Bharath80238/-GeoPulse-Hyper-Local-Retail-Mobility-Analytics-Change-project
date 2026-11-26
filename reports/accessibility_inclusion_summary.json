@@ -1,0 +1,11 @@
+{
+    "corridors_audited": 58,
+    "mean_accessibility_score": 41.28,
+    "grade_distribution": {
+        "Grade C: Narrow Heritage Laneway Intervention Needed": 31,
+        "Priority Streetscape Upgrade Zone": 14,
+        "Grade B: Accessible Promenade with Peak Pinches": 12,
+        "Grade A: Step-Free Wide Transit & Plaza Corridor": 1
+    },
+    "most_accessible_corridor": "Melbourne Central-Elizabeth St (East)"
+}

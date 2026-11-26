@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,weather_protection_score,laneway_permeability_index,congestion_pressure_score,accessibility_inclusion_score,accessibility_grade
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),100.0,100.0,25.72,73.14,Grade A: Step-Free Wide Transit & Plaza Corridor
+3,Melbourne Central,Central Retail Core (Bourke St Mall),84.4,100.0,29.38,67.97,Grade B: Accessible Promenade with Peak Pinches
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),84.4,100.0,38.66,65.93,Grade B: Accessible Promenade with Peak Pinches
+53,Collins Street (North),Central Retail Core (Bourke St Mall),37.8,98.15,24.46,54.76,Grade B: Accessible Promenade with Peak Pinches
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),32.2,100.0,26.53,53.18,Grade B: Accessible Promenade with Peak Pinches
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),31.1,100.0,29.09,53.11,Grade B: Accessible Promenade with Peak Pinches
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),28.9,100.0,22.9,53.05,Grade B: Accessible Promenade with Peak Pinches
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),33.3,100.0,37.81,51.81,Grade B: Accessible Promenade with Peak Pinches
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),27.8,100.0,32.44,51.45,Grade B: Accessible Promenade with Peak Pinches
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),27.8,100.0,32.85,51.36,Grade B: Accessible Promenade with Peak Pinches
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),30.0,100.0,33.59,51.01,Grade B: Accessible Promenade with Peak Pinches
+16,Australia on Collins,Central Retail Core (Bourke St Mall),36.7,88.4,29.86,50.92,Grade B: Accessible Promenade with Peak Pinches
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,33.3,100.0,28.59,50.23,Grade B: Accessible Promenade with Peak Pinches
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),28.9,100.0,38.2,49.69,Grade C: Narrow Heritage Laneway Intervention Needed
+28,The Arts Centre,Southbank Promenade & Waterfront,28.9,100.0,28.42,49.04,Grade C: Narrow Heritage Laneway Intervention Needed
+15,State Library,Central Retail Core (Bourke St Mall),37.8,89.7,28.82,48.97,Grade C: Narrow Heritage Laneway Intervention Needed
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),26.7,83.2,20.75,48.88,Grade C: Narrow Heritage Laneway Intervention Needed
+4,Town Hall (West),Central Retail Core (Bourke St Mall),37.8,100.0,40.5,48.87,Grade C: Narrow Heritage Laneway Intervention Needed
+35,Southbank,Southbank Promenade & Waterfront,25.6,100.0,25.88,48.67,Grade C: Narrow Heritage Laneway Intervention Needed
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),33.3,78.0,24.73,48.6,Grade C: Narrow Heritage Laneway Intervention Needed
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),31.1,74.1,20.96,47.88,Grade C: Narrow Heritage Laneway Intervention Needed
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),20.0,100.0,34.19,45.28,Grade C: Narrow Heritage Laneway Intervention Needed
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),30.0,68.9,21.31,43.45,Grade C: Narrow Heritage Laneway Intervention Needed
+17,Collins Place (South),Chinatown & East End Dining,35.6,58.5,36.13,42.06,Grade C: Narrow Heritage Laneway Intervention Needed
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),26.7,57.85,24.55,41.96,Grade C: Narrow Heritage Laneway Intervention Needed
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),31.1,53.3,28.97,41.93,Grade C: Narrow Heritage Laneway Intervention Needed
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),36.7,44.85,23.99,41.76,Grade C: Narrow Heritage Laneway Intervention Needed
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,26.7,51.35,24.26,40.46,Grade C: Narrow Heritage Laneway Intervention Needed
+61,RMIT Building 14,Flinders Transit Hub (Commuter Spine),27.8,56.55,22.57,39.59,Grade C: Narrow Heritage Laneway Intervention Needed
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),28.9,91.65,65.79,38.81,Grade C: Narrow Heritage Laneway Intervention Needed
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,28.9,56.55,29.09,38.46,Grade C: Narrow Heritage Laneway Intervention Needed
+36,Queen St (West),Central Retail Core (Bourke St Mall),36.7,42.25,23.81,38.38,Grade C: Narrow Heritage Laneway Intervention Needed
+42,Grattan St-Swanston St (West),Northern University Corridor,36.7,28.6,25.04,37.63,Grade C: Narrow Heritage Laneway Intervention Needed
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,34.4,38.35,24.94,36.55,Grade C: Narrow Heritage Laneway Intervention Needed
+18,Collins Place (North),Chinatown & East End Dining,27.8,47.45,41.52,36.04,Grade C: Narrow Heritage Laneway Intervention Needed
+50,Faraday St-Lygon St (West),Northern University Corridor,33.3,35.75,24.17,35.79,Grade C: Narrow Heritage Laneway Intervention Needed
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),16.7,100.0,86.99,35.54,Grade C: Narrow Heritage Laneway Intervention Needed
+34,Flinders St-Spark La,Chinatown & East End Dining,35.6,17.55,24.78,35.53,Grade C: Narrow Heritage Laneway Intervention Needed
+31,Lygon St (West),Northern University Corridor,32.2,32.5,24.56,34.61,Grade C: Narrow Heritage Laneway Intervention Needed
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),32.2,42.9,53.18,34.41,Grade C: Narrow Heritage Laneway Intervention Needed
+54,Lincoln-Swanston (West),Northern University Corridor,35.6,16.25,25.23,34.32,Grade C: Narrow Heritage Laneway Intervention Needed
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),26.7,35.75,22.97,34.2,Grade C: Narrow Heritage Laneway Intervention Needed
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),31.1,24.05,20.76,33.11,Grade C: Narrow Heritage Laneway Intervention Needed
+43,Monash Rd-Swanston St (West),Northern University Corridor,32.2,14.95,25.07,33.09,Grade C: Narrow Heritage Laneway Intervention Needed
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),33.3,16.9,21.44,31.86,Priority Streetscape Upgrade Zone
+44,Tin Alley-Swanston St (West),Northern University Corridor,33.3,8.45,25.32,31.78,Priority Streetscape Upgrade Zone
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),31.1,18.85,21.75,31.65,Priority Streetscape Upgrade Zone
+10,Victoria Point,Docklands Harbourside Precinct,36.7,27.3,38.65,31.52,Priority Streetscape Upgrade Zone
+37,Lygon St (East),Northern University Corridor,31.1,20.15,23.78,31.51,Priority Streetscape Upgrade Zone
+39,Alfred Place,Chinatown & East End Dining,26.7,25.35,25.68,31.11,Priority Streetscape Upgrade Zone
+59,Building 80 RMIT,Flinders Transit Hub (Commuter Spine),35.6,16.9,28.18,31.02,Priority Streetscape Upgrade Zone
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),27.8,18.85,21.93,30.68,Priority Streetscape Upgrade Zone
+7,Birrarung Marr,Chinatown & East End Dining,27.8,33.8,44.95,29.21,Priority Streetscape Upgrade Zone
+14,Sandridge Bridge,Southbank Promenade & Waterfront,8.9,41.6,34.66,28.05,Priority Streetscape Upgrade Zone
+46,Pelham St (South),Northern University Corridor,25.6,11.7,25.17,27.64,Priority Streetscape Upgrade Zone
+8,Webb Bridge,Southbank Promenade & Waterfront,18.9,11.05,31.67,24.18,Priority Streetscape Upgrade Zone
+12,New Quay,Docklands Harbourside Precinct,15.6,25.35,54.08,21.75,Priority Streetscape Upgrade Zone
+11,Waterfront City,Docklands Harbourside Precinct,14.4,14.95,44.41,21.05,Priority Streetscape Upgrade Zone
