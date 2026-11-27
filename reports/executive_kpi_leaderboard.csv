@@ -1,0 +1,59 @@
+leaderboard_rank,sensor_id,sensor_name,precinct_name,store_viability_index,five_year_roi_pct,esg_retail_location_score,white_space_opportunity_index,executive_composite_kpi,executive_leaderboard_tier
+1,41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),83.72,4765.3,54.41,83.8,80.32,Top Decile Executive Flagship Candidate
+2,47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),75.73,2380.1,78.38,66.66,68.74,Core Balanced Growth Precinct
+3,3,Melbourne Central,Central Retail Core (Bourke St Mall),76.65,2575.5,78.22,60.69,68.71,Core Balanced Growth Precinct
+4,4,Town Hall (West),Central Retail Core (Bourke St Mall),79.07,3534.5,40.93,75.89,68.01,Core Balanced Growth Precinct
+5,22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),79.69,2262.1,56.13,80.36,66.22,Core Balanced Growth Precinct
+6,6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),70.34,1072.6,75.11,70.44,59.12,Core Balanced Growth Precinct
+7,45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),74.9,1080.5,53.09,72.57,57.66,Core Balanced Growth Precinct
+8,55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),74.55,1136.4,55.39,62.29,57.11,Core Balanced Growth Precinct
+9,24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),71.53,1606.9,53.05,55.12,55.56,Tactical / Specialty Optimization Site
+10,21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),74.56,294.2,58.8,63.8,53.97,Tactical / Specialty Optimization Site
+11,53,Collins St (North),Central Retail Core (Bourke St Mall),69.14,861.1,48.8,68.83,53.6,Tactical / Specialty Optimization Site
+12,19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),70.21,226.2,61.36,71.53,53.6,Tactical / Specialty Optimization Site
+13,2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),70.74,1316.5,45.84,63.06,53.56,Tactical / Specialty Optimization Site
+14,1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),68.73,1035.3,46.73,63.37,52.22,Tactical / Specialty Optimization Site
+15,58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),66.94,851.5,53.19,60.31,52.03,Tactical / Specialty Optimization Site
+16,30,Lonsdale St (South),Central Retail Core (Bourke St Mall),73.29,325.4,48.3,64.47,51.7,Tactical / Specialty Optimization Site
+17,35,Southbank,Southbank Promenade & Waterfront,75.66,670.4,36.73,65.86,51.59,Tactical / Specialty Optimization Site
+18,28,The Arts Centre,Southbank Promenade & Waterfront,75.23,711.3,36.04,65.37,51.21,Tactical / Specialty Optimization Site
+19,16,Australia on Collins,Central Retail Core (Bourke St Mall),65.43,718.0,48.8,68.08,51.11,Tactical / Specialty Optimization Site
+20,25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,74.96,713.7,36.88,62.0,50.78,Tactical / Specialty Optimization Site
+21,5,Princes Bridge,Flinders Transit Hub (Commuter Spine),72.64,508.1,36.05,76.64,50.51,Tactical / Specialty Optimization Site
+22,52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),67.48,435.0,52.59,55.4,49.68,Tactical / Specialty Optimization Site
+23,15,State Library,Central Retail Core (Bourke St Mall),69.69,759.9,40.33,56.91,49.34,Tactical / Specialty Optimization Site
+24,26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),68.07,310.7,51.76,50.85,48.74,Tactical / Specialty Optimization Site
+25,20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,56.24,610.4,59.07,53.51,48.24,Tactical / Specialty Optimization Site
+26,56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),63.85,53.6,53.05,54.27,46.64,Tactical / Specialty Optimization Site
+27,36,Queen St (West),Central Retail Core (Bourke St Mall),60.62,24.8,42.37,65.3,45.06,Tactical / Specialty Optimization Site
+28,61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),63.38,412.9,36.18,50.57,44.53,Tactical / Specialty Optimization Site
+29,23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),55.59,337.2,51.13,51.93,44.37,Tactical / Specialty Optimization Site
+30,14,Sandridge Bridge,Southbank Promenade & Waterfront,62.37,18.0,34.09,66.8,43.04,Tactical / Specialty Optimization Site
+31,62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),55.24,-89.7,42.13,60.78,42.33,Tactical / Specialty Optimization Site
+32,29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,54.74,213.0,36.02,58.85,41.48,Tactical / Specialty Optimization Site
+33,49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),56.89,-39.6,41.31,42.04,40.22,Tactical / Specialty Optimization Site
+34,51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),53.27,-113.0,39.08,46.22,38.87,Tactical / Specialty Optimization Site
+35,34,Flinders St-Spark La,Chinatown & East End Dining,41.61,-75.5,56.31,46.27,38.68,Tactical / Specialty Optimization Site
+36,48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),57.76,66.2,33.37,37.33,38.5,Tactical / Specialty Optimization Site
+37,27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),54.32,-58.3,36.41,40.49,38.04,Tactical / Specialty Optimization Site
+38,40,Lonsdale St-Spring St (West),Chinatown & East End Dining,46.22,73.9,36.14,49.95,37.33,Monitor / Defer Allocation
+39,57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),52.38,607.7,42.7,52.1,37.31,Monitor / Defer Allocation
+40,17,Collins Place (South),Chinatown & East End Dining,45.83,333.1,48.94,29.53,36.9,Monitor / Defer Allocation
+41,9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),43.22,-11.0,49.82,51.09,36.08,Monitor / Defer Allocation
+42,13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),49.49,408.2,29.89,58.98,36.02,Monitor / Defer Allocation
+43,31,Lygon St (West),Northern University Corridor,43.35,-31.8,48.64,32.69,35.88,Monitor / Defer Allocation
+44,50,Faraday St-Lygon St (West),Northern University Corridor,43.95,-61.8,39.73,36.53,34.74,Monitor / Defer Allocation
+45,59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),45.39,-81.0,29.71,49.2,34.57,Monitor / Defer Allocation
+46,42,Grattan St-Swanston St (West),Northern University Corridor,34.28,-11.4,53.05,32.42,34.06,Monitor / Defer Allocation
+47,54,Lincoln-Swanston(West),Northern University Corridor,32.93,-124.4,54.28,34.69,33.65,Monitor / Defer Allocation
+48,7,Birrarung Marr,Chinatown & East End Dining,34.68,245.6,38.16,51.75,33.41,Monitor / Defer Allocation
+49,37,Lygon St (East),Northern University Corridor,37.42,-87.6,41.11,34.21,32.62,Monitor / Defer Allocation
+50,39,Alfred Place,Chinatown & East End Dining,32.23,-8.6,31.12,56.49,32.62,Monitor / Defer Allocation
+51,18,Collins Place (North),Chinatown & East End Dining,40.95,-33.6,45.18,28.55,32.14,Monitor / Defer Allocation
+52,8,Webb Bridge,Southbank Promenade & Waterfront,40.74,-137.3,29.74,39.87,31.15,Monitor / Defer Allocation
+53,43,Monash Rd-Swanston St (West),Northern University Corridor,26.39,-108.5,46.94,28.98,29.46,Monitor / Defer Allocation
+54,44,Tin Alley-Swanston St (West),Northern University Corridor,23.27,-169.9,49.55,27.8,28.53,Monitor / Defer Allocation
+55,10,Victoria Point,Docklands Harbourside Precinct,29.77,-80.3,36.87,36.64,28.39,Monitor / Defer Allocation
+56,12,New Quay,Docklands Harbourside Precinct,36.15,-40.0,35.23,34.25,28.28,Monitor / Defer Allocation
+57,46,Pelham St (S),Northern University Corridor,25.93,-138.6,32.26,31.28,26.56,Monitor / Defer Allocation
+58,11,Waterfront City,Docklands Harbourside Precinct,26.97,-140.9,32.14,30.75,24.84,Monitor / Defer Allocation

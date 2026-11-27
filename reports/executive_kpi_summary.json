@@ -1,0 +1,12 @@
+{
+    "total_sites_ranked": 58,
+    "top_1_location": "Flinders La-Swanston St (West)",
+    "top_1_composite_kpi": 80.32,
+    "mean_composite_kpi": 44.65,
+    "tier_breakdown": {
+        "Tactical / Specialty Optimization Site": 29,
+        "Monitor / Defer Allocation": 21,
+        "Core Balanced Growth Precinct": 7,
+        "Top Decile Executive Flagship Candidate": 1
+    }
+}
