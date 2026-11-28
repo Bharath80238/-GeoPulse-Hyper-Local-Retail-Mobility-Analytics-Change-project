@@ -46,9 +46,9 @@ def detect_retail_category_gaps():
         commute = float(r["commute_intensity_ratio"])
 
         gap_index = clamp_score((ws * 0.48) + (leisure * 0.25) + (bopis * 0.22) + (svi * 0.12))
-        if commute >= 0.45:
+        if commute >= 1.50:
             missing_category = "Grab-and-Go Espresso & Click-Collect Hub"
-        elif leisure >= 65.0:
+        elif leisure >= 50.0:
             missing_category = "Artisan Hospitality & Evening Concept Store"
         else:
             missing_category = "Wellness, Pharmacy & Neighborhood Essentials"

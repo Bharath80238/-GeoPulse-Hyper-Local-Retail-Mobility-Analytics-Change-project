@@ -82,6 +82,54 @@ def load_dashboard_bundle():
         ("esg_sustainable_location_scores.csv", [
             "sensor_id", "public_transit_feeder_pct", "esg_retail_location_score", "esg_certification_tier",
         ]),
+        ("tourist_local_cohort_profiles.csv", [
+            "sensor_id", "tourist_leisure_index", "cohort_classification",
+        ]),
+        ("popup_kiosk_suitability.csv", [
+            "sensor_id", "popup_kiosk_suitability_score", "recommended_popup_tier",
+        ]),
+        ("night_economy_hospitality_scores.csv", [
+            "sensor_id", "night_economy_hospitality_index", "projected_evening_revenue_aud",
+        ]),
+        ("ev_micromobility_hub_scores.csv", [
+            "sensor_id", "ev_micromobility_hub_score", "recommended_dock_bays",
+        ]),
+        ("click_collect_locker_plan.csv", [
+            "sensor_id", "locker_deployment_score", "projected_daily_parcel_handovers",
+        ]),
+        ("rent_negotiation_leverage.csv", [
+            "sensor_id", "tenant_negotiation_leverage_index", "negotiation_posture",
+        ]),
+        ("dwell_monetization_matrix.csv", [
+            "sensor_id", "dwell_capture_efficiency_score", "revenue_per_1k_pedestrians_aud",
+        ]),
+        ("weather_contingency_retail_plan.csv", [
+            "sensor_id", "weather_contingency_resilience_score", "contingency_playbook",
+        ]),
+        ("anchor_spillover_estimates.csv", [
+            "sensor_id", "anchor_halo_spillover_index", "projected_daily_halo_pedestrians",
+        ]),
+        ("crowd_security_patrol_roster.csv", [
+            "sensor_id", "patrol_urgency_index", "recommended_daily_patrol_hours",
+        ]),
+        ("lease_renewal_risk_scores.csv", [
+            "sensor_id", "lease_renewal_risk_score", "renewal_recommendation",
+        ]),
+        ("franchise_territory_bundles.csv", [
+            "sensor_id", "franchise_bundle_fit_score", "franchise_bundle_tier",
+        ]),
+        ("smart_lighting_energy_schedule.csv", [
+            "sensor_id", "projected_energy_reduction_pct", "lighting_schedule_profile",
+        ]),
+        ("retail_category_gaps.csv", [
+            "sensor_id", "category_gap_opportunity_score", "priority_unmet_category",
+        ]),
+        ("accessibility_inclusion_audit.csv", [
+            "sensor_id", "accessibility_inclusion_score", "accessibility_grade",
+        ]),
+        ("executive_kpi_leaderboard.csv", [
+            "sensor_id", "leaderboard_rank", "executive_composite_kpi",
+        ]),
     ]
 
     sites_df = df_svi.copy()
@@ -113,5 +161,21 @@ def load_dashboard_bundle():
             "dooh": _read_json_safe("dooh_advertising_summary.json"),
             "safety": _read_json_safe("crowd_safety_summary.json"),
             "esg": _read_json_safe("sustainability_esg_summary.json"),
+            "cohorts": _read_json_safe("tourist_local_cohort_summary.json"),
+            "kiosk": _read_json_safe("popup_kiosk_summary.json"),
+            "night_economy": _read_json_safe("night_economy_summary.json"),
+            "micromobility": _read_json_safe("ev_micromobility_summary.json"),
+            "lockers": _read_json_safe("click_collect_locker_summary.json"),
+            "rent_leverage": _read_json_safe("rent_negotiation_summary.json"),
+            "dwell_yield": _read_json_safe("dwell_monetization_summary.json"),
+            "weather_plan": _read_json_safe("weather_contingency_summary.json"),
+            "anchor_halo": _read_json_safe("anchor_spillover_summary.json"),
+            "crowd_patrol": _read_json_safe("crowd_security_summary.json"),
+            "lease_risk": _read_json_safe("lease_renewal_risk_summary.json"),
+            "franchise": _read_json_safe("franchise_territory_summary.json"),
+            "lighting": _read_json_safe("smart_lighting_summary.json"),
+            "category_gaps": _read_json_safe("retail_category_gap_summary.json"),
+            "accessibility": _read_json_safe("accessibility_inclusion_summary.json"),
+            "executive_kpi": _read_json_safe("executive_kpi_summary.json"),
         },
     }

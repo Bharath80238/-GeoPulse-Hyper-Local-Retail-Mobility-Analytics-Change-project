@@ -34,6 +34,22 @@ SITE_LEVEL_REPORTS = [
     ("dooh_signage_valuation.csv", "DOOH Billboard CPM Valuation", "estimated_annual_media_value_aud", 1.0, None),
     ("pedestrian_congestion_risk.csv", "Crowd Safety & Bottleneck Risk", "congestion_pressure_score", 0.0, 100.0),
     ("esg_sustainable_location_scores.csv", "Walk-Transit ESG Retail Index", "esg_retail_location_score", 0.0, 100.0),
+    ("tourist_local_cohort_profiles.csv", "Tourist vs Local Cohort Segmentation", "tourist_leisure_index", 0.0, 100.0),
+    ("popup_kiosk_suitability.csv", "Pop-Up Kiosk Suitability", "popup_kiosk_suitability_score", 0.0, 100.0),
+    ("night_economy_hospitality_scores.csv", "Night Economy Hospitality Yield", "night_economy_hospitality_index", 0.0, 100.0),
+    ("ev_micromobility_hub_scores.csv", "EV & Micromobility Hub Siting", "ev_micromobility_hub_score", 0.0, 100.0),
+    ("click_collect_locker_plan.csv", "Click-and-Collect Locker Capacity", "locker_deployment_score", 0.0, 100.0),
+    ("rent_negotiation_leverage.csv", "Lease Rent Negotiation Leverage", "tenant_negotiation_leverage_index", 0.0, 100.0),
+    ("dwell_monetization_matrix.csv", "Dwell Monetization & Capture Yield", "dwell_capture_efficiency_score", 0.0, 100.0),
+    ("weather_contingency_retail_plan.csv", "Weather Contingency Resilience", "weather_contingency_resilience_score", 0.0, 100.0),
+    ("anchor_spillover_estimates.csv", "Anchor Tenant LISA Spillover", "anchor_halo_spillover_index", 0.0, 100.0),
+    ("crowd_security_patrol_roster.csv", "Crowd Security Patrol Scheduling", "patrol_urgency_index", 0.0, 100.0),
+    ("lease_renewal_risk_scores.csv", "Lease Renewal Downside Risk", "lease_renewal_risk_score", 0.0, 100.0),
+    ("franchise_territory_bundles.csv", "Franchise Territory Bundling", "franchise_bundle_fit_score", 0.0, 100.0),
+    ("smart_lighting_energy_schedule.csv", "Smart Signage Lighting & Energy", "projected_energy_reduction_pct", 0.0, 100.0),
+    ("retail_category_gaps.csv", "Retail Category Supply-Gap Detector", "category_gap_opportunity_score", 0.0, 100.0),
+    ("accessibility_inclusion_audit.csv", "Step-Free Accessibility Inclusion", "accessibility_inclusion_score", 0.0, 100.0),
+    ("executive_kpi_leaderboard.csv", "Multi-Pillar Executive KPI Leaderboard", "executive_composite_kpi", 0.0, 100.0),
 ]
 
 

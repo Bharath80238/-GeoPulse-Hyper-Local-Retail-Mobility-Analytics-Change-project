@@ -15,3 +15,19 @@ store_roi_payback_analysis.csv,"CapEx, EBITDA & 5-Yr Lease ROI",True,58,13,0,Tru
 dooh_signage_valuation.csv,DOOH Billboard CPM Valuation,True,58,12,0,True,11.49,PASS
 pedestrian_congestion_risk.csv,Crowd Safety & Bottleneck Risk,True,58,10,0,True,10.42,PASS
 esg_sustainable_location_scores.csv,Walk-Transit ESG Retail Index,True,58,11,0,True,10.95,PASS
+tourist_local_cohort_profiles.csv,Tourist vs Local Cohort Segmentation,True,58,10,0,True,9.19,PASS
+popup_kiosk_suitability.csv,Pop-Up Kiosk Suitability,True,58,10,0,True,8.85,PASS
+night_economy_hospitality_scores.csv,Night Economy Hospitality Yield,True,58,9,0,True,7.35,PASS
+ev_micromobility_hub_scores.csv,EV & Micromobility Hub Siting,True,58,9,0,True,9.57,PASS
+click_collect_locker_plan.csv,Click-and-Collect Locker Capacity,True,58,8,0,True,7.17,PASS
+rent_negotiation_leverage.csv,Lease Rent Negotiation Leverage,True,58,8,0,True,7.42,PASS
+dwell_monetization_matrix.csv,Dwell Monetization & Capture Yield,True,58,10,0,True,9.98,PASS
+weather_contingency_retail_plan.csv,Weather Contingency Resilience,True,58,8,0,True,9.75,PASS
+anchor_spillover_estimates.csv,Anchor Tenant LISA Spillover,True,58,9,0,True,8.47,PASS
+crowd_security_patrol_roster.csv,Crowd Security Patrol Scheduling,True,58,9,0,True,9.8,PASS
+lease_renewal_risk_scores.csv,Lease Renewal Downside Risk,True,58,8,0,True,7.36,PASS
+franchise_territory_bundles.csv,Franchise Territory Bundling,True,58,9,0,True,9.6,PASS
+smart_lighting_energy_schedule.csv,Smart Signage Lighting & Energy,True,58,8,0,True,7.84,PASS
+retail_category_gaps.csv,Retail Category Supply-Gap Detector,True,58,8,0,True,9.64,PASS
+accessibility_inclusion_audit.csv,Step-Free Accessibility Inclusion,True,58,8,0,True,7.6,PASS
+executive_kpi_leaderboard.csv,Multi-Pillar Executive KPI Leaderboard,True,58,10,0,True,7.45,PASS

@@ -1,59 +1,59 @@
 sensor_id,sensor_name,precinct_name,white_space_opportunity_index,leisure_gravity_index,category_gap_opportunity_score,priority_unmet_category,gap_severity_tier
-22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),80.36,79.21,80.69,Grab-and-Go Espresso & Click-Collect Hub,High Unmet Specialty Retail & Dining Opportunity
-41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),83.8,81.14,80.01,Grab-and-Go Espresso & Click-Collect Hub,High Unmet Specialty Retail & Dining Opportunity
-5,Princes Bridge,Flinders Transit Hub (Commuter Spine),76.64,69.25,75.76,Grab-and-Go Espresso & Click-Collect Hub,High Unmet Specialty Retail & Dining Opportunity
-4,Town Hall (West),Central Retail Core (Bourke St Mall),75.89,75.47,73.93,Grab-and-Go Espresso & Click-Collect Hub,High Unmet Specialty Retail & Dining Opportunity
-45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),72.57,67.65,73.62,Grab-and-Go Espresso & Click-Collect Hub,High Unmet Specialty Retail & Dining Opportunity
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),80.36,79.21,80.69,Artisan Hospitality & Evening Concept Store,High Unmet Specialty Retail & Dining Opportunity
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),83.8,81.14,80.01,Artisan Hospitality & Evening Concept Store,High Unmet Specialty Retail & Dining Opportunity
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),76.64,69.25,75.76,Artisan Hospitality & Evening Concept Store,High Unmet Specialty Retail & Dining Opportunity
+4,Town Hall (West),Central Retail Core (Bourke St Mall),75.89,75.47,73.93,Artisan Hospitality & Evening Concept Store,High Unmet Specialty Retail & Dining Opportunity
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),72.57,67.65,73.62,Artisan Hospitality & Evening Concept Store,High Unmet Specialty Retail & Dining Opportunity
 6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),70.44,63.26,72.54,Grab-and-Go Espresso & Click-Collect Hub,High Unmet Specialty Retail & Dining Opportunity
-35,Southbank,Southbank Promenade & Waterfront,65.86,71.01,70.21,Grab-and-Go Espresso & Click-Collect Hub,High Unmet Specialty Retail & Dining Opportunity
-19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),71.53,64.85,70.02,Grab-and-Go Espresso & Click-Collect Hub,High Unmet Specialty Retail & Dining Opportunity
-28,The Arts Centre,Southbank Promenade & Waterfront,65.37,72.0,68.54,Grab-and-Go Espresso & Click-Collect Hub,High Unmet Specialty Retail & Dining Opportunity
-53,Collins St (North),Central Retail Core (Bourke St Mall),68.83,54.77,68.32,Grab-and-Go Espresso & Click-Collect Hub,High Unmet Specialty Retail & Dining Opportunity
-47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),66.66,67.83,67.62,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),62.29,70.11,67.21,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),63.8,64.74,66.16,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-30,Lonsdale St (South),Central Retail Core (Bourke St Mall),64.47,62.85,65.65,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),63.06,62.33,65.58,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-3,Melbourne Central,Central Retail Core (Bourke St Mall),60.69,72.78,65.44,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),63.37,60.46,65.43,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-16,Australia on Collins,Central Retail Core (Bourke St Mall),68.08,48.15,65.22,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
+35,Southbank,Southbank Promenade & Waterfront,65.86,71.01,70.21,Artisan Hospitality & Evening Concept Store,High Unmet Specialty Retail & Dining Opportunity
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),71.53,64.85,70.02,Artisan Hospitality & Evening Concept Store,High Unmet Specialty Retail & Dining Opportunity
+28,The Arts Centre,Southbank Promenade & Waterfront,65.37,72.0,68.54,Artisan Hospitality & Evening Concept Store,High Unmet Specialty Retail & Dining Opportunity
+53,Collins St (North),Central Retail Core (Bourke St Mall),68.83,54.77,68.32,Artisan Hospitality & Evening Concept Store,High Unmet Specialty Retail & Dining Opportunity
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),66.66,67.83,67.62,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),62.29,70.11,67.21,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),63.8,64.74,66.16,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),64.47,62.85,65.65,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),63.06,62.33,65.58,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
+3,Melbourne Central,Central Retail Core (Bourke St Mall),60.69,72.78,65.44,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),63.37,60.46,65.43,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
+16,Australia on Collins,Central Retail Core (Bourke St Mall),68.08,48.15,65.22,"Wellness, Pharmacy & Neighborhood Essentials",Moderate Omnichannel / Convenience Service Gap
 25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,62.0,69.98,64.62,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
 24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),55.12,64.94,62.56,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
 14,Sandridge Bridge,Southbank Promenade & Waterfront,66.8,44.63,62.33,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
 58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),60.31,55.43,61.57,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-15,State Library,Central Retail Core (Bourke St Mall),56.91,59.46,61.49,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,58.85,55.46,59.43,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-36,Queen St (West),Central Retail Core (Bourke St Mall),65.3,37.48,59.28,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),55.4,51.23,59.14,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
+15,State Library,Central Retail Core (Bourke St Mall),56.91,59.46,61.49,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,58.85,55.46,59.43,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
+36,Queen St (West),Central Retail Core (Bourke St Mall),65.3,37.48,59.28,"Wellness, Pharmacy & Neighborhood Essentials",Moderate Omnichannel / Convenience Service Gap
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),55.4,51.23,59.14,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
 57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),52.1,51.97,57.97,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),54.27,44.54,56.36,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,53.51,58.43,55.9,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),50.85,59.06,55.46,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),54.27,44.54,56.36,"Wellness, Pharmacy & Neighborhood Essentials",Moderate Omnichannel / Convenience Service Gap
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,53.51,58.43,55.9,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),50.85,59.06,55.46,Artisan Hospitality & Evening Concept Store,Moderate Omnichannel / Convenience Service Gap
 13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),58.98,16.45,54.97,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),60.78,32.38,54.06,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),50.57,48.52,53.59,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),60.78,32.38,54.06,"Wellness, Pharmacy & Neighborhood Essentials",Moderate Omnichannel / Convenience Service Gap
+61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),50.57,48.52,53.59,"Wellness, Pharmacy & Neighborhood Essentials",Moderate Omnichannel / Convenience Service Gap
 7,Birrarung Marr,Chinatown & East End Dining,51.75,52.96,52.37,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
 23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),51.93,33.45,51.59,Grab-and-Go Espresso & Click-Collect Hub,Moderate Omnichannel / Convenience Service Gap
-40,Lonsdale St-Spring St (West),Chinatown & East End Dining,49.95,32.67,46.61,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,49.95,32.67,46.61,"Wellness, Pharmacy & Neighborhood Essentials",Selective Experiential Showroom Niche
 9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),51.09,14.18,46.54,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-39,Alfred Place,Chinatown & East End Dining,56.49,13.91,45.88,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
+39,Alfred Place,Chinatown & East End Dining,56.49,13.91,45.88,"Wellness, Pharmacy & Neighborhood Essentials",Selective Experiential Showroom Niche
 59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),49.2,18.02,45.59,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),46.22,28.23,44.12,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),42.04,37.91,43.03,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),37.33,45.37,43.01,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),46.22,28.23,44.12,"Wellness, Pharmacy & Neighborhood Essentials",Selective Experiential Showroom Niche
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),42.04,37.91,43.03,"Wellness, Pharmacy & Neighborhood Essentials",Selective Experiential Showroom Niche
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),37.33,45.37,43.01,"Wellness, Pharmacy & Neighborhood Essentials",Selective Experiential Showroom Niche
 34,Flinders St-Spark La,Chinatown & East End Dining,46.27,22.3,42.33,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-50,Faraday St-Lygon St (West),Northern University Corridor,36.53,50.45,41.22,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),40.49,32.96,41.2,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-31,Lygon St (West),Northern University Corridor,32.69,53.32,39.71,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
+50,Faraday St-Lygon St (West),Northern University Corridor,36.53,50.45,41.22,Artisan Hospitality & Evening Concept Store,Selective Experiential Showroom Niche
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),40.49,32.96,41.2,"Wellness, Pharmacy & Neighborhood Essentials",Selective Experiential Showroom Niche
+31,Lygon St (West),Northern University Corridor,32.69,53.32,39.71,Artisan Hospitality & Evening Concept Store,Selective Experiential Showroom Niche
 17,Collins Place (South),Chinatown & East End Dining,29.53,30.95,39.44,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-12,New Quay,Docklands Harbourside Precinct,34.25,50.23,38.92,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
+12,New Quay,Docklands Harbourside Precinct,34.25,50.23,38.92,Artisan Hospitality & Evening Concept Store,Selective Experiential Showroom Niche
 18,Collins Place (North),Chinatown & East End Dining,28.55,21.95,38.24,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
 10,Victoria Point,Docklands Harbourside Precinct,36.64,19.95,38.12,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-37,Lygon St (East),Northern University Corridor,34.21,39.03,36.67,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
+37,Lygon St (East),Northern University Corridor,34.21,39.03,36.67,"Wellness, Pharmacy & Neighborhood Essentials",Selective Experiential Showroom Niche
 8,Webb Bridge,Southbank Promenade & Waterfront,39.87,9.96,35.68,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-11,Waterfront City,Docklands Harbourside Precinct,30.75,51.92,35.4,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-54,Lincoln-Swanston(West),Northern University Corridor,34.69,21.21,33.84,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-42,Grattan St-Swanston St (West),Northern University Corridor,32.42,25.98,32.6,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-46,Pelham St (S),Northern University Corridor,31.28,8.95,28.09,Grab-and-Go Espresso & Click-Collect Hub,Selective Experiential Showroom Niche
-43,Monash Rd-Swanston St (West),Northern University Corridor,28.98,10.79,27.24,Grab-and-Go Espresso & Click-Collect Hub,Saturated Core: Differentiation Required
-44,Tin Alley-Swanston St (West),Northern University Corridor,27.8,3.46,24.68,Grab-and-Go Espresso & Click-Collect Hub,Saturated Core: Differentiation Required
+11,Waterfront City,Docklands Harbourside Precinct,30.75,51.92,35.4,Artisan Hospitality & Evening Concept Store,Selective Experiential Showroom Niche
+54,Lincoln-Swanston(West),Northern University Corridor,34.69,21.21,33.84,"Wellness, Pharmacy & Neighborhood Essentials",Selective Experiential Showroom Niche
+42,Grattan St-Swanston St (West),Northern University Corridor,32.42,25.98,32.6,"Wellness, Pharmacy & Neighborhood Essentials",Selective Experiential Showroom Niche
+46,Pelham St (S),Northern University Corridor,31.28,8.95,28.09,"Wellness, Pharmacy & Neighborhood Essentials",Selective Experiential Showroom Niche
+43,Monash Rd-Swanston St (West),Northern University Corridor,28.98,10.79,27.24,"Wellness, Pharmacy & Neighborhood Essentials",Saturated Core: Differentiation Required
+44,Tin Alley-Swanston St (West),Northern University Corridor,27.8,3.46,24.68,"Wellness, Pharmacy & Neighborhood Essentials",Saturated Core: Differentiation Required
