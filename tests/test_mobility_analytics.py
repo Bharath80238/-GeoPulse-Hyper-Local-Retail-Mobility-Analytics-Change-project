@@ -583,5 +583,222 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
         self.assertGreaterEqual(audit["site_level_tables_passed"], 16)
         self.assertEqual(audit["overall_pipeline_status"], "PASS")
 
+    def _assert_site_report(self, csv_name, json_name, score_col, min_val=0.0, max_val=100.0, json_key=None):
+        """Assert standard 58-sensor CSV/JSON deliverable invariants and score bounds."""
+        csv_path = os.path.join(REPORTS_DIR, csv_name)
+        json_path = os.path.join(REPORTS_DIR, json_name)
+        self.assertTrue(os.path.exists(csv_path), f"Missing {csv_name}")
+        self.assertTrue(os.path.exists(json_path), f"Missing {json_name}")
+
+        df = pd.read_csv(csv_path)
+        self.assertEqual(len(df), 58)
+        self.assertEqual(df["sensor_id"].nunique(), 58)
+        self.assertIn(score_col, df.columns)
+        self.assertEqual(int(df[[score_col, "sensor_id"]].isna().sum().sum()), 0)
+        self.assertTrue(df[score_col].between(min_val, max_val).all())
+
+        with open(json_path, "r", encoding="utf-8") as f:
+            summary = json.load(f)
+        if json_key:
+            self.assertIn(json_key, summary)
+        return df, summary
+
+    def test_34_shared_mobility_report_helpers(self):
+        """Verify shared clamping, safe division, normalization, and threshold tiering helpers."""
+        from src.mobility_report_helpers import (
+            classify_tier,
+            clamp_score,
+            load_merged_sensor_frame,
+            normalize_min_max,
+            safe_ratio,
+        )
+
+        self.assertEqual(clamp_score(120.4), 100.0)
+        self.assertEqual(clamp_score(-5.2), 0.0)
+        self.assertEqual(safe_ratio(10, 0, default=1.5), 1.5)
+        self.assertEqual(classify_tier(75.0, [(70.0, "High"), (40.0, "Mid")], "Low"), "High")
+        self.assertEqual(classify_tier(20.0, [(70.0, "High"), (40.0, "Mid")], "Low"), "Low")
+        scaled = normalize_min_max(pd.Series([10.0, 20.0, 30.0]))
+        self.assertEqual(list(scaled), [0.0, 50.0, 100.0])
+        merged = load_merged_sensor_frame([
+            ("store_viability_rankings.csv", ["sensor_id", "store_viability_index"]),
+            ("esg_sustainable_location_scores.csv", ["sensor_id", "esg_retail_location_score"]),
+        ])
+        self.assertEqual(len(merged), 58)
+
+    def test_35_tourist_vs_local_cohorts(self):
+        """Verify tourist vs local commuter segmentation and share bounds."""
+        df, _ = self._assert_site_report(
+            "tourist_local_cohort_profiles.csv",
+            "tourist_local_cohort_summary.json",
+            "tourist_leisure_index",
+            json_key="cohort_distribution",
+        )
+        self.assertTrue(df["local_commuter_share_pct"].between(12.0, 88.0).all())
+
+    def test_36_popup_kiosk_suitability(self):
+        """Verify pop-up kiosk suitability ranking across 58 corridors."""
+        df, _ = self._assert_site_report(
+            "popup_kiosk_suitability.csv",
+            "popup_kiosk_summary.json",
+            "popup_kiosk_suitability_score",
+            json_key="top_kiosk_site",
+        )
+        self.assertTrue((df["avg_hourly_footfall"] > 0).all())
+
+    def test_37_night_economy_hospitality(self):
+        """Verify night economy hospitality index and evening revenue yields."""
+        df, summary = self._assert_site_report(
+            "night_economy_hospitality_scores.csv",
+            "night_economy_summary.json",
+            "night_economy_hospitality_index",
+            json_key="total_projected_evening_revenue_aud",
+        )
+        self.assertGreater(summary["total_projected_evening_revenue_aud"], 0.0)
+        self.assertTrue((df["projected_evening_revenue_aud"] > 0).all())
+
+    def test_38_ev_micromobility_hub_siting(self):
+        """Verify EV/e-bike micromobility hub scores and dock bay sizing."""
+        df, summary = self._assert_site_report(
+            "ev_micromobility_hub_scores.csv",
+            "ev_micromobility_summary.json",
+            "ev_micromobility_hub_score",
+            json_key="total_recommended_dock_bays",
+        )
+        self.assertTrue(df["recommended_dock_bays"].between(4, 20).all())
+        self.assertGreater(summary["total_recommended_dock_bays"], 232)
+
+    def test_39_click_collect_locker_optimizer(self):
+        """Verify smart parcel locker scoring and daily parcel handover volumes."""
+        df, _ = self._assert_site_report(
+            "click_collect_locker_plan.csv",
+            "click_collect_locker_summary.json",
+            "locker_deployment_score",
+            json_key="total_projected_daily_parcels",
+        )
+        self.assertTrue((df["projected_daily_parcel_handovers"] >= 25).all())
+
+    def test_40_rent_negotiation_leverage(self):
+        """Verify lease rent negotiation leverage index and rent ratios."""
+        df, _ = self._assert_site_report(
+            "rent_negotiation_leverage.csv",
+            "rent_negotiation_summary.json",
+            "tenant_negotiation_leverage_index",
+            json_key="highest_tenant_leverage_site",
+        )
+        self.assertTrue((df["sustainable_rent_to_gmv_ratio"] > 0).all())
+
+    def test_41_dwell_monetization_matrix(self):
+        """Verify corridor dwell capture efficiency and revenue per 1k pedestrians."""
+        df, _ = self._assert_site_report(
+            "dwell_monetization_matrix.csv",
+            "dwell_monetization_summary.json",
+            "dwell_capture_efficiency_score",
+            json_key="mean_revenue_per_1k_pedestrians_aud",
+        )
+        self.assertTrue((df["revenue_per_1k_pedestrians_aud"] > 0).all())
+
+    def test_42_weather_contingency_retail_plan(self):
+        """Verify wet-weather footfall retention ratios and contingency playbooks."""
+        df, _ = self._assert_site_report(
+            "weather_contingency_retail_plan.csv",
+            "weather_contingency_summary.json",
+            "weather_contingency_resilience_score",
+            json_key="mean_wet_day_retention_pct",
+        )
+        self.assertTrue((df["wet_day_footfall_retention_pct"] > 0).all())
+
+    def test_43_anchor_tenant_spillover(self):
+        """Verify LISA halo spillover indices and projected daily halo pedestrians."""
+        df, _ = self._assert_site_report(
+            "anchor_spillover_estimates.csv",
+            "anchor_spillover_summary.json",
+            "anchor_halo_spillover_index",
+            json_key="total_projected_daily_halo_pedestrians",
+        )
+        self.assertTrue((df["projected_daily_halo_pedestrians"] >= 0).all())
+
+    def test_44_crowd_security_patrol_roster(self):
+        """Verify patrol urgency scoring and allocated concierge hours."""
+        df, summary = self._assert_site_report(
+            "crowd_security_patrol_roster.csv",
+            "crowd_security_summary.json",
+            "patrol_urgency_index",
+            json_key="total_daily_patrol_hours",
+        )
+        self.assertTrue(df["recommended_daily_patrol_hours"].between(4.0, 28.0).all())
+        self.assertGreater(summary["total_daily_patrol_hours"], 230.0)
+
+    def test_45_retail_lease_renewal_risk(self):
+        """Verify multi-year lease renewal downside risk scores across 58 locations."""
+        self._assert_site_report(
+            "lease_renewal_risk_scores.csv",
+            "lease_renewal_risk_summary.json",
+            "lease_renewal_risk_score",
+            json_key="highest_risk_site",
+        )
+
+    def test_46_franchise_territory_bundles(self):
+        """Verify multi-unit franchise bundle fit scores and annual turnover inclusion."""
+        df, _ = self._assert_site_report(
+            "franchise_territory_bundles.csv",
+            "franchise_territory_summary.json",
+            "franchise_bundle_fit_score",
+            json_key="bundle_counts",
+        )
+        self.assertTrue((df["estimated_annual_turnover_aud"] > 0).all())
+
+    def test_47_smart_lighting_energy_schedule(self):
+        """Verify storefront smart lighting dimming schedules and energy reduction bounds."""
+        df, _ = self._assert_site_report(
+            "smart_lighting_energy_schedule.csv",
+            "smart_lighting_summary.json",
+            "projected_energy_reduction_pct",
+            min_val=8.0,
+            max_val=48.0,
+            json_key="mean_energy_reduction_pct",
+        )
+        self.assertTrue(df["illumination_roi_score"].between(0.0, 100.0).all())
+
+    def test_48_retail_category_gap_detector(self):
+        """Verify underserved retail category detection across 58 CBD precincts."""
+        df, _ = self._assert_site_report(
+            "retail_category_gaps.csv",
+            "retail_category_gap_summary.json",
+            "category_gap_opportunity_score",
+            json_key="category_gap_breakdown",
+        )
+        self.assertGreaterEqual(df["priority_unmet_category"].nunique(), 2)
+
+    def test_49_store_accessibility_inclusion(self):
+        """Verify step-free walkway inclusion scores and accessibility grades."""
+        self._assert_site_report(
+            "accessibility_inclusion_audit.csv",
+            "accessibility_inclusion_summary.json",
+            "accessibility_inclusion_score",
+            json_key="grade_distribution",
+        )
+
+    def test_50_executive_kpi_and_32_table_audit(self):
+        """Verify executive composite KPI ranking, 32-table audit PASS, and 32 loader summaries."""
+        from src.dashboard_data_loader import load_dashboard_bundle
+
+        df, summary = self._assert_site_report(
+            "executive_kpi_leaderboard.csv",
+            "executive_kpi_summary.json",
+            "executive_composite_kpi",
+            json_key="top_1_location",
+        )
+        self.assertEqual(list(df["leaderboard_rank"]), list(range(1, 59)))
+        self.assertGreater(summary["top_1_composite_kpi"], 50.0)
+
+        df_inv = pd.read_csv(os.path.join(REPORTS_DIR, "analytical_deliverables_inventory.csv"))
+        self.assertEqual(len(df_inv), 32)
+        self.assertTrue((df_inv["audit_status"] == "PASS").all())
+
+        bundle = load_dashboard_bundle()
+        self.assertEqual(len(bundle["sites_df"]), 58)
+        self.assertEqual(len(bundle["summaries"]), 32)
+
 if __name__ == '__main__':
     unittest.main()
