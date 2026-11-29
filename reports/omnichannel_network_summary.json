@@ -1,0 +1,80 @@
+{
+  "module": "omnichannel_fulfillment_router",
+  "author": "Amit Prajapati (Member 3)",
+  "total_nodes_classified": 58,
+  "fulfillment_role_distribution": {
+    "Urban Dark-Store / 1000m Micro-Fulfillment Hub": 32,
+    "Neighborhood Satellite Pick-Up & Return Node": 15,
+    "Commuter BOPIS / Smart Click-and-Collect Hub": 6,
+    "Experiential Flagship & Same-Day Concierge": 5
+  },
+  "top_5_bopis_commuter_hubs": [
+    {
+      "sensor_name": "Flagstaff Station",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "commute_intensity_ratio": 2.79,
+      "bopis_suitability_score": 75.49
+    },
+    {
+      "sensor_name": "Flinders Street Station Underpass",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "commute_intensity_ratio": 1.71,
+      "bopis_suitability_score": 65.77
+    },
+    {
+      "sensor_name": "Collins Place (North)",
+      "precinct_name": "Chinatown & East End Dining",
+      "commute_intensity_ratio": 2.33,
+      "bopis_suitability_score": 64.24
+    },
+    {
+      "sensor_name": "Bourke St Bridge",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "commute_intensity_ratio": 2.49,
+      "bopis_suitability_score": 62.22
+    },
+    {
+      "sensor_name": "Collins St (North)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "commute_intensity_ratio": 1.19,
+      "bopis_suitability_score": 60.42
+    }
+  ],
+  "top_5_dark_store_microhubs": [
+    {
+      "sensor_name": "Flinders St-Spark La",
+      "precinct_name": "Chinatown & East End Dining",
+      "rent_per_sqm_aud": 1154.76,
+      "tertiary_footfall_pool": 17670.8,
+      "dark_store_suitability_score": 94.8
+    },
+    {
+      "sensor_name": "Flagstaff Station",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "rent_per_sqm_aud": 4643.24,
+      "tertiary_footfall_pool": 15736.7,
+      "dark_store_suitability_score": 93.54
+    },
+    {
+      "sensor_name": "Queen St (West)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "rent_per_sqm_aud": 1930.12,
+      "tertiary_footfall_pool": 14324.4,
+      "dark_store_suitability_score": 92.4
+    },
+    {
+      "sensor_name": "Lonsdale St-Spring St (West)",
+      "precinct_name": "Chinatown & East End Dining",
+      "rent_per_sqm_aud": 1655.77,
+      "tertiary_footfall_pool": 14217.7,
+      "dark_store_suitability_score": 92.36
+    },
+    {
+      "sensor_name": "Sandridge Bridge",
+      "precinct_name": "Southbank Promenade & Waterfront",
+      "rent_per_sqm_aud": 1900.45,
+      "tertiary_footfall_pool": 11646.8,
+      "dark_store_suitability_score": 81.7
+    }
+  ]
+}

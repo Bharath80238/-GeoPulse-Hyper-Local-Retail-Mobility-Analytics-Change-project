@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,transit_role,store_viability_index,rent_per_sqm_aud,tertiary_footfall_pool,commute_intensity_ratio,bopis_suitability_score,dark_store_suitability_score,omnichannel_fulfillment_role
+34,Flinders St-Spark La,Chinatown & East End Dining,Major Rail Terminal / High-Volume Gateway,41.61,1154.76,17670.8,1.51,43.43,94.8,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,49.49,4643.24,15736.7,2.79,75.49,93.54,Commuter BOPIS / Smart Click-and-Collect Hub
+36,Queen St (West),Central Retail Core (Bourke St Mall),Pedestrian Laneway / Local Destination,60.62,1930.12,14324.4,1.38,51.32,92.4,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,Pedestrian Laneway / Local Destination,46.22,1655.77,14217.7,1.43,40.53,92.36,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+14,Sandridge Bridge,Southbank Promenade & Waterfront,Pedestrian Laneway / Local Destination,62.37,1900.45,11646.8,1.55,52.84,81.7,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+18,Collins Place (North),Chinatown & East End Dining,High-Frequency Tram Commercial Spine,40.95,2025.09,17417.8,2.33,64.24,78.72,Commuter BOPIS / Smart Click-and-Collect Hub
+39,Alfred Place,Chinatown & East End Dining,Pedestrian Laneway / Local Destination,32.23,1612.0,9562.7,1.39,51.91,78.4,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+17,Collins Place (South),Chinatown & East End Dining,High-Frequency Tram Commercial Spine,45.83,2934.18,17417.8,1.94,54.67,78.15,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+7,Birrarung Marr,Chinatown & East End Dining,Pedestrian Laneway / Local Destination,34.68,4353.81,10034.8,1.5,46.04,77.82,Neighborhood Satellite Pick-Up & Return Node
+59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,45.39,1116.86,10820.1,1.69,54.66,76.0,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+8,Webb Bridge,Southbank Promenade & Waterfront,Pedestrian Laneway / Local Destination,40.74,731.97,4555.7,1.74,41.66,73.56,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,55.24,1284.87,8257.4,1.03,46.18,72.16,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),Pedestrian Laneway / Local Destination,73.29,3229.75,9891.9,1.03,46.35,72.08,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),High-Frequency Tram Commercial Spine,74.55,6849.73,9985.3,1.28,49.26,71.63,Neighborhood Satellite Pick-Up & Return Node
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),High-Frequency Tram Commercial Spine,68.07,3444.14,8859.5,1.06,36.89,71.5,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,63.38,3007.42,9137.8,1.33,43.57,71.45,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+54,Lincoln-Swanston(West),Northern University Corridor,High-Frequency Tram Commercial Spine,32.93,1047.75,7017.0,1.38,36.05,71.43,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,53.27,1126.02,8988.9,1.13,38.57,71.38,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,74.56,3929.02,10570.8,0.99,47.28,71.03,Neighborhood Satellite Pick-Up & Return Node
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,Pedestrian Laneway / Local Destination,74.96,6438.11,4998.4,1.5,38.06,70.88,Neighborhood Satellite Pick-Up & Return Node
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,54.32,1272.31,6619.0,1.25,31.84,70.61,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+28,The Arts Centre,Southbank Promenade & Waterfront,Pedestrian Laneway / Local Destination,75.23,6427.33,7968.5,1.45,46.07,70.37,Neighborhood Satellite Pick-Up & Return Node
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,70.21,3635.09,9152.7,0.92,50.23,70.12,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,67.48,3094.92,12287.9,1.26,52.9,69.61,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,79.69,12773.78,10674.0,1.38,57.96,69.26,Experiential Flagship & Same-Day Concierge
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,70.34,7034.71,10791.9,1.71,65.77,69.02,Commuter BOPIS / Smart Click-and-Collect Hub
+10,Victoria Point,Docklands Harbourside Precinct,Pedestrian Laneway / Local Destination,29.77,1729.2,3873.1,2.25,54.41,68.7,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,Pedestrian Laneway / Local Destination,54.74,2535.22,7060.2,1.33,48.85,68.13,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,72.64,5687.94,7993.1,1.41,58.83,68.03,Commuter BOPIS / Smart Click-and-Collect Hub
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,57.76,1622.29,7108.1,1.11,31.01,67.75,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+35,Southbank,Southbank Promenade & Waterfront,Pedestrian Laneway / Local Destination,75.66,6389.82,9912.7,1.44,53.5,67.66,Neighborhood Satellite Pick-Up & Return Node
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,63.85,2054.64,10828.5,1.24,52.35,67.34,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+46,Pelham St (S),Northern University Corridor,Pedestrian Laneway / Local Destination,25.93,723.03,4699.4,1.42,35.1,66.99,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,56.89,1627.85,6914.3,0.9,29.74,66.91,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+37,Lygon St (East),Northern University Corridor,Pedestrian Laneway / Local Destination,37.42,1299.59,5681.4,1.06,27.29,66.47,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,High-Frequency Tram Commercial Spine,56.24,7152.54,8620.6,0.94,40.29,65.1,Neighborhood Satellite Pick-Up & Return Node
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,55.59,2755.64,6362.1,1.87,52.87,64.01,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,66.94,5622.47,4035.5,1.79,48.77,63.73,Neighborhood Satellite Pick-Up & Return Node
+12,New Quay,Docklands Harbourside Precinct,Pedestrian Laneway / Local Destination,36.15,1624.7,1959.4,1.11,25.37,63.63,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+15,State Library,Central Retail Core (Bourke St Mall),Pedestrian Laneway / Local Destination,69.69,4821.24,8683.0,1.17,49.76,63.17,Neighborhood Satellite Pick-Up & Return Node
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,43.22,2810.41,2313.1,2.38,60.37,63.1,Commuter BOPIS / Smart Click-and-Collect Hub
+11,Waterfront City,Docklands Harbourside Precinct,Pedestrian Laneway / Local Destination,26.97,935.38,1016.0,0.91,20.1,62.17,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),High-Frequency Tram Commercial Spine,52.38,5239.73,2519.0,2.49,62.22,61.31,Commuter BOPIS / Smart Click-and-Collect Hub
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,74.9,6482.0,7591.3,1.2,58.56,61.24,Neighborhood Satellite Pick-Up & Return Node
+50,Faraday St-Lygon St (West),Northern University Corridor,Pedestrian Laneway / Local Destination,43.95,1555.56,220.7,1.14,26.35,60.27,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,68.73,6156.96,8860.1,1.0,52.97,59.66,Neighborhood Satellite Pick-Up & Return Node
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,71.53,10029.49,6362.1,1.9,51.31,59.47,Neighborhood Satellite Pick-Up & Return Node
+42,Grattan St-Swanston St (West),Northern University Corridor,High-Frequency Tram Commercial Spine,34.28,1820.49,1193.6,1.23,29.22,58.92,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+31,Lygon St (West),Northern University Corridor,Pedestrian Laneway / Local Destination,43.35,1407.08,1906.8,1.03,24.94,58.84,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+44,Tin Alley-Swanston St (West),Northern University Corridor,High-Frequency Tram Commercial Spine,23.27,509.12,378.9,1.49,34.92,57.49,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+43,Monash Rd-Swanston St (West),Northern University Corridor,High-Frequency Tram Commercial Spine,26.39,928.66,411.6,1.43,33.94,57.29,Urban Dark-Store / 1000m Micro-Fulfillment Hub
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,70.74,7466.66,6609.9,0.99,51.1,54.33,Neighborhood Satellite Pick-Up & Return Node
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),Major Rail Terminal / High-Volume Gateway,75.73,32853.21,9790.0,1.25,43.53,54.03,Experiential Flagship & Same-Day Concierge
+16,Australia on Collins,Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,65.43,4703.98,5725.4,1.06,57.5,52.71,Neighborhood Satellite Pick-Up & Return Node
+53,Collins St (North),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,69.14,5271.37,5725.4,1.19,60.42,52.36,Neighborhood Satellite Pick-Up & Return Node
+3,Melbourne Central,Central Retail Core (Bourke St Mall),Major Rail Terminal / High-Volume Gateway,76.65,35614.41,8821.7,1.09,40.51,44.2,Experiential Flagship & Same-Day Concierge
+4,Town Hall (West),Central Retail Core (Bourke St Mall),Pedestrian Laneway / Local Destination,79.07,48010.4,6051.6,1.04,41.59,33.76,Experiential Flagship & Same-Day Concierge
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),Major Rail Terminal / High-Volume Gateway,83.72,64491.55,6658.0,1.34,42.99,29.33,Experiential Flagship & Same-Day Concierge
