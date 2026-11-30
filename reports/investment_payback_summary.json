@@ -1,0 +1,62 @@
+{
+  "module": "lease_roi_payback_calculator",
+  "author": "Amit Prajapati (Member 3)",
+  "total_sites_evaluated": 58,
+  "profitable_sites_count": 51,
+  "median_payback_months_profitable": 11.1,
+  "total_network_5yr_npv_aud": 179633200.83,
+  "investment_rating_counts": {
+    "AAA Prime Fast Payback (<12 mo)": 18,
+    "A Strong Commercial Yield (12-24 mo)": 14,
+    "C Caution / Extended Payback (>48 mo)": 14,
+    "C Unprofitable / Do Not Lease": 7,
+    "B Moderate Return (24-48 mo)": 5
+  },
+  "top_5_npv_locations": [
+    {
+      "sensor_name": "Flinders La-Swanston St (West)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "recommended_tenant": "Luxury / Flagship Brand",
+      "estimated_annual_ebitda_aud": 10357712.16,
+      "payback_period_months": 1.0,
+      "five_year_lease_npv_aud": 40505341.3,
+      "investment_rating": "A Strong Commercial Yield (12-24 mo)"
+    },
+    {
+      "sensor_name": "Town Hall (West)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "recommended_tenant": "Luxury / Flagship Brand",
+      "estimated_annual_ebitda_aud": 7737350.97,
+      "payback_period_months": 1.3,
+      "five_year_lease_npv_aud": 30042998.88,
+      "investment_rating": "AAA Prime Fast Payback (<12 mo)"
+    },
+    {
+      "sensor_name": "Melbourne Central",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "recommended_tenant": "Luxury / Flagship Brand",
+      "estimated_annual_ebitda_aud": 5695815.54,
+      "payback_period_months": 1.8,
+      "five_year_lease_npv_aud": 21891739.88,
+      "investment_rating": "AAA Prime Fast Payback (<12 mo)"
+    },
+    {
+      "sensor_name": "Melbourne Central-Elizabeth St (East)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "recommended_tenant": "Luxury / Flagship Brand",
+      "estimated_annual_ebitda_aud": 5279925.13,
+      "payback_period_months": 1.9,
+      "five_year_lease_npv_aud": 20231210.06,
+      "investment_rating": "AAA Prime Fast Payback (<12 mo)"
+    },
+    {
+      "sensor_name": "Flinders St-Elizabeth St (East)",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "recommended_tenant": "QSR / Grab-and-Go",
+      "estimated_annual_ebitda_aud": 2248107.6,
+      "payback_period_months": 2.0,
+      "five_year_lease_npv_aud": 8596041.78,
+      "investment_rating": "A Strong Commercial Yield (12-24 mo)"
+    }
+  ]
+}
