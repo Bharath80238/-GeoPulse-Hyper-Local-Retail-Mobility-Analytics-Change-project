@@ -327,5 +327,29 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
         self.assertIn("highest_synergy_pair", data)
         self.assertIn("precinct_tenant_diversity_profiles", data)
 
+    def test_21_shift_staffing_optimizer(self):
+        """Verify shift staffing FTE scheduling and deployment model classifications."""
+        staffing_csv = os.path.join(REPORTS_DIR, "shift_staffing_recommendations.csv")
+        staffing_json = os.path.join(REPORTS_DIR, "staffing_optimization_summary.json")
+
+        self.assertTrue(os.path.exists(staffing_csv), "shift_staffing_recommendations.csv must exist")
+        self.assertTrue(os.path.exists(staffing_json), "staffing_optimization_summary.json must exist")
+
+        df_staff = pd.read_csv(staffing_csv)
+        self.assertIn("morning_shift_fte", df_staff.columns)
+        self.assertIn("peak_shift_fte", df_staff.columns)
+        self.assertIn("total_daily_staff_hours", df_staff.columns)
+        self.assertIn("staffing_deployment_model", df_staff.columns)
+        self.assertEqual(len(df_staff), 58, "Must schedule all 58 active catchment sensors")
+        self.assertTrue((df_staff['peak_shift_fte'] >= 1).all())
+        self.assertTrue((df_staff['total_daily_staff_hours'] > 0).all())
+        self.assertTrue((df_staff['labor_efficiency_score'] >= 0.0).all())
+        self.assertTrue((df_staff['labor_efficiency_score'] <= 100.0).all())
+
+        with open(staffing_json, 'r') as f:
+            summary = json.load(f)
+        self.assertEqual(summary["total_nodes_scheduled"], 58)
+        self.assertIn("precinct_labor_benchmarks", summary)
+
 if __name__ == '__main__':
     unittest.main()
