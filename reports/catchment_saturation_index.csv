@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,lisa_cluster,store_viability_index,effective_capture_potential,primary_catchment_sensor_count,footfall_per_catchment_node,proximate_competitors_350m,mean_overlap_cri,max_overlap_cri,white_space_opportunity_index,market_saturation_tier
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),83.72,8222.9,7,1363.0,7,24.13,34.31,83.8,High-Density Contested Core
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),79.69,7694.2,6,1369.22,8,21.68,36.16,80.36,Hyper-Saturated Cluster
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),72.64,7186.0,6,1377.55,7,23.57,37.29,76.64,High-Density Contested Core
+4,Town Hall (West),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),79.07,8367.5,7,1193.84,9,31.7,52.96,75.89,Hyper-Saturated Cluster
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),74.9,8411.2,8,1126.04,11,31.5,59.22,72.57,Hyper-Saturated Cluster
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),70.21,7783.3,9,927.69,12,27.77,43.36,71.53,Hyper-Saturated Cluster
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),70.34,7241.2,6,1254.65,6,28.66,52.41,70.44,High-Density Contested Core
+53,Collins St (North),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),69.14,8834.4,7,1364.44,7,38.36,82.83,68.83,Hyper-Saturated Cluster
+16,Australia on Collins,Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),65.43,8834.4,7,1364.44,7,35.53,82.83,68.08,Hyper-Saturated Cluster
+14,Sandridge Bridge,Southbank Promenade & Waterfront,Low-High (Underperforming Corridor Island),62.37,4601.2,2,1201.1,3,15.26,21.41,66.8,Underserved White-Space Opportunity
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),75.73,6449.7,6,787.25,8,28.05,39.77,66.66,Hyper-Saturated Cluster
+35,Southbank,Southbank Promenade & Waterfront,High-High (Prime Retail Hotspot),75.66,5754.6,4,1288.62,6,24.61,52.41,65.86,High-Density Contested Core
+28,The Arts Centre,Southbank Promenade & Waterfront,High-High (Prime Retail Hotspot),75.23,3870.2,2,1228.3,3,21.63,25.9,65.37,Underserved White-Space Opportunity
+36,Queen St (West),Central Retail Core (Bourke St Mall),Low-High (Underperforming Corridor Island),60.62,5225.0,0,333.0,0,0.0,0.0,65.3,Underserved White-Space Opportunity
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),73.29,6154.3,6,814.33,8,28.4,42.47,64.47,Hyper-Saturated Cluster
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),74.56,6669.4,7,758.36,9,26.3,50.38,63.8,Hyper-Saturated Cluster
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),68.73,8184.6,9,967.0,14,28.68,76.54,63.37,Hyper-Saturated Cluster
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),70.74,7883.5,7,1011.4,10,33.62,76.54,63.06,Hyper-Saturated Cluster
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),High-Low (Isolated Retail Island),74.55,5683.9,10,601.31,11,19.75,35.95,62.29,Hyper-Saturated Cluster
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,High-High (Prime Retail Hotspot),74.96,1606.1,0,1066.2,0,0.0,0.0,62.0,Underserved White-Space Opportunity
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),Low-High (Underperforming Corridor Island),55.24,5961.2,9,653.61,10,18.69,33.91,60.78,Hyper-Saturated Cluster
+3,Melbourne Central,Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),76.65,6856.1,9,751.97,12,23.69,64.41,60.69,Hyper-Saturated Cluster
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),66.94,2480.0,2,1344.6,3,21.17,22.89,60.31,Balanced Growth Pocket
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),49.49,3121.0,0,715.4,0,0.0,0.0,58.98,Balanced Growth Pocket
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,High-High (Prime Retail Hotspot),54.74,4956.5,4,934.82,5,22.21,37.29,58.85,High-Density Contested Core
+15,State Library,Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),69.69,6293.6,7,742.87,10,25.18,64.41,56.91,Hyper-Saturated Cluster
+39,Alfred Place,Chinatown & East End Dining,Low-High (Underperforming Corridor Island),32.23,5288.0,4,520.7,5,15.36,18.58,56.49,High-Density Contested Core
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),High-High (Prime Retail Hotspot),67.48,6407.7,5,804.64,9,24.69,71.9,55.4,Hyper-Saturated Cluster
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),71.53,2800.4,2,1344.6,3,26.7,47.6,55.12,High-Density Contested Core
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),Low-High (Underperforming Corridor Island),63.85,6308.4,5,804.64,8,24.0,71.9,54.27,Hyper-Saturated Cluster
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,Low-High (Underperforming Corridor Island),56.24,5490.5,4,600.65,6,26.02,50.38,53.51,High-Density Contested Core
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),52.38,1659.9,1,1136.4,3,17.16,21.38,52.1,Balanced Growth Pocket
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),High-High (Prime Retail Hotspot),55.59,2800.4,2,1344.6,3,28.37,47.6,51.93,High-Density Contested Core
+7,Birrarung Marr,Chinatown & East End Dining,Low-High (Underperforming Corridor Island),34.68,3410.7,1,707.8,2,13.84,17.84,51.75,Balanced Growth Pocket
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),Low-High (Underperforming Corridor Island),43.22,1661.4,1,1136.4,3,15.51,18.65,51.09,Balanced Growth Pocket
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),High-Low (Isolated Retail Island),68.07,3666.6,6,434.33,7,22.43,35.95,50.85,High-Density Contested Core
+61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),High-Low (Isolated Retail Island),63.38,3694.1,4,572.15,5,21.69,39.5,50.57,High-Density Contested Core
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,Low-Low (Peripheral Coldspot),46.22,2255.7,0,298.1,0,0.0,0.0,49.95,Balanced Growth Pocket
+59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),Low-High (Underperforming Corridor Island),45.39,4168.9,5,597.78,7,19.06,39.5,49.2,High-Density Contested Core
+34,Flinders St-Spark La,Chinatown & East End Dining,Low-Low (Peripheral Coldspot),41.61,2462.5,2,483.2,2,19.02,19.19,46.27,Balanced Growth Pocket
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),Low-Low (Peripheral Coldspot),53.27,3492.0,4,540.65,6,22.38,43.28,46.22,High-Density Contested Core
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),Low-Low (Peripheral Coldspot),56.89,2704.3,3,393.73,7,23.75,43.28,42.04,High-Density Contested Core
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),Low-Low (Peripheral Coldspot),54.32,1144.3,1,429.3,3,20.91,26.97,40.49,Balanced Growth Pocket
+8,Webb Bridge,Southbank Promenade & Waterfront,Low-Low (Peripheral Coldspot),40.74,646.4,0,88.2,0,0.0,0.0,39.87,Balanced Growth Pocket
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),Low-Low (Peripheral Coldspot),57.76,1786.2,3,248.93,4,26.03,41.48,37.33,High-Density Contested Core
+10,Victoria Point,Docklands Harbourside Precinct,Low-Low (Peripheral Coldspot),29.77,872.5,0,215.7,1,11.46,11.46,36.64,Balanced Growth Pocket
+50,Faraday St-Lygon St (West),Northern University Corridor,Low-Low (Peripheral Coldspot),43.95,459.8,2,231.95,2,14.09,16.32,36.53,Balanced Growth Pocket
+54,Lincoln-Swanston(West),Northern University Corridor,Low-Low (Peripheral Coldspot),32.93,1400.5,1,220.7,2,22.19,27.44,34.69,Balanced Growth Pocket
+12,New Quay,Docklands Harbourside Precinct,Low-Low (Peripheral Coldspot),36.15,398.4,0,198.6,1,16.62,16.62,34.25,Balanced Growth Pocket
+37,Lygon St (East),Northern University Corridor,Low-Low (Peripheral Coldspot),37.42,1138.5,1,413.8,2,26.44,35.94,34.21,Balanced Growth Pocket
+31,Lygon St (West),Northern University Corridor,Low-Low (Peripheral Coldspot),43.35,744.4,2,318.8,2,28.46,35.94,32.69,Balanced Growth Pocket
+42,Grattan St-Swanston St (West),Northern University Corridor,Low-Low (Peripheral Coldspot),34.28,658.7,2,298.25,3,20.75,28.86,32.42,Balanced Growth Pocket
+46,Pelham St (S),Northern University Corridor,Low-Low (Peripheral Coldspot),25.93,908.3,1,220.7,2,19.93,27.44,31.28,Balanced Growth Pocket
+11,Waterfront City,Docklands Harbourside Precinct,Low-Low (Peripheral Coldspot),26.97,221.9,0,117.7,1,16.62,16.62,30.75,Balanced Growth Pocket
+17,Collins Place (South),Chinatown & East End Dining,High-Low (Isolated Retail Island),45.83,2845.5,3,388.63,3,38.03,79.31,29.53,Hyper-Saturated Cluster
+43,Monash Rd-Swanston St (West),Northern University Corridor,Low-Low (Peripheral Coldspot),26.39,580.1,3,229.27,3,25.5,31.31,28.98,Balanced Growth Pocket
+18,Collins Place (North),Chinatown & East End Dining,Low-Low (Peripheral Coldspot),40.95,2845.5,3,388.63,3,38.92,79.31,28.55,Hyper-Saturated Cluster
+44,Tin Alley-Swanston St (West),Northern University Corridor,Low-Low (Peripheral Coldspot),23.27,436.1,2,231.95,2,21.59,31.31,27.8,Balanced Growth Pocket

@@ -106,9 +106,11 @@ GeoPulse/
 │   ├── rent_sensitivity_model.py             # Occupancy cost ratio & rent elasticity
 │   ├── precinct_benchmark_engine.py          # Cross-precinct comparative benchmarking
 │   ├── cross_shopping_affinity.py            # Retail category affinity & multi-stop trip chaining
+│   ├── shift_staffing_optimizer.py           # Retail shift FTE scheduling & trading hours
+│   ├── catchment_saturation_profiler.py      # Competitive density & white-space opportunity index
 │   └── generate_executive_report.py          # Executive dossier & manifest compiler
 └── tests/
-    └── test_mobility_analytics.py            # Automated unit test suite (20/20 tests pass)
+    └── test_mobility_analytics.py            # Automated unit test suite (22/22 tests pass)
 ```
 
 ---
@@ -130,6 +132,10 @@ $$\text{Lift}_{\text{chaining}} = 1.0 + \left(\frac{\text{Synergy}(A, B)}{100}\r
 * **Highest Synergy Pair**: `Luxury / Flagship Brand` $\leftrightarrow$ `Specialty Dining & Cafe` (Score: 68.0, Lift: 1.578x).
 * **Precinct Diversity**: Quantified via normalized Shannon entropy ($H \in [0, 1]$), driving multi-stop dwell retention rates up to $+35\%$.
 
+### 3.4 Spatial Catchment White-Space Opportunity Index (WSOI)
+$$\text{WSOI} = 100 \times \left(0.35 \cdot \hat{C}_{\text{eff}} + 0.30 \cdot \left(1 - \frac{\text{CRI}_{\max}}{100}\right) + 0.20 \cdot \widehat{\text{SVI}} + 0.15 \cdot \hat{H}_{\text{node}}\right)$$
+* Identifies high-capture uncontested pockets (such as Sandridge Bridge, The Arts Centre, and Queen St West) while flagging hyper-saturated overlaps within $350\text{m}$.
+
 ---
 
 ## 4. Verification & Testing
@@ -138,4 +144,4 @@ To execute all unit test suites and verify 100% test pass rate:
 ```powershell
 python -m unittest discover tests
 ```
-*Result: 20/20 tests passed cleanly.*
+*Result: 22/22 tests passed cleanly.*

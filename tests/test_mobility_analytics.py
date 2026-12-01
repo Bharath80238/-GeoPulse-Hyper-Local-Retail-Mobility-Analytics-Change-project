@@ -351,5 +351,28 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
         self.assertEqual(summary["total_nodes_scheduled"], 58)
         self.assertIn("precinct_labor_benchmarks", summary)
 
+    def test_22_catchment_saturation_profiler(self):
+        """Verify spatial saturation index, proximate competitor count, and white-space scores."""
+        sat_csv = os.path.join(REPORTS_DIR, "catchment_saturation_index.csv")
+        sat_json = os.path.join(REPORTS_DIR, "white_space_opportunity_summary.json")
+
+        self.assertTrue(os.path.exists(sat_csv), "catchment_saturation_index.csv must exist")
+        self.assertTrue(os.path.exists(sat_json), "white_space_opportunity_summary.json must exist")
+
+        df_sat = pd.read_csv(sat_csv)
+        self.assertIn("proximate_competitors_350m", df_sat.columns)
+        self.assertIn("white_space_opportunity_index", df_sat.columns)
+        self.assertIn("market_saturation_tier", df_sat.columns)
+        self.assertEqual(len(df_sat), 58, "Must profile all 58 active catchment sensors")
+        self.assertTrue((df_sat['white_space_opportunity_index'] >= 0.0).all())
+        self.assertTrue((df_sat['white_space_opportunity_index'] <= 100.0).all())
+        self.assertTrue((df_sat['max_overlap_cri'] >= 0.0).all())
+
+        with open(sat_json, 'r') as f:
+            data = json.load(f)
+        self.assertEqual(data["total_catchments_profiled"], 58)
+        self.assertIn("top_white_space_opportunities", data)
+        self.assertIn("most_saturated_nodes", data)
+
 if __name__ == '__main__':
     unittest.main()
