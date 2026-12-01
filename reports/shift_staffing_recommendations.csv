@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,primary_recommended_tenant,recommended_trading_window,morning_shift_fte,midday_shift_fte,evening_shift_fte,late_night_shift_fte,peak_shift_fte,total_daily_staff_hours,weekend_flex_buffer_pct,labor_efficiency_score,staffing_deployment_model
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),Luxury / Flagship Brand,Extended Retail Hours (08:00 AM - 09:00 PM),5,4,9,3,9,85,0.0,100.0,High-Throughput Multi-Shift Anchor
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),QSR / Grab-and-Go,Extended Retail Hours (08:00 AM - 09:00 PM),4,4,7,2,7,70,0.0,100.0,High-Throughput Multi-Shift Anchor
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),QSR / Grab-and-Go,Standard Business Hours (06:30 AM - 06:30 PM),6,3,7,0,7,67,0.0,97.34,High-Throughput Multi-Shift Anchor
+4,Town Hall (West),Central Retail Core (Bourke St Mall),Luxury / Flagship Brand,Extended Retail Hours (08:00 AM - 09:00 PM),3,3,7,2,7,61,0.0,100.0,High-Throughput Multi-Shift Anchor
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),QSR / Grab-and-Go,Standard Business Hours (06:30 AM - 06:30 PM),6,2,5,0,6,54,0.0,59.61,High-Throughput Multi-Shift Anchor
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),QSR / Grab-and-Go,Standard Business Hours (06:30 AM - 06:30 PM),5,2,5,0,5,50,0.0,72.03,High-Throughput Multi-Shift Anchor
+3,Melbourne Central,Central Retail Core (Bourke St Mall),Luxury / Flagship Brand,Extended Retail Hours (08:00 AM - 09:00 PM),2,3,5,2,5,49,0.0,99.72,24/7 Extended Night-Shift Rotation
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),QSR / Grab-and-Go,Extended Retail Hours (08:00 AM - 09:00 PM),4,2,5,1,5,49,0.0,93.66,High-Throughput Multi-Shift Anchor
+35,Southbank,Southbank Promenade & Waterfront,Convenience Retail / Essential Services,Extended Retail Hours (08:00 AM - 09:00 PM),3,2,4,2,4,44,0.0,100.0,Lean Core Daytime Roster
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),Convenience Retail / Essential Services,Extended Retail Hours (08:00 AM - 09:00 PM),3,2,4,2,4,44,1.0,96.96,24/7 Extended Night-Shift Rotation
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),Luxury / Flagship Brand,Extended Retail Hours (08:00 AM - 09:00 PM),2,3,5,0,5,43,0.0,100.0,Lean Core Daytime Roster
+28,The Arts Centre,Southbank Promenade & Waterfront,Convenience Retail / Essential Services,Extended Retail Hours (08:00 AM - 09:00 PM),3,2,5,0,5,42,8.0,100.0,Lean Core Daytime Roster
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,Convenience Retail / Essential Services,Extended Retail Hours (08:00 AM - 09:00 PM),3,2,5,0,5,42,0.0,100.0,Lean Core Daytime Roster
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),QSR / Grab-and-Go,Late Trade (11:00 AM - 02:00 AM),2,2,4,2,4,40,0.0,100.0,24/7 Extended Night-Shift Rotation
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),QSR / Grab-and-Go,Standard Business Hours (06:30 AM - 06:30 PM),2,2,5,0,5,38,0.0,100.0,Lean Core Daytime Roster
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),QSR / Grab-and-Go,Standard Business Hours (06:30 AM - 06:30 PM),3,2,4,0,4,38,0.0,97.47,Lean Core Daytime Roster
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),QSR / Grab-and-Go,Extended Retail Hours (08:00 AM - 09:00 PM),2,2,4,1,4,37,0.0,100.0,Lean Core Daytime Roster
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),QSR / Grab-and-Go,Standard Business Hours (06:30 AM - 06:30 PM),2,2,4,0,4,34,0.0,100.0,Lean Core Daytime Roster
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),Convenience Retail / Essential Services,24-Hour Operation / Extended Nighttime License,1,2,3,2,3,32,3.0,91.6,24/7 Extended Night-Shift Rotation
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),Convenience Retail / Essential Services,24-Hour Operation / Extended Nighttime License,1,2,3,2,3,32,0.0,85.79,24/7 Extended Night-Shift Rotation
+53,Collins St (North),Central Retail Core (Bourke St Mall),QSR / Grab-and-Go,Standard Business Hours (06:30 AM - 06:30 PM),2,2,3,0,3,30,0.0,100.0,Lean Core Daytime Roster
+16,Australia on Collins,Central Retail Core (Bourke St Mall),QSR / Grab-and-Go,Standard Business Hours (06:30 AM - 06:30 PM),2,2,3,0,3,30,0.0,100.0,Lean Core Daytime Roster
+15,State Library,Central Retail Core (Bourke St Mall),QSR / Grab-and-Go,Extended Retail Hours (08:00 AM - 09:00 PM),1,2,3,1,3,29,0.0,100.0,Lean Core Daytime Roster
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),Artisan Boutique / Specialty Retail,Standard Business Hours (06:30 AM - 06:30 PM),3,1,3,0,3,29,0.0,52.15,Lean Core Daytime Roster
+17,Collins Place (South),Chinatown & East End Dining,QSR / Grab-and-Go,Standard Business Hours (06:30 AM - 06:30 PM),3,1,2,0,3,25,0.0,82.27,Lean Core Daytime Roster
+18,Collins Place (North),Chinatown & East End Dining,Convenience Retail / Essential Services,Standard Business Hours (06:30 AM - 06:30 PM),3,1,2,0,3,25,0.0,66.7,Lean Core Daytime Roster
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),Convenience Retail / Essential Services,Extended Retail Hours (08:00 AM - 09:00 PM),2,1,2,1,2,24,9.0,100.0,Lean Core Daytime Roster
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),QSR / Grab-and-Go,Standard Business Hours (06:30 AM - 06:30 PM),2,1,2,0,2,21,0.0,89.34,Lean Core Daytime Roster
+10,Victoria Point,Docklands Harbourside Precinct,Artisan Boutique / Specialty Retail,Standard Business Hours (06:30 AM - 06:30 PM),2,1,2,0,2,21,0.0,46.21,Lean Core Daytime Roster
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),Convenience Retail / Essential Services,24-Hour Operation / Extended Nighttime License,1,1,2,1,2,20,13.0,100.0,24/7 Extended Night-Shift Rotation
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),QSR / Grab-and-Go,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,2,1,2,20,0.0,100.0,24/7 Extended Night-Shift Rotation
+61,Swanston St - RMIT Building 14,Flinders Transit Hub (Commuter Spine),QSR / Grab-and-Go,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,2,1,2,20,0.0,100.0,Lean Core Daytime Roster
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,Experiential Dining / Nightlife,24-Hour Operation / Extended Nighttime License,1,1,2,1,2,20,18.0,90.98,24/7 Extended Night-Shift Rotation
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),Convenience Retail / Essential Services,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,2,1,2,20,0.0,79.01,Lean Core Daytime Roster
+36,Queen St (West),Central Retail Core (Bourke St Mall),Convenience Retail / Essential Services,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,2,1,2,20,0.0,74.92,24/7 Extended Night-Shift Rotation
+14,Sandridge Bridge,Southbank Promenade & Waterfront,Convenience Retail / Essential Services,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,2,1,2,20,0.0,73.39,24/7 Extended Night-Shift Rotation
+50,Faraday St-Lygon St (West),Northern University Corridor,Convenience Retail / Essential Services,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,2,1,2,20,22.0,63.45,Weekend-Heavy Casual Flex Roster
+7,Birrarung Marr,Chinatown & East End Dining,Experiential Dining / Nightlife,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,2,1,2,20,61.0,59.13,Weekend-Heavy Casual Flex Roster
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,Convenience Retail / Essential Services,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,2,0,2,17,12.0,100.0,Lean Core Daytime Roster
+31,Lygon St (West),Northern University Corridor,Convenience Retail / Essential Services,24-Hour Operation / Extended Nighttime License,1,1,1,1,1,16,43.0,71.88,24/7 Extended Night-Shift Rotation
+42,Grattan St-Swanston St (West),Northern University Corridor,Artisan Boutique / Specialty Retail,Standard Business Hours (06:30 AM - 06:30 PM),1,1,1,1,1,16,0.0,62.95,Lean Core Daytime Roster
+12,New Quay,Docklands Harbourside Precinct,Artisan Boutique / Specialty Retail,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,1,1,1,16,85.0,55.85,24/7 Extended Night-Shift Rotation
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),Artisan Boutique / Specialty Retail,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,1,1,1,16,27.0,52.55,24/7 Extended Night-Shift Rotation
+37,Lygon St (East),Northern University Corridor,Artisan Boutique / Specialty Retail,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,1,1,1,16,22.0,44.5,24/7 Extended Night-Shift Rotation
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),Artisan Boutique / Specialty Retail,Late Trade (11:00 AM - 02:00 AM),1,1,1,1,1,16,0.0,41.68,24/7 Extended Night-Shift Rotation
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),Artisan Boutique / Specialty Retail,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,1,1,1,16,1.0,36.74,Lean Core Daytime Roster
+54,Lincoln-Swanston(West),Northern University Corridor,Artisan Boutique / Specialty Retail,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,1,1,1,16,0.0,36.38,Lean Core Daytime Roster
+11,Waterfront City,Docklands Harbourside Precinct,Artisan Boutique / Specialty Retail,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,1,1,1,16,229.0,33.11,Weekend-Heavy Casual Flex Roster
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,Convenience Retail / Essential Services,Standard Business Hours (06:30 AM - 06:30 PM),1,1,1,0,1,13,0.0,100.0,Lean Core Daytime Roster
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),Convenience Retail / Essential Services,Standard Business Hours (06:30 AM - 06:30 PM),1,1,1,0,1,13,19.0,97.68,Weekend-Heavy Casual Flex Roster
+39,Alfred Place,Chinatown & East End Dining,Artisan Boutique / Specialty Retail,Standard Business Hours (06:30 AM - 06:30 PM),1,1,1,0,1,13,0.0,69.05,Lean Core Daytime Roster
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),Artisan Boutique / Specialty Retail,Standard Business Hours (06:30 AM - 06:30 PM),1,1,1,0,1,13,22.0,50.93,Weekend-Heavy Casual Flex Roster
+34,Flinders St-Spark La,Chinatown & East End Dining,Artisan Boutique / Specialty Retail,Extended Retail Hours (08:00 AM - 09:00 PM),1,1,1,0,1,13,0.0,48.04,Lean Core Daytime Roster
+59,Swanston St - RMIT Building 80,Flinders Transit Hub (Commuter Spine),Artisan Boutique / Specialty Retail,Standard Business Hours (06:30 AM - 06:30 PM),1,1,1,0,1,13,0.0,45.92,Lean Core Daytime Roster
+43,Monash Rd-Swanston St (West),Northern University Corridor,Artisan Boutique / Specialty Retail,Standard Business Hours (06:30 AM - 06:30 PM),1,1,1,0,1,13,0.0,40.53,Lean Core Daytime Roster
+46,Pelham St (S),Northern University Corridor,Artisan Boutique / Specialty Retail,Standard Business Hours (06:30 AM - 06:30 PM),1,1,1,0,1,13,0.0,31.6,Lean Core Daytime Roster
+8,Webb Bridge,Southbank Promenade & Waterfront,Artisan Boutique / Specialty Retail,Standard Business Hours (06:30 AM - 06:30 PM),1,1,1,0,1,13,0.0,30.53,Lean Core Daytime Roster
+44,Tin Alley-Swanston St (West),Northern University Corridor,Artisan Boutique / Specialty Retail,Standard Business Hours (06:30 AM - 06:30 PM),1,1,1,0,1,13,0.0,22.44,Lean Core Daytime Roster

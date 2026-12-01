@@ -1,0 +1,89 @@
+{
+  "module": "shift_staffing_optimizer",
+  "author": "Amit Prajapati (Member 3)",
+  "total_nodes_scheduled": 58,
+  "total_cbd_daily_labor_hours": 1656,
+  "avg_daily_staff_hours_per_store": 28.55,
+  "late_night_enabled_locations": 31,
+  "deployment_model_counts": {
+    "Lean Core Daytime Roster": 31,
+    "24/7 Extended Night-Shift Rotation": 15,
+    "High-Throughput Multi-Shift Anchor": 7,
+    "Weekend-Heavy Casual Flex Roster": 5
+  },
+  "top_labor_demand_nodes": [
+    {
+      "sensor_name": "Flinders La-Swanston St (West)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "peak_shift_fte": 9,
+      "total_daily_staff_hours": 85,
+      "staffing_deployment_model": "High-Throughput Multi-Shift Anchor"
+    },
+    {
+      "sensor_name": "Flinders St-Elizabeth St (East)",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "peak_shift_fte": 7,
+      "total_daily_staff_hours": 70,
+      "staffing_deployment_model": "High-Throughput Multi-Shift Anchor"
+    },
+    {
+      "sensor_name": "Spencer St-Collins St (North)",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "peak_shift_fte": 7,
+      "total_daily_staff_hours": 67,
+      "staffing_deployment_model": "High-Throughput Multi-Shift Anchor"
+    },
+    {
+      "sensor_name": "Town Hall (West)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "peak_shift_fte": 7,
+      "total_daily_staff_hours": 61,
+      "staffing_deployment_model": "High-Throughput Multi-Shift Anchor"
+    },
+    {
+      "sensor_name": "Flagstaff Station",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "peak_shift_fte": 6,
+      "total_daily_staff_hours": 54,
+      "staffing_deployment_model": "High-Throughput Multi-Shift Anchor"
+    }
+  ],
+  "precinct_labor_benchmarks": {
+    "Central Retail Core (Bourke St Mall)": {
+      "node_count": 16,
+      "avg_daily_staff_hours": 36.25,
+      "avg_labor_efficiency": 95.69,
+      "late_night_staffed_nodes": 11
+    },
+    "Chinatown & East End Dining": {
+      "node_count": 8,
+      "avg_daily_staff_hours": 18.25,
+      "avg_labor_efficiency": 77.02,
+      "late_night_staffed_nodes": 2
+    },
+    "Docklands Harbourside Precinct": {
+      "node_count": 3,
+      "avg_daily_staff_hours": 17.67,
+      "avg_labor_efficiency": 45.06,
+      "late_night_staffed_nodes": 2
+    },
+    "Flinders Transit Hub (Commuter Spine)": {
+      "node_count": 18,
+      "avg_daily_staff_hours": 32.94,
+      "avg_labor_efficiency": 76.89,
+      "late_night_staffed_nodes": 9
+    },
+    "Northern University Corridor": {
+      "node_count": 8,
+      "avg_daily_staff_hours": 15.38,
+      "avg_labor_efficiency": 46.72,
+      "late_night_staffed_nodes": 5
+    },
+    "Southbank Promenade & Waterfront": {
+      "node_count": 5,
+      "avg_daily_staff_hours": 32.2,
+      "avg_labor_efficiency": 80.78,
+      "late_night_staffed_nodes": 2
+    }
+  }
+}

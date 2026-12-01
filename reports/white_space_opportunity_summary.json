@@ -1,0 +1,130 @@
+{
+  "module": "catchment_saturation_profiler",
+  "author": "Amit Prajapati (Member 3)",
+  "total_catchments_profiled": 58,
+  "mean_white_space_opportunity_index": 53.21,
+  "mean_proximate_competitors_350m": 5.1,
+  "saturation_tier_breakdown": {
+    "Balanced Growth Pocket": 20,
+    "Hyper-Saturated Cluster": 19,
+    "High-Density Contested Core": 15,
+    "Underserved White-Space Opportunity": 4
+  },
+  "top_white_space_opportunities": [
+    {
+      "sensor_name": "Sandridge Bridge",
+      "precinct_name": "Southbank Promenade & Waterfront",
+      "white_space_opportunity_index": 66.8,
+      "proximate_competitors_350m": 3,
+      "max_overlap_cri": 21.41,
+      "market_saturation_tier": "Underserved White-Space Opportunity"
+    },
+    {
+      "sensor_name": "The Arts Centre",
+      "precinct_name": "Southbank Promenade & Waterfront",
+      "white_space_opportunity_index": 65.37,
+      "proximate_competitors_350m": 3,
+      "max_overlap_cri": 25.9,
+      "market_saturation_tier": "Underserved White-Space Opportunity"
+    },
+    {
+      "sensor_name": "Queen St (West)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "white_space_opportunity_index": 65.3,
+      "proximate_competitors_350m": 0,
+      "max_overlap_cri": 0.0,
+      "market_saturation_tier": "Underserved White-Space Opportunity"
+    },
+    {
+      "sensor_name": "Melbourne Convention Exhibition Centre",
+      "precinct_name": "Southbank Promenade & Waterfront",
+      "white_space_opportunity_index": 62.0,
+      "proximate_competitors_350m": 0,
+      "max_overlap_cri": 0.0,
+      "market_saturation_tier": "Underserved White-Space Opportunity"
+    },
+    {
+      "sensor_name": "Bourke St - Spencer St (North)",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "white_space_opportunity_index": 60.31,
+      "proximate_competitors_350m": 3,
+      "max_overlap_cri": 22.89,
+      "market_saturation_tier": "Balanced Growth Pocket"
+    }
+  ],
+  "most_saturated_nodes": [
+    {
+      "sensor_name": "Collins St (North)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "proximate_competitors_350m": 7,
+      "max_overlap_cri": 82.83,
+      "market_saturation_tier": "Hyper-Saturated Cluster"
+    },
+    {
+      "sensor_name": "Australia on Collins",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "proximate_competitors_350m": 7,
+      "max_overlap_cri": 82.83,
+      "market_saturation_tier": "Hyper-Saturated Cluster"
+    },
+    {
+      "sensor_name": "Collins Place (South)",
+      "precinct_name": "Chinatown & East End Dining",
+      "proximate_competitors_350m": 3,
+      "max_overlap_cri": 79.31,
+      "market_saturation_tier": "Hyper-Saturated Cluster"
+    },
+    {
+      "sensor_name": "Collins Place (North)",
+      "precinct_name": "Chinatown & East End Dining",
+      "proximate_competitors_350m": 3,
+      "max_overlap_cri": 79.31,
+      "market_saturation_tier": "Hyper-Saturated Cluster"
+    },
+    {
+      "sensor_name": "Bourke Street Mall (North)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "proximate_competitors_350m": 14,
+      "max_overlap_cri": 76.54,
+      "market_saturation_tier": "Hyper-Saturated Cluster"
+    }
+  ],
+  "precinct_saturation_benchmarks": {
+    "Central Retail Core (Bourke St Mall)": {
+      "node_count": 16,
+      "avg_proximate_competitors": 8.81,
+      "avg_max_overlap_cri": 57.11,
+      "avg_white_space_index": 65.91
+    },
+    "Chinatown & East End Dining": {
+      "node_count": 8,
+      "avg_proximate_competitors": 3.25,
+      "avg_max_overlap_cri": 37.74,
+      "avg_white_space_index": 46.86
+    },
+    "Docklands Harbourside Precinct": {
+      "node_count": 3,
+      "avg_proximate_competitors": 1.0,
+      "avg_max_overlap_cri": 14.9,
+      "avg_white_space_index": 33.88
+    },
+    "Flinders Transit Hub (Commuter Spine)": {
+      "node_count": 18,
+      "avg_proximate_competitors": 5.33,
+      "avg_max_overlap_cri": 34.66,
+      "avg_white_space_index": 55.37
+    },
+    "Northern University Corridor": {
+      "node_count": 8,
+      "avg_proximate_competitors": 2.25,
+      "avg_max_overlap_cri": 29.32,
+      "avg_white_space_index": 32.33
+    },
+    "Southbank Promenade & Waterfront": {
+      "node_count": 5,
+      "avg_proximate_competitors": 2.4,
+      "avg_max_overlap_cri": 19.94,
+      "avg_white_space_index": 59.98
+    }
+  }
+}
