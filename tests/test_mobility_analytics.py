@@ -1,0 +1,331 @@
+"""
+GeoPulse Mobility Analytics - Comprehensive Unit Test Suite
+Author: Amit Prajapati (Member 3 - Spatial Mobility & Retail Catchment Analyst)
+Role: Member 3 - Infotact Batch 22.1
+"""
+
+import os
+import unittest
+import sqlite3
+import pandas as pd
+import json
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(BASE_DIR, "data", "processed", "geopulse.db")
+REPORTS_DIR = os.path.join(BASE_DIR, "reports")
+
+class TestGeoPulseMobilityAnalytics(unittest.TestCase):
+
+    def test_01_database_and_warehouse_integrity(self):
+        """Verify SQLite analytical database contains valid sensor and mobility tables."""
+        self.assertTrue(os.path.exists(DB_PATH), f"Database not found at {DB_PATH}")
+        conn = sqlite3.connect(DB_PATH)
+        cursor = conn.cursor()
+
+        cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
+        tables = [row[0] for row in cursor.fetchall()]
+        self.assertIn("sensor_locations", tables)
+        self.assertIn("hourly_pedestrian_counts", tables)
+
+        cursor.execute("SELECT COUNT(*) FROM sensor_locations;")
+        sensor_count = cursor.fetchone()[0]
+        self.assertGreaterEqual(sensor_count, 50, "Sensor table should have at least 50 sensors")
+
+        cursor.execute("SELECT COUNT(*) FROM hourly_pedestrian_counts;")
+        records_count = cursor.fetchone()[0]
+        self.assertGreaterEqual(records_count, 100000, "Hourly counts table should have ingested records")
+
+        conn.close()
+
+    def test_02_spatial_clustering_profile(self):
+        """Verify retail precinct clustering generates valid clusters and density tiers."""
+        spatial_csv = os.path.join(REPORTS_DIR, "sensor_spatial_profile.csv")
+        self.assertTrue(os.path.exists(spatial_csv), "sensor_spatial_profile.csv must exist")
+
+        df = pd.read_csv(spatial_csv)
+        self.assertIn("sensor_id", df.columns)
+        self.assertIn("retail_precinct", df.columns)
+        self.assertIn("density_tier", df.columns)
+        self.assertIn("distance_to_cbd_center_m", df.columns)
+
+        self.assertEqual(df['retail_precinct'].isnull().sum(), 0)
+        self.assertGreaterEqual(df['retail_precinct'].nunique(), 4)
+
+    def test_03_temporal_mobility_curves(self):
+        """Verify 24-hour diurnal curves and weekend elasticity metrics."""
+        diurnal_csv = os.path.join(REPORTS_DIR, "hourly_diurnal_curves.csv")
+        elasticity_csv = os.path.join(REPORTS_DIR, "sensor_weekend_elasticity.csv")
+
+        self.assertTrue(os.path.exists(diurnal_csv), "hourly_diurnal_curves.csv must exist")
+        self.assertTrue(os.path.exists(elasticity_csv), "sensor_weekend_elasticity.csv must exist")
+
+        df_diurnal = pd.read_csv(diurnal_csv)
+        self.assertEqual(len(df_diurnal), 24)
+        self.assertIn("mean_footfall", df_diurnal.columns)
+        self.assertIn("total_volume", df_diurnal.columns)
+
+        df_elasticity = pd.read_csv(elasticity_csv)
+        self.assertIn("weekend_ratio", df_elasticity.columns)
+        self.assertIn("retail_mobility_classification", df_elasticity.columns)
+        self.assertTrue((df_elasticity['weekend_ratio'] > 0).all())
+
+    def test_04_store_viability_index_metrics(self):
+        """Verify SVI algorithm produces valid 0-100 scores and consistent ranking."""
+        svi_csv = os.path.join(REPORTS_DIR, "store_viability_rankings.csv")
+        summary_json = os.path.join(REPORTS_DIR, "store_viability_summary.json")
+
+        self.assertTrue(os.path.exists(svi_csv), "store_viability_rankings.csv must exist")
+        self.assertTrue(os.path.exists(summary_json), "store_viability_summary.json must exist")
+
+        df_svi = pd.read_csv(svi_csv)
+        self.assertIn("store_viability_index", df_svi.columns)
+        self.assertIn("viability_tier", df_svi.columns)
+        self.assertIn("rank", df_svi.columns)
+
+        self.assertTrue((df_svi['store_viability_index'] >= 0).all())
+        self.assertTrue((df_svi['store_viability_index'] <= 100).all())
+
+        for sub_col in ['score_volume', 'score_stability', 'score_weekend_surge', 'score_precinct_synergy']:
+            self.assertTrue((df_svi[sub_col] >= 0).all(), f"{sub_col} has negative values")
+            self.assertTrue((df_svi[sub_col] <= 100).all(), f"{sub_col} exceeds 100")
+
+        self.assertEqual(df_svi['rank'].min(), 1)
+
+    def test_05_pedestrian_catchment_isochrones(self):
+        """Verify pedestrian isochrone radii and spatial gravity calculation."""
+        catchment_csv = os.path.join(REPORTS_DIR, "pedestrian_catchment_radii.csv")
+        gravity_json = os.path.join(REPORTS_DIR, "catchment_gravity_metrics.json")
+
+        self.assertTrue(os.path.exists(catchment_csv), "pedestrian_catchment_radii.csv must exist")
+        self.assertTrue(os.path.exists(gravity_json), "catchment_gravity_metrics.json must exist")
+
+        df_catchment = pd.read_csv(catchment_csv)
+        self.assertIn("effective_capture_potential", df_catchment.columns)
+        self.assertIn("spatial_gravity_accessibility", df_catchment.columns)
+        self.assertTrue((df_catchment['effective_capture_potential'] >= 0).all())
+
+    def test_06_store_cannibalization_risk(self):
+        """Verify store cannibalization indices and pairwise separation distance."""
+        cannibal_csv = os.path.join(REPORTS_DIR, "store_cannibalization_risk.csv")
+        summary_json = os.path.join(REPORTS_DIR, "cannibalization_summary.json")
+
+        self.assertTrue(os.path.exists(cannibal_csv), "store_cannibalization_risk.csv must exist")
+        self.assertTrue(os.path.exists(summary_json), "cannibalization_summary.json must exist")
+
+        df_cannibal = pd.read_csv(cannibal_csv)
+        self.assertIn("cannibalization_risk_index", df_cannibal.columns)
+        self.assertIn("distance_meters", df_cannibal.columns)
+        self.assertTrue((df_cannibal['cannibalization_risk_index'] >= 0).all())
+        self.assertTrue((df_cannibal['cannibalization_risk_index'] <= 100).all())
+
+    def test_07_interactive_map_and_tenant_recommendations(self):
+        """Verify HTML map existence and tenant recommendation allocations."""
+        map_html = os.path.join(REPORTS_DIR, "geopulse_interactive_catchment_map.html")
+        rec_csv = os.path.join(REPORTS_DIR, "tenant_site_recommendations.csv")
+
+        self.assertTrue(os.path.exists(map_html), "geopulse_interactive_catchment_map.html must exist")
+        self.assertGreater(os.path.getsize(map_html), 10000, "Map HTML must be populated")
+
+        self.assertTrue(os.path.exists(rec_csv), "tenant_site_recommendations.csv must exist")
+        df_rec = pd.read_csv(rec_csv)
+        self.assertIn("primary_recommended_tenant", df_rec.columns)
+        self.assertIn("strategic_rationale", df_rec.columns)
+        self.assertEqual(df_rec['primary_recommended_tenant'].isnull().sum(), 0)
+
+    def test_08_catchment_monetization_metrics(self):
+        """Verify turnover revenue estimates and sustainable rent metrics."""
+        mon_csv = os.path.join(REPORTS_DIR, "catchment_monetization_estimates.csv")
+        mon_json = os.path.join(REPORTS_DIR, "monetization_summary.json")
+
+        self.assertTrue(os.path.exists(mon_csv), "catchment_monetization_estimates.csv must exist")
+        self.assertTrue(os.path.exists(mon_json), "monetization_summary.json must exist")
+
+        df_mon = pd.read_csv(mon_csv)
+        self.assertIn("estimated_annual_turnover_aud", df_mon.columns)
+        self.assertIn("sustainable_annual_rent_aud", df_mon.columns)
+        self.assertIn("rent_per_sqm_annual_aud", df_mon.columns)
+        self.assertTrue((df_mon['estimated_annual_turnover_aud'] > 0).all())
+
+    def test_09_scenario_simulation_integrity(self):
+        """Verify urban stress test scenarios and catchment resilience scores."""
+        sim_csv = os.path.join(REPORTS_DIR, "catchment_scenario_simulation.csv")
+        sim_json = os.path.join(REPORTS_DIR, "scenario_stress_test_summary.json")
+
+        self.assertTrue(os.path.exists(sim_csv), "catchment_scenario_simulation.csv must exist")
+        self.assertTrue(os.path.exists(sim_json), "scenario_stress_test_summary.json must exist")
+
+        df_sim = pd.read_csv(sim_csv)
+        self.assertIn("catchment_resilience_score", df_sim.columns)
+        self.assertIn("resilience_tier", df_sim.columns)
+        self.assertTrue((df_sim['catchment_resilience_score'] >= 0).all())
+        self.assertTrue((df_sim['catchment_resilience_score'] <= 100).all())
+
+    def test_10_executive_report_manifest(self):
+        """Verify executive markdown report and json manifest file."""
+        report_md = os.path.join(REPORTS_DIR, "MEMBER3_EXECUTIVE_CATCHMENT_REPORT.md")
+        manifest_json = os.path.join(REPORTS_DIR, "executive_metrics_manifest.json")
+
+        self.assertTrue(os.path.exists(report_md), "Executive markdown report must exist")
+        self.assertTrue(os.path.exists(manifest_json), "Executive manifest JSON must exist")
+        self.assertGreater(os.path.getsize(report_md), 1000, "Executive report must contain substantial content")
+
+        with open(manifest_json, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+        self.assertIn("total_sensors", manifest)
+        self.assertIn("total_network_turnover_aud", manifest)
+        self.assertIn("pipeline_artifacts", manifest)
+
+    def test_11_spatial_autocorrelation_lisa(self):
+        """Verify Moran's I and LISA spatial cluster distribution."""
+        lisa_csv = os.path.join(REPORTS_DIR, "spatial_autocorrelation_lisa.csv")
+        moran_json = os.path.join(REPORTS_DIR, "morans_i_summary.json")
+
+        self.assertTrue(os.path.exists(lisa_csv), "spatial_autocorrelation_lisa.csv must exist")
+        self.assertTrue(os.path.exists(moran_json), "morans_i_summary.json must exist")
+
+        df_lisa = pd.read_csv(lisa_csv)
+        self.assertIn("local_morans_i", df_lisa.columns)
+        self.assertIn("lisa_cluster", df_lisa.columns)
+        self.assertEqual(df_lisa['lisa_cluster'].isnull().sum(), 0)
+
+        with open(moran_json, "r", encoding="utf-8") as f:
+            summary = json.load(f)
+        self.assertIn("global_morans_i", summary)
+        self.assertGreater(summary['global_morans_i'], 0.0, "Global Moran's I should indicate positive spatial clustering")
+
+    def test_12_anomaly_detection_metrics(self):
+        """Verify footfall anomaly mining and z-score calculations."""
+        anom_csv = os.path.join(REPORTS_DIR, "footfall_anomalies_detected.csv")
+        anom_json = os.path.join(REPORTS_DIR, "anomaly_detection_summary.json")
+
+        self.assertTrue(os.path.exists(anom_csv), "footfall_anomalies_detected.csv must exist")
+        self.assertTrue(os.path.exists(anom_json), "anomaly_detection_summary.json must exist")
+
+        df_anom = pd.read_csv(anom_csv)
+        self.assertIn("z_score", df_anom.columns)
+        self.assertIn("anomaly_type", df_anom.columns)
+        self.assertGreaterEqual(len(df_anom), 50, "Should detect substantial anomalies across historical series")
+
+    def test_13_master_retail_site_scorecard(self):
+        """Verify unified master retail site selection scorecard."""
+        scorecard_csv = os.path.join(REPORTS_DIR, "master_retail_site_scorecard.csv")
+        scorecard_json = os.path.join(REPORTS_DIR, "scorecard_summary.json")
+
+        self.assertTrue(os.path.exists(scorecard_csv), "master_retail_site_scorecard.csv must exist")
+        self.assertTrue(os.path.exists(scorecard_json), "scorecard_summary.json must exist")
+
+        df_sc = pd.read_csv(scorecard_csv)
+        self.assertIn("executive_decision", df_sc.columns)
+        self.assertIn("max_cannibalization_risk", df_sc.columns)
+        self.assertIn("estimated_annual_turnover_aud", df_sc.columns)
+        self.assertEqual(df_sc['executive_decision'].isnull().sum(), 0)
+
+    def test_14_huff_gravity_model(self):
+        """Verify Huff gravity market share probabilities."""
+        huff_csv = os.path.join(REPORTS_DIR, "huff_market_share_probabilities.csv")
+        huff_json = os.path.join(REPORTS_DIR, "huff_model_summary.json")
+
+        self.assertTrue(os.path.exists(huff_csv), "huff_market_share_probabilities.csv must exist")
+        self.assertTrue(os.path.exists(huff_json), "huff_model_summary.json must exist")
+
+        df_huff = pd.read_csv(huff_csv)
+        self.assertIn("dominant_capture_probability", df_huff.columns)
+        self.assertTrue((df_huff['dominant_capture_probability'] >= 0.0).all())
+        self.assertTrue((df_huff['dominant_capture_probability'] <= 1.0).all())
+
+    def test_15_day_night_activation_profiler(self):
+        """Verify 24/7 activation archetypes and day-to-night ratios."""
+        day_night_csv = os.path.join(REPORTS_DIR, "day_night_mobility_profiles.csv")
+        day_night_json = os.path.join(REPORTS_DIR, "day_night_summary.json")
+
+        self.assertTrue(os.path.exists(day_night_csv), "day_night_mobility_profiles.csv must exist")
+        self.assertTrue(os.path.exists(day_night_json), "day_night_summary.json must exist")
+
+        df_dn = pd.read_csv(day_night_csv)
+        self.assertIn("day_to_night_ratio", df_dn.columns)
+        self.assertIn("late_night_vitality_index", df_dn.columns)
+        self.assertIn("activation_archetype", df_dn.columns)
+        self.assertTrue((df_dn['day_to_night_ratio'] > 0).all())
+
+    def test_16_corridor_velocity_analysis(self):
+        """Verify corridor velocity classification and dwell potential indices."""
+        corridor_csv = os.path.join(REPORTS_DIR, "corridor_pedestrian_velocity.csv")
+        corridor_json = os.path.join(REPORTS_DIR, "corridor_flow_summary.json")
+
+        self.assertTrue(os.path.exists(corridor_csv), "corridor_pedestrian_velocity.csv must exist")
+        self.assertTrue(os.path.exists(corridor_json), "corridor_flow_summary.json must exist")
+
+        df_corr = pd.read_csv(corridor_csv)
+        self.assertIn("primary_corridor", df_corr.columns)
+        self.assertIn("dwell_potential_index", df_corr.columns)
+        self.assertIn("corridor_velocity_classification", df_corr.columns)
+        self.assertTrue((df_corr['dwell_potential_index'] >= 0.0).all())
+
+    def test_17_store_expansion_optimizer(self):
+        """Verify greedy store expansion portfolio solver with spatial exclusion."""
+        expansion_csv = os.path.join(REPORTS_DIR, "store_expansion_portfolios.csv")
+        expansion_json = os.path.join(REPORTS_DIR, "expansion_optimizer_summary.json")
+
+        self.assertTrue(os.path.exists(expansion_csv), "store_expansion_portfolios.csv must exist")
+        self.assertTrue(os.path.exists(expansion_json), "expansion_optimizer_summary.json must exist")
+
+        df_exp = pd.read_csv(expansion_csv)
+        self.assertIn("portfolio_plan", df_exp.columns)
+        self.assertIn("sensor_name", df_exp.columns)
+        self.assertIn("store_sequence_rank", df_exp.columns)
+        self.assertEqual(len(df_exp['portfolio_plan'].unique()), 3, "Must solve 3 distinct portfolio rollout plans")
+
+    def test_18_rent_sensitivity_model(self):
+        """Verify rent sensitivity simulation, OCR stress ratios, and break-even footfall."""
+        rent_csv = os.path.join(REPORTS_DIR, "rent_sensitivity_simulation.csv")
+        rent_json = os.path.join(REPORTS_DIR, "rent_elasticity_summary.json")
+
+        self.assertTrue(os.path.exists(rent_csv), "rent_sensitivity_simulation.csv must exist")
+        self.assertTrue(os.path.exists(rent_json), "rent_elasticity_summary.json must exist")
+
+        df_rent = pd.read_csv(rent_csv)
+        self.assertIn("break_even_hourly_footfall", df_rent.columns)
+        self.assertIn("ocr_at_minus_30pct_footfall", df_rent.columns)
+        self.assertIn("recommended_lease_structure", df_rent.columns)
+        self.assertTrue((df_rent['break_even_hourly_footfall'] >= 0.0).all())
+
+    def test_19_precinct_benchmark_engine(self):
+        """Verify cross-precinct comparative benchmarks and landlord pricing power index."""
+        bench_csv = os.path.join(REPORTS_DIR, "precinct_comparative_benchmark.csv")
+        bench_json = os.path.join(REPORTS_DIR, "precinct_benchmark_summary.json")
+
+        self.assertTrue(os.path.exists(bench_csv), "precinct_comparative_benchmark.csv must exist")
+        self.assertTrue(os.path.exists(bench_json), "precinct_benchmark_summary.json must exist")
+
+        df_bench = pd.read_csv(bench_csv)
+        self.assertIn("landlord_pricing_power_index", df_bench.columns)
+        self.assertIn("pricing_power_tier", df_bench.columns)
+        self.assertIn("commercial_role", df_bench.columns)
+        self.assertEqual(len(df_bench), 6, "Must benchmark all 6 commercial precincts")
+        self.assertTrue((df_bench['landlord_pricing_power_index'] >= 0.0).all())
+        self.assertTrue((df_bench['landlord_pricing_power_index'] <= 100.0).all())
+
+    def test_20_cross_shopping_affinity(self):
+        """Verify retail category cross-shopping matrix and tenant diversity entropy."""
+        affinity_csv = os.path.join(REPORTS_DIR, "cross_shopping_affinity_matrix.csv")
+        synergy_json = os.path.join(REPORTS_DIR, "tenant_synergy_summary.json")
+
+        self.assertTrue(os.path.exists(affinity_csv), "cross_shopping_affinity_matrix.csv must exist")
+        self.assertTrue(os.path.exists(synergy_json), "tenant_synergy_summary.json must exist")
+
+        df_aff = pd.read_csv(affinity_csv)
+        self.assertIn("origin_category", df_aff.columns)
+        self.assertIn("destination_category", df_aff.columns)
+        self.assertIn("bidirectional_synergy_score", df_aff.columns)
+        self.assertIn("chaining_lift_factor", df_aff.columns)
+        self.assertEqual(len(df_aff), 25, "Must compute 5x5 pairwise retail category matrix")
+        self.assertTrue((df_aff['bidirectional_synergy_score'] >= 0.0).all())
+        self.assertTrue((df_aff['chaining_lift_factor'] >= 1.0).all())
+
+        with open(synergy_json, 'r') as f:
+            data = json.load(f)
+        self.assertIn("highest_synergy_pair", data)
+        self.assertIn("precinct_tenant_diversity_profiles", data)
+
+if __name__ == '__main__':
+    unittest.main()
