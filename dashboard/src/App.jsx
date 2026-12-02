@@ -30,6 +30,8 @@ function App() {
     mobility: [],
     sensors: [],
     summary: [],
+    spatialDensity: [],
+    spatialSensors: [],
   });
 
   const [loading, setLoading] = useState(true);
@@ -56,6 +58,8 @@ function App() {
           "hourly_mobility.csv",
           "mobility_summary.csv",
           "sensor_activity.csv",
+          "gps_spatial_density.csv",
+          "top_10_spatial_sensors.csv",
         ];
 
         const results = await Promise.all(
@@ -82,6 +86,8 @@ function App() {
           mobility: results[2],
           summary: results[3],
           sensors: results[4],
+          spatialDensity: results[5],
+          spatialSensors: results[6],
         });
       } catch (err) {
         setError(err.message);
@@ -131,15 +137,39 @@ function App() {
     )
     .slice(0, 10);
 
+  // Top 10 GPS Spatial Density Locations
+  const topDensityLocations = [...data.spatialDensity]
+    .sort(
+      (a, b) =>
+        Number(b.GPS_Ping_Count) -
+        Number(a.GPS_Ping_Count)
+    )
+    .slice(0, 10)
+    .map((item) => ({
+      ...item,
+      location: `${Number(item.Latitude_Grid).toFixed(3)}, ${Number(
+        item.Longitude_Grid
+      ).toFixed(3)}`,
+    }));
+
+  // Top 10 Spatial Sensors
+  const topSpatialSensors = [...data.spatialSensors]
+    .sort(
+      (a, b) =>
+        Number(b.Total_Pedestrian_Count) -
+        Number(a.Total_Pedestrian_Count)
+    )
+    .slice(0, 10);
+
   const formatNumber = (number) =>
     Number(number || 0).toLocaleString("en-IN");
 
-const busiestSensor = topSensors[0];
+  const busiestSensor = topSensors[0];
 
-const averageFootfall =
-  data.daily.length > 0
-    ? Math.round(footfall / data.daily.length)
-    : 0;
+  const averageFootfall =
+    data.daily.length > 0
+      ? Math.round(footfall / data.daily.length)
+      : 0;
 
   if (loading) {
     return (
@@ -216,6 +246,18 @@ const averageFootfall =
         >
           <Users size={19} />
           Sensor Activity
+        </button>
+
+        <button
+          className={`menu-item ${
+            activeMenu === "spatial" ? "active" : ""
+          }`}
+          onClick={() =>
+            navigateTo("spatial", "spatial")
+          }
+        >
+          <MapPin size={19} />
+          Spatial Analysis
         </button>
 
         <div className="sidebar-footer">
@@ -308,35 +350,42 @@ const averageFootfall =
         </section>
 
         {/* Project Insights */}
-<section className="insights-section">
-  <h2>Project Insights</h2>
+        <section className="insights-section">
 
-  <div className="insights-grid">
+          <h2>Project Insights</h2>
 
-    <div className="insight-card">
-      <h3>Average Daily Footfall</h3>
-      <p>{formatNumber(averageFootfall)}</p>
-      <span>Average pedestrian count per day</span>
-    </div>
+          <div className="insights-grid">
 
-    <div className="insight-card">
-      <h3>Busiest Sensor</h3>
-      <p>
-        {busiestSensor
-          ? `Sensor ${busiestSensor.Sensor_ID}`
-          : "No Data"}
-      </p>
-      <span>Highest pedestrian activity</span>
-    </div>
+            <div className="insight-card">
+              <h3>Average Daily Footfall</h3>
+              <p>{formatNumber(averageFootfall)}</p>
+              <span>
+                Average pedestrian count per day
+              </span>
+            </div>
 
-    <div className="insight-card">
-      <h3>Active GPS Devices</h3>
-      <p>{formatNumber(devices)}</p>
-      <span>Unique tracked devices</span>
-    </div>
+            <div className="insight-card">
+              <h3>Busiest Sensor</h3>
+              <p>
+                {busiestSensor
+                  ? `Sensor ${busiestSensor.Sensor_ID}`
+                  : "No Data"}
+              </p>
+              <span>
+                Highest pedestrian activity
+              </span>
+            </div>
 
-  </div>
-</section>
+            <div className="insight-card">
+              <h3>Active GPS Devices</h3>
+              <p>{formatNumber(devices)}</p>
+              <span>
+                Unique tracked devices
+              </span>
+            </div>
+
+          </div>
+        </section>
 
         {/* Charts */}
         <section className="chart-grid">
@@ -482,6 +531,94 @@ const averageFootfall =
                 <Bar
                   dataKey="Total_Pedestrian_Count"
                   fill="#f59e0b"
+                  radius={[0, 6, 6, 0]}
+                />
+
+              </BarChart>
+            </ResponsiveContainer>
+
+          </div>
+
+          {/* GPS Spatial Density */}
+          <div className="chart-card" id="spatial">
+
+            <h3>GPS Spatial Density</h3>
+
+            <p className="chart-subtitle">
+              Top 10 locations ranked by GPS ping count
+            </p>
+
+            <ResponsiveContainer width="100%" height={320}>
+              <BarChart
+                data={topDensityLocations}
+                layout="vertical"
+                margin={{ left: 25, right: 20 }}
+              >
+
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  horizontal={false}
+                />
+
+                <XAxis type="number" />
+
+                <YAxis
+                  type="category"
+                  dataKey="location"
+                  width={110}
+                  tick={{ fontSize: 10 }}
+                />
+
+                <Tooltip />
+
+                <Bar
+                  dataKey="GPS_Ping_Count"
+                  name="GPS Pings"
+                  fill="#7564e8"
+                  radius={[0, 6, 6, 0]}
+                />
+
+              </BarChart>
+            </ResponsiveContainer>
+
+          </div>
+
+          {/* Top 10 Spatial Sensors */}
+          <div className="chart-card">
+
+            <h3>Top 10 Spatial Sensors</h3>
+
+            <p className="chart-subtitle">
+              Busiest pedestrian sensor locations
+            </p>
+
+            <ResponsiveContainer width="100%" height={320}>
+              <BarChart
+                data={topSpatialSensors}
+                layout="vertical"
+                margin={{ left: 20, right: 20 }}
+              >
+
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  horizontal={false}
+                />
+
+                <XAxis type="number" />
+
+                <YAxis
+                  type="category"
+                  dataKey="sensor_name"
+                  width={125}
+                  tick={{ fontSize: 10 }}
+                />
+
+                <Tooltip />
+
+                <Bar
+                  dataKey="Total_Pedestrian_Count"
+                  name="Pedestrian Count"
+                  fill="#16a6a1"
                   radius={[0, 6, 6, 0]}
                 />
 
