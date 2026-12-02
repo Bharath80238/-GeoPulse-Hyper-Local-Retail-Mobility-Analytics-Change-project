@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,visibility_grade,dwell_potential_index,attention_multiplier,daily_viewable_impressions,monthly_viewable_impressions,effective_cpm_aud,estimated_monthly_media_value_aud,estimated_annual_media_value_aud,recommended_dooh_format
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),Grade A+ (Prime Corner / Panoramic View Corridor),55.94,1.174,54933,1647990,21.89,36074.5,432894.0,Full-Motion Illuminated Iconic LED Billboard
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),Grade A+ (Prime Corner / Panoramic View Corridor),54.65,1.169,51031,1530930,21.98,33649.84,403798.08,Full-Motion Illuminated Iconic LED Billboard
+4,Town Hall (West),Central Retail Core (Bourke St Mall),Grade A+ (Prime Corner / Panoramic View Corridor),64.42,1.208,42849,1285470,22.79,29295.86,351550.32,Interactive Eye-Level Storefront Window Totem
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),Grade A+ (Prime Corner / Panoramic View Corridor),41.87,1.117,39059,1171770,19.57,22931.54,275178.48,High-Contrast Commuter Transit Ticker
+3,Melbourne Central,Central Retail Core (Bourke St Mall),Grade A+ (Prime Corner / Panoramic View Corridor),63.69,1.205,31943,958290,23.55,22567.73,270812.76,Full-Motion Illuminated Iconic LED Billboard
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),Grade A+ (Prime Corner / Panoramic View Corridor),67.71,1.221,32350,970500,22.03,21380.12,256561.44,Interactive Eye-Level Storefront Window Totem
+35,Southbank,Southbank Promenade & Waterfront,Grade A+ (Prime Corner / Panoramic View Corridor),56.27,1.175,30057,901710,22.26,20072.06,240864.72,Full-Motion Illuminated Iconic LED Billboard
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),Grade A+ (Prime Corner / Panoramic View Corridor),60.02,1.19,28954,868620,22.34,19404.97,232859.64,Full-Motion Illuminated Iconic LED Billboard
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),Grade A+ (Prime Corner / Panoramic View Corridor),57.33,1.179,28010,840300,22.9,19242.87,230914.44,Full-Motion Illuminated Iconic LED Billboard
+28,The Arts Centre,Southbank Promenade & Waterfront,Grade A+ (Prime Corner / Panoramic View Corridor),53.08,1.162,29990,899700,21.33,19190.6,230287.2,High-Contrast Commuter Transit Ticker
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,Grade A+ (Prime Corner / Panoramic View Corridor),51.9,1.158,29631,888930,21.17,18818.65,225823.8,High-Contrast Commuter Transit Ticker
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),Grade A+ (Prime Corner / Panoramic View Corridor),61.24,1.195,26868,806040,22.81,18385.77,220629.24,Full-Motion Illuminated Iconic LED Billboard
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),Grade A+ (Prime Corner / Panoramic View Corridor),54.72,1.163,27011,810330,21.87,17721.92,212663.04,Full-Motion Illuminated Iconic LED Billboard
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),Grade A+ (Prime Corner / Panoramic View Corridor),47.67,1.141,28377,851310,20.72,17639.14,211669.68,High-Contrast Commuter Transit Ticker
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),Grade A+ (Prime Corner / Panoramic View Corridor),67.46,1.187,26099,782970,22.23,17405.42,208865.04,Interactive Eye-Level Storefront Window Totem
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),Grade A+ (Prime Corner / Panoramic View Corridor),45.54,1.132,22515,675450,20.09,13569.79,162837.48,High-Contrast Commuter Transit Ticker
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),Grade A+ (Prime Corner / Panoramic View Corridor),64.54,1.166,18394,551820,24.36,13442.34,161308.08,Interactive Eye-Level Storefront Window Totem
+53,Collins Street (North),Central Retail Core (Bourke St Mall),Grade A+ (Prime Corner / Panoramic View Corridor),62.4,1.099,20417,612510,21.61,13236.34,158836.08,Interactive Eye-Level Storefront Window Totem
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),Grade A+ (Prime Corner / Panoramic View Corridor),68.43,1.153,17075,512250,25.23,12924.07,155088.84,Interactive Eye-Level Storefront Window Totem
+15,State Library,Central Retail Core (Bourke St Mall),Grade A (High Linear Boulevard Exposure),62.03,1.063,18192,545760,22.69,12383.29,148599.48,Interactive Eye-Level Storefront Window Totem
+16,Australia on Collins,Central Retail Core (Bourke St Mall),Grade A (High Linear Boulevard Exposure),67.14,1.079,18264,547920,21.83,11961.09,143533.08,Interactive Eye-Level Storefront Window Totem
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),Grade A+ (Prime Corner / Panoramic View Corridor),65.55,1.121,15779,473370,22.87,10825.97,129911.64,Interactive Eye-Level Storefront Window Totem
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),Grade A+ (Prime Corner / Panoramic View Corridor),31.29,0.992,19163,574890,17.88,10279.03,123348.36,High-Contrast Commuter Transit Ticker
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),Grade A (High Linear Boulevard Exposure),62.45,0.98,12747,382410,24.41,9334.63,112015.56,Interactive Eye-Level Storefront Window Totem
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),Grade A (High Linear Boulevard Exposure),24.95,0.922,16144,484320,16.63,8054.24,96650.88,High-Contrast Commuter Transit Ticker
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),Grade A (High Linear Boulevard Exposure),59.66,1.007,11027,330810,22.71,7512.7,90152.4,Static Architectural Banner / Compact Display
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,Grade A (High Linear Boulevard Exposure),68.36,1.008,9884,296520,25.02,7418.93,89027.16,Static Architectural Banner / Compact Display
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,Grade A (High Linear Boulevard Exposure),57.09,0.991,10682,320460,22.04,7062.94,84755.28,Static Architectural Banner / Compact Display
+61,RMIT Building 14,Flinders Transit Hub (Commuter Spine),Grade B (Standard Mid-Block Storefront),57.45,0.911,9814,294420,22.2,6536.12,78433.44,Static Architectural Banner / Compact Display
+17,Collins Place (South),Chinatown & East End Dining,Grade B (Standard Mid-Block Storefront),47.21,0.877,9791,293730,19.68,5780.61,69367.32,Static Architectural Banner / Compact Display
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),Grade A (High Linear Boulevard Exposure),46.32,0.928,9330,279900,19.72,5519.63,66235.56,Static Architectural Banner / Compact Display
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),Grade B (Standard Mid-Block Storefront),60.52,0.939,8013,240390,22.48,5403.97,64847.64,Static Architectural Banner / Compact Display
+14,Sandridge Bridge,Southbank Promenade & Waterfront,Grade B (Standard Mid-Block Storefront),49.48,0.877,6964,208920,21.46,4483.42,53801.04,Static Architectural Banner / Compact Display
+36,Queen St (West),Central Retail Core (Bourke St Mall),Grade B (Standard Mid-Block Storefront),55.31,0.845,6811,204330,21.81,4456.44,53477.28,Static Architectural Banner / Compact Display
+50,Faraday St-Lygon St (West),Northern University Corridor,Grade B (Standard Mid-Block Storefront),63.06,0.901,6165,184950,23.53,4351.87,52222.44,Static Architectural Banner / Compact Display
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),Grade B (Standard Mid-Block Storefront),64.96,0.908,6209,186270,22.52,4194.8,50337.6,Static Architectural Banner / Compact Display
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,Grade B (Standard Mid-Block Storefront),57.01,0.888,6405,192150,21.27,4087.03,49044.36,Static Architectural Banner / Compact Display
+31,Lygon St (West),Northern University Corridor,Grade C (Recessed / Low-Visibility Niche),63.95,0.839,5216,156480,24.77,3876.01,46512.12,Static Architectural Banner / Compact Display
+18,Collins Place (North),Chinatown & East End Dining,Grade B (Standard Mid-Block Storefront),34.95,0.783,7096,212880,18.09,3851.0,46212.0,Static Architectural Banner / Compact Display
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),Grade B (Standard Mid-Block Storefront),35.49,0.828,6791,203730,17.98,3663.07,43956.84,Static Architectural Banner / Compact Display
+7,Birrarung Marr,Chinatown & East End Dining,Grade C (Recessed / Low-Visibility Niche),53.66,0.802,5066,151980,22.22,3377.0,40524.0,Static Architectural Banner / Compact Display
+42,Grattan St-Swanston St (West),Northern University Corridor,Grade B (Standard Mid-Block Storefront),58.29,0.841,4554,136620,21.82,2981.05,35772.6,Static Architectural Banner / Compact Display
+12,New Quay,Docklands Harbourside Precinct,Grade C (Recessed / Low-Visibility Niche),65.15,0.814,3990,119700,23.64,2829.71,33956.52,Static Architectural Banner / Compact Display
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),Grade C (Recessed / Low-Visibility Niche),68.83,0.857,3873,116190,23.54,2735.11,32821.32,Static Architectural Banner / Compact Display
+39,Alfred Place,Chinatown & East End Dining,Grade C (Recessed / Low-Visibility Niche),60.6,0.796,3765,112950,21.28,2403.58,28842.96,Static Architectural Banner / Compact Display
+37,Lygon St (East),Northern University Corridor,Grade C (Recessed / Low-Visibility Niche),66.18,0.797,3069,92070,24.15,2223.49,26681.88,Static Architectural Banner / Compact Display
+10,Victoria Point,Docklands Harbourside Precinct,Grade C (Recessed / Low-Visibility Niche),36.82,0.71,3730,111900,18.91,2116.03,25392.36,Static Architectural Banner / Compact Display
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),Grade C (Recessed / Low-Visibility Niche),63.74,0.782,2806,84180,23.75,1999.28,23991.36,Static Architectural Banner / Compact Display
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),Grade C (Recessed / Low-Visibility Niche),60.37,0.795,2811,84330,22.14,1867.07,22404.84,Static Architectural Banner / Compact Display
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),Grade C (Recessed / Low-Visibility Niche),63.38,0.795,2515,75450,22.79,1719.51,20634.12,Static Architectural Banner / Compact Display
+34,Flinders St-Spark La,Chinatown & East End Dining,Grade C (Recessed / Low-Visibility Niche),53.35,0.761,2553,76590,21.39,1638.26,19659.12,Static Architectural Banner / Compact Display
+11,Waterfront City,Docklands Harbourside Precinct,Grade C (Recessed / Low-Visibility Niche),70.26,0.792,2304,69120,23.7,1638.14,19657.68,Static Architectural Banner / Compact Display
+54,Lincoln-Swanston (West),Northern University Corridor,Grade C (Recessed / Low-Visibility Niche),55.29,0.762,2386,71580,21.96,1571.9,18862.8,Static Architectural Banner / Compact Display
+59,Building 80 RMIT,Flinders Transit Hub (Commuter Spine),Grade C (Recessed / Low-Visibility Niche),48.54,0.713,2292,68760,19.91,1369.01,16428.12,Static Architectural Banner / Compact Display
+43,Monash Rd-Swanston St (West),Northern University Corridor,Grade C (Recessed / Low-Visibility Niche),56.03,0.756,2143,64290,20.95,1346.88,16162.56,Static Architectural Banner / Compact Display
+46,Pelham St (South),Northern University Corridor,Grade C (Recessed / Low-Visibility Niche),57.77,0.729,1613,48390,21.47,1038.93,12467.16,Static Architectural Banner / Compact Display
+8,Webb Bridge,Southbank Promenade & Waterfront,Grade C (Recessed / Low-Visibility Niche),51.76,0.703,1515,45450,20.62,937.18,11246.16,Static Architectural Banner / Compact Display
+44,Tin Alley-Swanston St (West),Northern University Corridor,Grade C (Recessed / Low-Visibility Niche),53.86,0.711,1116,33480,21.24,711.12,8533.44,Static Architectural Banner / Compact Display

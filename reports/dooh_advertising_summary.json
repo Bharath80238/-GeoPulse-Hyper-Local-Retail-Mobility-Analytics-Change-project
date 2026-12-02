@@ -1,0 +1,56 @@
+{
+  "module": "digital_signage_ooh_pricing",
+  "author": "Amit Prajapati (Member 3)",
+  "total_media_locations": 58,
+  "total_cbd_daily_impressions": 858151,
+  "total_network_annual_media_value_aud": 6749922.84,
+  "mean_effective_cpm_aud": 21.86,
+  "signage_format_counts": {
+    "Static Architectural Banner / Compact Display": 33,
+    "Interactive Eye-Level Storefront Window Totem": 10,
+    "Full-Motion Illuminated Iconic LED Billboard": 8,
+    "High-Contrast Commuter Transit Ticker": 7
+  },
+  "top_5_media_billboard_sites": [
+    {
+      "sensor_name": "Flinders La-Swanston St (West)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "daily_viewable_impressions": 54933,
+      "effective_cpm_aud": 21.89,
+      "estimated_annual_media_value_aud": 432894.0,
+      "recommended_dooh_format": "Full-Motion Illuminated Iconic LED Billboard"
+    },
+    {
+      "sensor_name": "Flinders St-Elizabeth St (East)",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "daily_viewable_impressions": 51031,
+      "effective_cpm_aud": 21.98,
+      "estimated_annual_media_value_aud": 403798.08,
+      "recommended_dooh_format": "Full-Motion Illuminated Iconic LED Billboard"
+    },
+    {
+      "sensor_name": "Town Hall (West)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "daily_viewable_impressions": 42849,
+      "effective_cpm_aud": 22.79,
+      "estimated_annual_media_value_aud": 351550.32,
+      "recommended_dooh_format": "Interactive Eye-Level Storefront Window Totem"
+    },
+    {
+      "sensor_name": "Spencer St-Collins St (North)",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "daily_viewable_impressions": 39059,
+      "effective_cpm_aud": 19.57,
+      "estimated_annual_media_value_aud": 275178.48,
+      "recommended_dooh_format": "High-Contrast Commuter Transit Ticker"
+    },
+    {
+      "sensor_name": "Melbourne Central",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "daily_viewable_impressions": 31943,
+      "effective_cpm_aud": 23.55,
+      "estimated_annual_media_value_aud": 270812.76,
+      "recommended_dooh_format": "Full-Motion Illuminated Iconic LED Billboard"
+    }
+  ]
+}
