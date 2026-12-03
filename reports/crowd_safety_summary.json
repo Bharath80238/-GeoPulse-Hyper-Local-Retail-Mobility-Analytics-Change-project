@@ -1,0 +1,55 @@
+{
+  "module": "pedestrian_congestion_safety",
+  "author": "Amit Prajapati (Member 3)",
+  "total_corridors_audited": 58,
+  "mean_congestion_pressure_score": 30.96,
+  "max_single_hour_spike_recorded": 15979,
+  "crowd_tier_distribution": {
+    "Uncongested Walkway (Ample Sidewalk Capacity)": 39,
+    "Steady Fluid Spine (Natural Pedestrian Dispersion)": 15,
+    "High-Flow Queue Managed (Pre-Order Lane Advised)": 3,
+    "Critical Bottleneck Watch (Staged Entry & Queue Barrier)": 1
+  },
+  "top_5_bottleneck_corridors": [
+    {
+      "sensor_name": "Bourke St Bridge",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "peak_single_hour": 15979,
+      "rush_surge_multiplier": 11.82,
+      "congestion_pressure_score": 86.99,
+      "crowd_management_tier": "Critical Bottleneck Watch (Staged Entry & Queue Barrier)"
+    },
+    {
+      "sensor_name": "Flagstaff Station",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "peak_single_hour": 7510,
+      "rush_surge_multiplier": 13.91,
+      "congestion_pressure_score": 65.79,
+      "crowd_management_tier": "High-Flow Queue Managed (Pre-Order Lane Advised)"
+    },
+    {
+      "sensor_name": "New Quay",
+      "precinct_name": "Docklands Harbourside Precinct",
+      "peak_single_hour": 10354,
+      "rush_surge_multiplier": 2.83,
+      "congestion_pressure_score": 54.08,
+      "crowd_management_tier": "High-Flow Queue Managed (Pre-Order Lane Advised)"
+    },
+    {
+      "sensor_name": "Southern Cross Station",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "peak_single_hour": 4753,
+      "rush_surge_multiplier": 10.53,
+      "congestion_pressure_score": 53.18,
+      "crowd_management_tier": "High-Flow Queue Managed (Pre-Order Lane Advised)"
+    },
+    {
+      "sensor_name": "Birrarung Marr",
+      "precinct_name": "Chinatown & East End Dining",
+      "peak_single_hour": 6691,
+      "rush_surge_multiplier": 4.19,
+      "congestion_pressure_score": 44.95,
+      "crowd_management_tier": "Steady Fluid Spine (Natural Pedestrian Dispersion)"
+    }
+  ]
+}
