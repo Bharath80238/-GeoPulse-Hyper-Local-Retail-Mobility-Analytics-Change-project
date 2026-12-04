@@ -1,0 +1,59 @@
+sensor_id,sensor_name,precinct_name,transit_role,exposure_classification,public_transit_feeder_pct,pure_pedestrian_pct,weather_protection_score,walkable_evening_vitality_score,esg_retail_location_score,esg_certification_tier
+47,Melbourne Central-Elizabeth St (East),Central Retail Core (Bourke St Mall),Major Rail Terminal / High-Volume Gateway,Covered / Weather Protected Retail,85.0,15.0,100.0,37.5,78.38,Platinum Transit-Green Core
+3,Melbourne Central,Central Retail Core (Bourke St Mall),Major Rail Terminal / High-Volume Gateway,Covered / Weather Protected Retail,85.0,15.0,84.4,58.7,78.22,Platinum Transit-Green Core
+6,Flinders Street Station Underpass,Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,Covered / Weather Protected Retail,85.0,15.0,84.4,46.3,75.11,Platinum Transit-Green Core
+19,Chinatown-Swanston St (North),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,33.3,78.8,61.36,Gold Low-Carbon Commercial Spine
+20,Chinatown-Lt Bourke St (South),Chinatown & East End Dining,High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,26.7,78.9,59.07,Gold Low-Carbon Commercial Spine
+21,Bourke St-Russell St (West),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,26.7,77.8,58.8,Gold Low-Carbon Commercial Spine
+34,Flinders St-Spark La,Chinatown & East End Dining,Major Rail Terminal / High-Volume Gateway,Standard Open Street Boulevard,85.0,15.0,35.6,39.4,56.31,Gold Low-Carbon Commercial Spine
+22,Flinders St-Elizabeth St (East),Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,Standard Open Street Boulevard,85.0,15.0,27.8,49.6,56.13,Gold Low-Carbon Commercial Spine
+55,Elizabeth St-La Trobe St (East),Flinders Transit Hub (Commuter Spine),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,28.9,61.1,55.39,Gold Low-Carbon Commercial Spine
+41,Flinders La-Swanston St (West),Central Retail Core (Bourke St Mall),Major Rail Terminal / High-Volume Gateway,Standard Open Street Boulevard,85.0,15.0,27.8,42.7,54.41,Silver Balanced Access Corridor
+54,Lincoln-Swanston (West),Northern University Corridor,High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,35.6,47.3,54.28,Silver Balanced Access Corridor
+58,Bourke St - Spencer St (North),Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,Standard Open Street Boulevard,85.0,15.0,31.1,33.2,53.19,Silver Balanced Access Corridor
+45,Little Collins St-Swanston St (East),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,32.2,47.3,53.09,Silver Balanced Access Corridor
+24,Spencer St-Collins St (North),Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,Standard Open Street Boulevard,85.0,15.0,33.3,29.6,53.05,Silver Balanced Access Corridor
+42,Grattan St-Swanston St (West),Northern University Corridor,High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,36.7,40.8,53.05,Silver Balanced Access Corridor
+56,Lonsdale St - Elizabeth St (North),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,36.7,40.8,53.05,Silver Balanced Access Corridor
+52,Elizabeth St-Lonsdale St (South),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,26.7,53.0,52.59,Silver Balanced Access Corridor
+26,QV Market-Elizabeth St (West),Flinders Transit Hub (Commuter Spine),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,31.1,43.5,51.76,Silver Balanced Access Corridor
+23,Spencer St-Collins St (South),Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,Standard Open Street Boulevard,85.0,15.0,31.1,25.0,51.13,Silver Balanced Access Corridor
+9,Southern Cross Station,Flinders Transit Hub (Commuter Spine),Major Rail Terminal / High-Volume Gateway,Standard Open Street Boulevard,85.0,15.0,32.2,18.2,49.82,Silver Balanced Access Corridor
+44,Tin Alley-Swanston St (West),Northern University Corridor,High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,33.3,31.6,49.55,Silver Balanced Access Corridor
+17,Collins Place (South),Chinatown & East End Dining,High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,35.6,25.9,48.94,Silver Balanced Access Corridor
+53,Collins Street (North),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,37.8,22.3,48.8,Silver Balanced Access Corridor
+16,Australia on Collins,Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,36.7,23.8,48.8,Silver Balanced Access Corridor
+31,Lygon St (West),Northern University Corridor,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,32.2,85.5,48.64,Silver Balanced Access Corridor
+30,Lonsdale St (South),Central Retail Core (Bourke St Mall),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,30.0,87.2,48.3,Silver Balanced Access Corridor
+43,Monash Rd-Swanston St (West),Northern University Corridor,High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,32.2,22.7,46.94,Silver Balanced Access Corridor
+1,Bourke Street Mall (North),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,30.0,24.9,46.73,Silver Balanced Access Corridor
+2,Bourke Street Mall (South),Central Retail Core (Bourke St Mall),High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,28.9,22.9,45.84,Silver Balanced Access Corridor
+18,Collins Place (North),Chinatown & East End Dining,High-Frequency Tram Commercial Spine,Standard Open Street Boulevard,75.0,25.0,27.8,21.8,45.18,Silver Balanced Access Corridor
+57,Bourke St Bridge,Flinders Transit Hub (Commuter Spine),High-Frequency Tram Commercial Spine,High Exposure / Open Waterfront,75.0,25.0,16.7,27.4,42.7,Silver Balanced Access Corridor
+36,Queen St (West),Central Retail Core (Bourke St Mall),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,36.7,54.1,42.37,Silver Balanced Access Corridor
+62,La Trobe St (North),Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,27.8,65.6,42.13,Silver Balanced Access Corridor
+49,QVM-Therry St (South),Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,31.1,57.7,41.31,Silver Balanced Access Corridor
+37,Lygon St (East),Northern University Corridor,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,31.1,56.9,41.11,Silver Balanced Access Corridor
+4,Town Hall (West),Central Retail Core (Bourke St Mall),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,37.8,46.8,40.93,Silver Balanced Access Corridor
+15,State Library,Central Retail Core (Bourke St Mall),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,37.8,44.4,40.33,Silver Balanced Access Corridor
+50,Faraday St-Lygon St (West),Northern University Corridor,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,33.3,48.3,39.73,Standard Street-Access Location
+51,QVM-Franklin St (North),Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,33.3,45.7,39.08,Standard Street-Access Location
+7,Birrarung Marr,Chinatown & East End Dining,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,27.8,49.7,38.16,Standard Street-Access Location
+25,Melbourne Convention Exhibition Centre,Southbank Promenade & Waterfront,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,33.3,36.9,36.88,Standard Street-Access Location
+10,Victoria Point,Docklands Harbourside Precinct,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,36.7,32.1,36.87,Standard Street-Access Location
+35,Southbank,Southbank Promenade & Waterfront,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,25.6,47.1,36.73,Standard Street-Access Location
+27,QV Market-Peel St,Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,31.1,38.1,36.41,Standard Street-Access Location
+61,RMIT Building 14,Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,27.8,41.8,36.18,Standard Street-Access Location
+40,Lonsdale St-Spring St (West),Chinatown & East End Dining,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,34.4,32.4,36.14,Standard Street-Access Location
+5,Princes Bridge,Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,High Exposure / Open Waterfront,40.0,60.0,20.0,52.2,36.05,Standard Street-Access Location
+28,The Arts Centre,Southbank Promenade & Waterfront,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,28.9,39.7,36.04,Standard Street-Access Location
+29,St Kilda Rd-Alexandra Gardens,Chinatown & East End Dining,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,28.9,39.6,36.02,Standard Street-Access Location
+12,New Quay,Docklands Harbourside Precinct,Pedestrian Laneway / Local Destination,High Exposure / Open Waterfront,40.0,60.0,15.6,55.1,35.23,Standard Street-Access Location
+14,Sandridge Bridge,Southbank Promenade & Waterfront,Pedestrian Laneway / Local Destination,High Exposure / Open Waterfront,40.0,60.0,8.9,59.9,34.09,Standard Street-Access Location
+48,QVM-Queen St (East),Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,26.7,32.1,33.37,Standard Street-Access Location
+46,Pelham St (South),Northern University Corridor,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,25.6,29.2,32.26,Standard Street-Access Location
+11,Waterfront City,Docklands Harbourside Precinct,Pedestrian Laneway / Local Destination,High Exposure / Open Waterfront,40.0,60.0,14.4,44.4,32.14,Standard Street-Access Location
+39,Alfred Place,Chinatown & East End Dining,Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,26.7,23.1,31.12,Standard Street-Access Location
+13,Flagstaff Station,Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,28.9,15.1,29.89,Standard Street-Access Location
+8,Webb Bridge,Southbank Promenade & Waterfront,Pedestrian Laneway / Local Destination,High Exposure / Open Waterfront,40.0,60.0,18.9,28.5,29.74,Standard Street-Access Location
+59,Building 80 RMIT,Flinders Transit Hub (Commuter Spine),Pedestrian Laneway / Local Destination,Standard Open Street Boulevard,40.0,60.0,35.6,5.0,29.71,Standard Street-Access Location

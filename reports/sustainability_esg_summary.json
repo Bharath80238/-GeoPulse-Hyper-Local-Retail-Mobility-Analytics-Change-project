@@ -1,0 +1,62 @@
+{
+  "module": "sustainability_esg_retail_index",
+  "author": "Amit Prajapati (Member 3)",
+  "total_locations_scored": 58,
+  "mean_esg_location_score": 45.84,
+  "esg_tier_breakdown": {
+    "Silver Balanced Access Corridor": 28,
+    "Standard Street-Access Location": 21,
+    "Gold Low-Carbon Commercial Spine": 6,
+    "Platinum Transit-Green Core": 3
+  },
+  "top_5_esg_sustainable_hubs": [
+    {
+      "sensor_name": "Melbourne Central-Elizabeth St (East)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "public_transit_feeder_pct": 85.0,
+      "weather_protection_score": 100.0,
+      "esg_retail_location_score": 78.38,
+      "esg_certification_tier": "Platinum Transit-Green Core"
+    },
+    {
+      "sensor_name": "Melbourne Central",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "public_transit_feeder_pct": 85.0,
+      "weather_protection_score": 84.4,
+      "esg_retail_location_score": 78.22,
+      "esg_certification_tier": "Platinum Transit-Green Core"
+    },
+    {
+      "sensor_name": "Flinders Street Station Underpass",
+      "precinct_name": "Flinders Transit Hub (Commuter Spine)",
+      "public_transit_feeder_pct": 85.0,
+      "weather_protection_score": 84.4,
+      "esg_retail_location_score": 75.11,
+      "esg_certification_tier": "Platinum Transit-Green Core"
+    },
+    {
+      "sensor_name": "Chinatown-Swanston St (North)",
+      "precinct_name": "Central Retail Core (Bourke St Mall)",
+      "public_transit_feeder_pct": 75.0,
+      "weather_protection_score": 33.3,
+      "esg_retail_location_score": 61.36,
+      "esg_certification_tier": "Gold Low-Carbon Commercial Spine"
+    },
+    {
+      "sensor_name": "Chinatown-Lt Bourke St (South)",
+      "precinct_name": "Chinatown & East End Dining",
+      "public_transit_feeder_pct": 75.0,
+      "weather_protection_score": 26.7,
+      "esg_retail_location_score": 59.07,
+      "esg_certification_tier": "Gold Low-Carbon Commercial Spine"
+    }
+  ],
+  "precinct_mean_esg_scores": {
+    "Central Retail Core (Bourke St Mall)": 53.25,
+    "Northern University Corridor": 45.7,
+    "Flinders Transit Hub (Commuter Spine)": 45.13,
+    "Chinatown & East End Dining": 43.87,
+    "Docklands Harbourside Precinct": 34.75,
+    "Southbank Promenade & Waterfront": 34.7
+  }
+}
