@@ -128,6 +128,10 @@ function App() {
   const gpsRecords = getMetric("total gps records");
   const devices = getMetric("unique devices");
   const sensorCount = data.sensors.length;
+  const validDistance = getMetric("total valid movement distance km");
+  const averageSpeed = getMetric("average estimated speed kmh");
+  const speedAnomalies = getMetric("gps speed anomalies");
+  const validRecords = getMetric("valid movement records");
 
   const topSensors = [...data.sensors]
     .sort(
@@ -348,6 +352,49 @@ function App() {
           </div>
 
         </section>
+        
+
+        {/* GPS Mobility KPI Cards */}
+        <section className="kpi-grid mobility-kpi-grid">
+
+          <div className="kpi-card">
+            <div className="kpi-icon purple">
+              <MapPin />
+            </div>
+            <p>Valid Movement Distance</p>
+            <h2>{formatNumber(validDistance)} KM</h2>
+            <span>Filtered GPS distance</span>
+          </div>
+
+          <div className="kpi-card">
+            <div className="kpi-icon blue">
+              <Activity />
+            </div>
+            <p>Average Estimated Speed</p>
+            <h2>{averageSpeed} KM/H</h2>
+            <span>GPS mobility analysis</span>
+          </div>
+
+          <div className="kpi-card">
+            <div className="kpi-icon orange">
+              <Activity />
+            </div>
+            <p>GPS Speed Anomalies</p>
+            <h2>{formatNumber(speedAnomalies)}</h2>
+            <span>Detected abnormal records</span>
+          </div>
+
+          <div className="kpi-card">
+            <div className="kpi-icon green">
+              <Users />
+            </div>
+            <p>Valid Movement Records</p>
+            <h2>{formatNumber(validRecords)}</h2>
+            <span>Records after validation</span>
+          </div>
+
+        </section>
+
 
         {/* Project Insights */}
         <section className="insights-section">

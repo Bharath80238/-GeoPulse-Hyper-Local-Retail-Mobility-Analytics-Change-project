@@ -312,3 +312,9 @@ body {
     grid-template-columns: 1fr;
   }
 }
+/* GPS Mobility KPI Cards */
+
+.mobility-kpi-grid {
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
