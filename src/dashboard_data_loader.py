@@ -1,0 +1,117 @@
+"""
+GeoPulse Hyper-Local Retail Mobility Analytics
+Module: Unified Dashboard Data Loader
+Author: Amit Prajapati (Member 3 - Spatial Mobility & Retail Catchment Analyst)
+Role: Member 3 - Infotact Batch 22.1
+"""
+
+import os
+import json
+import pandas as pd
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPORTS_DIR = os.path.join(BASE_DIR, "reports")
+
+
+def _read_json_safe(filename):
+    path = os.path.join(REPORTS_DIR, filename)
+    if not os.path.exists(path):
+        return {}
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _merge_optional_report(base_df, filename, cols):
+    """Merge an analytical report CSV onto sites_df cleanly when present."""
+    path = os.path.join(REPORTS_DIR, filename)
+    if not os.path.exists(path):
+        return base_df
+    df_extra = pd.read_csv(path)[cols]
+    return base_df.merge(df_extra, on="sensor_id", how="left")
+
+
+def load_dashboard_bundle():
+    """Load and merge all GeoPulse Member 3 analytical outputs for dashboards."""
+    df_svi = pd.read_csv(os.path.join(REPORTS_DIR, "store_viability_rankings.csv"))
+    optional_merges = [
+        ("master_retail_site_scorecard.csv", [
+            "sensor_id", "lisa_cluster", "effective_capture_potential",
+            "primary_recommended_tenant", "estimated_annual_turnover_aud",
+            "rent_per_sqm_annual_aud", "catchment_resilience_score",
+            "max_cannibalization_risk", "cannibalization_alert", "executive_decision",
+        ]),
+        ("catchment_scenario_simulation.csv", [
+            "sensor_id", "baseline_monthly_turnover_aud",
+            "weather_shock_turnover_aud", "weather_shock_delta_pct",
+            "holiday_surge_turnover_aud", "holiday_surge_delta_pct",
+            "transit_strike_turnover_aud", "transit_strike_delta_pct",
+            "resilience_tier",
+        ]),
+        ("shift_staffing_recommendations.csv", [
+            "sensor_id", "morning_shift_fte", "midday_shift_fte",
+            "evening_shift_fte", "late_night_shift_fte",
+            "peak_shift_fte", "total_daily_staff_hours", "staffing_deployment_model",
+        ]),
+        ("catchment_saturation_index.csv", [
+            "sensor_id", "proximate_competitors_350m",
+            "white_space_opportunity_index", "market_saturation_tier",
+        ]),
+        ("rent_sensitivity_simulation.csv", [
+            "sensor_id", "break_even_hourly_footfall",
+            "ocr_at_minus_30pct_footfall", "recommended_lease_structure",
+        ]),
+        ("seasonal_demand_forecasts.csv", [
+            "sensor_id", "q1_turnover_aud", "q2_turnover_aud",
+            "q3_turnover_aud", "q4_turnover_aud", "seasonal_projected_annual_aud", "peak_quarter",
+        ]),
+        ("omnichannel_fulfillment_nodes.csv", [
+            "sensor_id", "bopis_suitability_score", "dark_store_suitability_score",
+            "omnichannel_fulfillment_role",
+        ]),
+        ("store_roi_payback_analysis.csv", [
+            "sensor_id", "fitout_capex_aud", "estimated_annual_ebitda_aud",
+            "payback_period_months", "five_year_lease_npv_aud", "investment_rating",
+        ]),
+        ("dooh_signage_valuation.csv", [
+            "sensor_id", "daily_viewable_impressions", "effective_cpm_aud",
+            "estimated_annual_media_value_aud", "recommended_dooh_format",
+        ]),
+        ("pedestrian_congestion_risk.csv", [
+            "sensor_id", "peak_burst_ratio", "congestion_pressure_score", "crowd_management_tier",
+        ]),
+        ("esg_sustainable_location_scores.csv", [
+            "sensor_id", "public_transit_feeder_pct", "esg_retail_location_score", "esg_certification_tier",
+        ]),
+    ]
+
+    sites_df = df_svi.copy()
+    for fname, cols in optional_merges:
+        sites_df = _merge_optional_report(sites_df, fname, cols)
+    sites_df = sites_df.sort_values(by="rank").reset_index(drop=True)
+
+    return {
+        "sites_df": sites_df,
+        "hourly_df": pd.read_csv(os.path.join(REPORTS_DIR, "hourly_diurnal_curves.csv")),
+        "precinct_df": pd.read_csv(os.path.join(REPORTS_DIR, "precinct_comparative_benchmark.csv")),
+        "cannibalization_df": pd.read_csv(os.path.join(REPORTS_DIR, "store_cannibalization_risk.csv")),
+        "portfolios_df": pd.read_csv(os.path.join(REPORTS_DIR, "store_expansion_portfolios.csv")),
+        "affinity_df": pd.read_csv(os.path.join(REPORTS_DIR, "cross_shopping_affinity_matrix.csv")),
+        "summaries": {
+            "ingestion": _read_json_safe("data_ingestion_summary.json"),
+            "temporal": _read_json_safe("temporal_patterns_summary.json"),
+            "viability": _read_json_safe("store_viability_summary.json"),
+            "scorecard": _read_json_safe("scorecard_summary.json"),
+            "morans": _read_json_safe("morans_i_summary.json"),
+            "scenario": _read_json_safe("scenario_stress_test_summary.json"),
+            "precinct": _read_json_safe("precinct_benchmark_summary.json"),
+            "staffing": _read_json_safe("staffing_optimization_summary.json"),
+            "whitespace": _read_json_safe("white_space_opportunity_summary.json"),
+            "huff": _read_json_safe("huff_model_summary.json"),
+            "seasonal": _read_json_safe("seasonal_forecast_summary.json"),
+            "omnichannel": _read_json_safe("omnichannel_network_summary.json"),
+            "roi": _read_json_safe("investment_payback_summary.json"),
+            "dooh": _read_json_safe("dooh_advertising_summary.json"),
+            "safety": _read_json_safe("crowd_safety_summary.json"),
+            "esg": _read_json_safe("sustainability_esg_summary.json"),
+        },
+    }
