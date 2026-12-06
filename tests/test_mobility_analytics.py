@@ -5,12 +5,15 @@ Role: Member 3 - Infotact Batch 22.1
 """
 
 import os
+import sys
 import unittest
 import sqlite3
 import pandas as pd
 import json
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
 DB_PATH = os.path.join(BASE_DIR, "data", "processed", "geopulse.db")
 REPORTS_DIR = os.path.join(BASE_DIR, "reports")
 
@@ -373,6 +376,33 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
         self.assertEqual(data["total_catchments_profiled"], 58)
         self.assertIn("top_white_space_opportunities", data)
         self.assertIn("most_saturated_nodes", data)
+
+    def test_23_mid_review_dashboard_assets(self):
+        """Verify unified dashboard loader, interactive HTML dashboard, Streamlit app, and review script."""
+        from src.dashboard_data_loader import load_dashboard_bundle
+
+        bundle = load_dashboard_bundle()
+        sites_df = bundle["sites_df"]
+        self.assertEqual(len(sites_df), 58, "Merged dashboard bundle must include all 58 sensors")
+        for col in (
+            "store_viability_index", "primary_recommended_tenant",
+            "estimated_annual_turnover_aud", "weather_shock_turnover_aud",
+            "peak_shift_fte", "white_space_opportunity_index",
+        ):
+            self.assertIn(col, sites_df.columns)
+
+        dash_html = os.path.join(REPORTS_DIR, "geopulse_mid_review_dashboard.html")
+        self.assertTrue(os.path.exists(dash_html), "geopulse_mid_review_dashboard.html must exist")
+        with open(dash_html, "r", encoding="utf-8") as f:
+            content = f.read()
+        self.assertIn("Flinders La-Swanston St (West)", content)
+        self.assertIn("Heavy Rain Weather Shock", content)
+
+        self.assertTrue(os.path.exists(os.path.join(BASE_DIR, "app.py")), "Streamlit app.py must exist")
+        self.assertTrue(
+            os.path.exists(os.path.join(BASE_DIR, "docs", "MID_REVIEW_PRESENTATION_SCRIPT.md")),
+            "MID_REVIEW_PRESENTATION_SCRIPT.md must exist",
+        )
 
 if __name__ == '__main__':
     unittest.main()

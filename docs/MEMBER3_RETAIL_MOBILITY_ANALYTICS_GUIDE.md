@@ -108,9 +108,12 @@ GeoPulse/
 │   ├── cross_shopping_affinity.py            # Retail category affinity & multi-stop trip chaining
 │   ├── shift_staffing_optimizer.py           # Retail shift FTE scheduling & trading hours
 │   ├── catchment_saturation_profiler.py      # Competitive density & white-space opportunity index
+│   ├── dashboard_data_loader.py              # Unified analytical dataset loader for dashboards
+│   ├── generate_mid_review_dashboard.py      # Offline standalone interactive HTML dashboard generator
 │   └── generate_executive_report.py          # Executive dossier & manifest compiler
+├── app.py                                    # Live interactive Streamlit executive command center
 └── tests/
-    └── test_mobility_analytics.py            # Automated unit test suite (22/22 tests pass)
+    └── test_mobility_analytics.py            # Automated unit test suite (23/23 tests pass)
 ```
 
 ---
@@ -144,4 +147,4 @@ To execute all unit test suites and verify 100% test pass rate:
 ```powershell
 python -m unittest discover tests
 ```
-*Result: 22/22 tests passed cleanly.*
+*Result: 23/23 tests passed cleanly.*

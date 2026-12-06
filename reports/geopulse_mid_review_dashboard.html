@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GeoPulse | Retail Mobility & Site Selection Command Center</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --card: #1e293b;
+    --card-2: #162032;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --sky: #38bdf8;
+    --emerald: #10b981;
+    --gold: #f59e0b;
+    --rose: #f43f5e;
+    --indigo: #818cf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.45; }
+
+  /* Top Executive Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 14px 28px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo-badge {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: linear-gradient(135deg, #0284c7, #10b981);
+    display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; color: #fff;
+    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+  }
+  .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.78rem; color: var(--muted); }
+  .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  select, input[type="text"] {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 12px; border-radius: 8px; font-size: 0.84rem; outline: none;
+  }
+  select:focus, input[type="text"]:focus { border-color: var(--sky); }
+  .btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--sky); color: var(--sky); }
+  .btn.active { background: #0369a1; border-color: var(--sky); color: #fff; }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex; gap: 8px; padding: 12px 28px 0; border-bottom: 1px solid var(--border);
+    background: var(--surface); overflow-x: auto;
+  }
+  .tab-btn {
+    background: transparent; border: none; color: var(--muted); font-size: 0.88rem; font-weight: 600;
+    padding: 10px 16px; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--sky); border-bottom-color: var(--sky); }
+
+  /* Main Container */
+  .container { max-width: 1440px; margin: 0 auto; padding: 22px 28px 48px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Optional Presenter Cue Banner */
+  .cue-banner {
+    display: none; margin-bottom: 18px; padding: 14px 18px; border-radius: 10px;
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.12));
+    border: 1px solid rgba(16, 185, 129, 0.45); color: #d1fae5; font-size: 0.9rem;
+  }
+  .cue-banner.visible { display: block; }
+  .cue-banner strong { color: #34d399; }
+
+  /* Grids & Cards */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    position: relative; overflow: hidden;
+  }
+  .kpi-card::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--sky);
+  }
+  .kpi-card.emerald::after { background: var(--emerald); }
+  .kpi-card.gold::after { background: var(--gold); }
+  .kpi-card.rose::after { background: var(--rose); }
+  .kpi-card.indigo::after { background: var(--indigo); }
+  .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 6px; color: var(--text); }
+  .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  @media (max-width: 1024px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
+
+  .panel-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px;
+  }
+  .panel-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 10px; }
+  .panel-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+  .panel-hint { font-size: 0.78rem; color: var(--muted); }
+
+  /* Horizontal Progress / Benchmark Bars */
+  .bar-row { margin-bottom: 12px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+  .bar-track { width: 100%; height: 10px; background: var(--bg); border-radius: 99px; overflow: hidden; border: 1px solid #1f2937; }
+  .bar-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+
+  /* Map & Inspector */
+  .map-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; margin-bottom: 18px; }
+  @media (max-width: 1024px) { .map-layout { grid-template-columns: 1fr; } }
+  .map-wrap {
+    background: radial-gradient(circle at 55% 45%, #16233b 0%, #090f1d 100%);
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px; position: relative;
+  }
+  .map-controls { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+  .map-controls label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .map-controls input { accent-color: var(--sky); }
+  svg.cbd-map { width: 100%; height: 430px; display: block; }
+  .map-tooltip {
+    position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.96);
+    border: 1px solid var(--sky); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem;
+    color: var(--text); display: none; z-index: 20; box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  }
+
+  .inspector-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(51,65,85,0.5); font-size: 0.84rem; }
+  .inspector-row:last-child { border-bottom: none; }
+  .inspector-key { color: var(--muted); }
+  .inspector-val { font-weight: 600; text-align: right; max-width: 62%; }
+
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 700;
+  }
+  .badge-gold { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .badge-emerald { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .badge-sky { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+  .badge-slate { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+  .badge-rose { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
+
+  /* Tables */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .table-wrap { overflow-x: auto; max-height: 410px; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th {
+    position: sticky; top: 0; background: #0f172a; color: var(--muted); text-align: left;
+    padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid rgba(51, 65, 85, 0.45); }
+  tbody tr { cursor: pointer; transition: background 0.12s; }
+  tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
+
+  /* Scenario Cards */
+  .scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .scenario-card {
+    background: var(--card-2); border: 2px solid var(--border); border-radius: 12px; padding: 14px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .scenario-card:hover { border-color: var(--sky); }
+  .scenario-card.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
+  .scenario-card h4 { font-size: 0.92rem; margin-bottom: 4px; }
+  .scenario-card p { font-size: 0.78rem; color: var(--muted); }
+
+  /* Q&A Cards */
+  .qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .qa-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .qa-card h4 { color: var(--sky); font-size: 0.95rem; margin-bottom: 8px; }
+  .qa-card p { font-size: 0.86rem; color: #e2e8f0; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-badge">GP</div>
+    <div>
+      <h1>GeoPulse: Hyper-Local Retail Mobility Analytics</h1>
+      <p>Melbourne CBD Catchment Intelligence &bull; Amit Prajapati (Member 3 &bull; Infotact Batch-22.1)</p>
+    </div>
+  </div>
+  <div class="top-controls">
+    <select id="globalPrecinctFilter" title="Filter entire dashboard by precinct">
+      <option value="ALL">All 6 Melbourne CBD Precincts (58 Sites)</option>
+    </select>
+    <button class="btn" id="toggleCuesBtn" onclick="toggleCueCards()">Presenter Cue Notes: OFF</button>
+    <a href="geopulse_interactive_catchment_map.html" target="_blank" class="btn" style="text-decoration:none;">Open Street Map (Online)</a>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('overview', this)">1. Executive Overview</button>
+  <button class="tab-btn" onclick="switchTab('mapfinder', this)">2. CBD Map &amp; Site Finder</button>
+  <button class="tab-btn" onclick="switchTab('risk', this)">3. Risk &amp; Shock Simulator</button>
+  <button class="tab-btn" onclick="switchTab('growth', this)">4. Expansion, Staffing &amp; White-Space</button>
+  <button class="tab-btn" onclick="switchTab('glossary', this)">5. Panel Q&amp;A Cheat-Sheet</button>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="cue-banner">
+      <strong>Say to the Panel:</strong> "My role focuses on helping retail businesses pick the most profitable store locations in Melbourne CBD. We analyzed over 151 million pedestrian movements across 58 active street sensors to score every spot from 0 to 100, avoid store overlap, and forecast annual sales."
+    </div>
+
+    <div class="kpi-grid" id="overviewKpis"></div>
+
+    <div class="grid-2">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">24-Hour Citywide Footfall Rhythm</div>
+          <div class="panel-hint" id="hourlyHoverText">Hover over any hour bar to inspect average pedestrian count</div>
+        </div>
+        <svg id="hourlyChart" viewBox="0 0 760 270" style="width:100%; height:260px;"></svg>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">Precinct Leaderboard (SVI &amp; Pricing Power)</div>
+          <div class="panel-hint">Average store quality score out of 100</div>
+        </div>
+        <div id="precinctBars"></div>
+      </div>
+    </div>
+
+    <div class="grid-equal">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">Executive Site Recommendation Mix</div>
+          <div class="panel-hint">Filtered by selected precinct</div>
+        </div>
+        <div id="decisionBars"></div>
+      </div>
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">Top Ranked Locations in Current View</div>
+          <div class="panel-hint">Click any site to inspect it on the Map</div>
+        </div>
+        <div class="table-wrap" style="max-height:240px;">
+          <table>
+            <thead>
+              <tr><th>Rank</th><th>Street / Sensor</th><th>SVI</th><th>Best Tenant Format</th><th>Est. Turnover</th></tr>
+            </thead>
+            <tbody id="topSitesMiniTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MAP & SITE FINDER -->
+  <section id="tab-mapfinder" class="tab-panel">
+    <div class="cue-banner">
+      <strong>Say to the Panel:</strong> "Here is our interactive street-level locator. Gold and green dots show high-traffic prime locations, while red dashed lines warn businesses where two stores are too close—under 150 meters—and would steal each other's customers. Clicking any dot gives a complete business report."
+    </div>
+
+    <div class="map-layout">
+      <div class="map-wrap">
+        <div class="panel-header" style="margin-bottom:8px;">
+          <div class="panel-title">Melbourne CBD Spatial Sensor Grid (Click Any Dot)</div>
+          <div class="panel-hint">Dot size = Hourly Traffic &bull; Color = Store Tier</div>
+        </div>
+        <div class="map-controls">
+          <label><input type="checkbox" id="chkConflicts" checked onchange="renderMap()"> Show Critical Conflict Lines (&lt;150m)</label>
+          <label><input type="checkbox" id="chkWhiteSpace" checked onchange="renderMap()"> Highlight Underserved White-Space Rings</label>
+          <span style="margin-left:auto;">
+            <span class="badge badge-gold">Tier 1 Flagship</span>
+            <span class="badge badge-emerald">Tier 2 Prime</span>
+            <span class="badge badge-sky">Tier 3 Moderate</span>
+            <span class="badge badge-slate">Tier 4 Peripheral</span>
+          </span>
+        </div>
+        <svg id="cbdMapSvg" class="cbd-map" viewBox="0 0 760 440"></svg>
+        <div id="mapTooltip" class="map-tooltip"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title" id="inspectorTitle">Site Scorecard Inspector</div>
+          <span id="inspectorBadge" class="badge badge-gold">Tier 1</span>
+        </div>
+        <div id="siteInspectorBody"></div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title">Searchable 58-Site Master Decision Table</div>
+        <div class="panel-hint" id="tableCountBadge">Showing 58 locations</div>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="siteSearchInput" placeholder="Search street or sensor name (e.g., Bourke, Flinders, Southbank)..." style="flex:1; min-width:240px;" oninput="renderSiteTable()" />
+        <select id="tierFilter" onchange="renderSiteTable()">
+          <option value="ALL">All SVI Tiers</option>
+          <option value="Tier 1 - Flagship Catchment">Tier 1 - Flagship Catchment</option>
+          <option value="Tier 2 - High-Yield Commercial Hub">Tier 2 - High-Yield Commercial Hub</option>
+          <option value="Tier 3 - Moderate Local Catchment">Tier 3 - Moderate Local Catchment</option>
+          <option value="Tier 4 - Peripheral / Low-Footfall">Tier 4 - Peripheral / Low-Footfall</option>
+        </select>
+        <select id="tenantFilter" onchange="renderSiteTable()">
+          <option value="ALL">All Tenant Formats</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th><th>Location</th><th>Precinct</th><th>SVI</th>
+              <th>Avg Traffic/hr</th><th>Recommended Tenant</th><th>Est. Annual Sales</th>
+              <th>Cannibalization Alert</th><th>Executive Decision</th>
+            </tr>
+          </thead>
+          <tbody id="masterSiteTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: RISK & SHOCK SIMULATOR -->
+  <section id="tab-risk" class="tab-panel">
+    <div class="cue-banner">
+      <strong>Say to the Panel:</strong> "A good site today might fail during heavy rain or a train strike. I built a stress simulator to test how much revenue each location loses in bad weather or strikes. Indoor spots like Melbourne Central actually gain +25% footfall on rainy days, while open waterfronts drop by 38%."
+    </div>
+
+    <div class="scenario-grid" id="scenarioButtons">
+      <div class="scenario-card active" onclick="selectScenario('baseline', this)">
+        <h4>Normal Operating Baseline</h4>
+        <p>Standard daily pedestrian flow &amp; typical monthly turnover across CBD sites.</p>
+      </div>
+      <div class="scenario-card" onclick="selectScenario('weather', this)">
+        <h4>Heavy Rain Weather Shock</h4>
+        <p>Tests open streets (-38% drop) vs covered arcades &amp; malls (+25% shelter boost).</p>
+      </div>
+      <div class="scenario-card" onclick="selectScenario('holiday', this)">
+        <h4>Peak Holiday / Event Surge</h4>
+        <p>Simulates festival &amp; shopping boom (+85% core retail lift, +50% waterfront).</p>
+      </div>
+      <div class="scenario-card" onclick="selectScenario('strike', this)">
+        <h4>Public Transit Disruption</h4>
+        <p>Stress test when trains/trams halt (-30% impact on heavy commuter corridors).</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="scenarioKpis"></div>
+
+    <div class="grid-equal">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">Scenario Monthly Sales Impact (Top Impacted Sites)</div>
+          <div class="panel-hint" id="scenarioTableHint">Sorted by simulated monthly sales</div>
+        </div>
+        <div class="table-wrap" style="max-height:330px;">
+          <table>
+            <thead>
+              <tr><th>Location</th><th>Baseline / Mo</th><th>Simulated / Mo</th><th>Impact %</th><th>Resilience Tier</th></tr>
+            </thead>
+            <tbody id="scenarioTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">Cannibalization Conflict Zones (&lt;150m Overlaps)</div>
+          <div class="panel-hint">Sister stores placed closer than 150m risk competing for the same shoppers</div>
+        </div>
+        <div class="table-wrap" style="max-height:330px;">
+          <table>
+            <thead>
+              <tr><th>Store Location A</th><th>Store Location B</th><th>Distance</th><th>Risk (CRI)</th><th>Action</th></tr>
+            </thead>
+            <tbody id="conflictsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: EXPANSION, STAFFING & WHITE-SPACE -->
+  <section id="tab-growth" class="tab-panel">
+    <div class="cue-banner">
+      <strong>Say to the Panel:</strong> "Finally, we turn data into an expansion blueprint: if a brand wants to open 3, 5, or 8 stores, our optimizer selects spots spread far enough apart so they never steal customers from each other—plus recommends exact morning-to-night staff schedules and uncontested white-space areas."
+    </div>
+
+    <div class="panel-card" style="margin-bottom:18px;">
+      <div class="panel-header">
+        <div class="panel-title">Non-Cannibalizing Store Expansion Portfolio Simulator</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="portfolioButtons"></div>
+      </div>
+      <div class="kpi-grid" id="portfolioKpis" style="margin-bottom:14px;"></div>
+      <div class="table-wrap" style="max-height:280px;">
+        <table>
+          <thead>
+            <tr><th>Priority #</th><th>Selected Store Location</th><th>Precinct</th><th>SVI</th><th>Hourly Footfall</th><th>Est. Annual Sales (AUD)</th></tr>
+          </thead>
+          <tbody id="portfolioTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-equal">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">Underserved White-Space Locations (High Traffic, Low Competition)</div>
+          <div class="panel-hint">Zero or minimal overlap within 350m</div>
+        </div>
+        <div class="table-wrap" style="max-height:300px;">
+          <table>
+            <thead>
+              <tr><th>Location</th><th>Precinct</th><th>White-Space Score</th><th>Nearby Sensors</th><th>Max Overlap Risk</th></tr>
+            </thead>
+            <tbody id="whitespaceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">Retail Shift Staffing &amp; Cross-Shopping Synergy</div>
+          <div class="panel-hint" id="staffingSummaryHint">1,656 total CBD daily staff hours planned</div>
+        </div>
+        <div class="table-wrap" style="max-height:300px;">
+          <table>
+            <thead>
+              <tr><th>Location</th><th>Morning / Mid / Eve / Night FTE</th><th>Peak FTE</th><th>Daily Staff Hrs</th><th>Roster Type</th></tr>
+            </thead>
+            <tbody id="staffingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PANEL Q&A -->
+  <section id="tab-glossary" class="tab-panel">
+    <div class="cue-banner">
+      <strong>Say to the Panel:</strong> Use these plain-English definitions whenever a judge asks "How did you calculate this?"
+    </div>
+    <div class="qa-grid">
+      <div class="qa-card">
+        <h4>1. What is the Store Viability Index (SVI)?</h4>
+        <p>Think of SVI as a <strong>0-to-100 report card</strong> for any street location. Instead of only looking at raw crowd size, it rewards locations that have high daily traffic (35%), steady hour-to-hour stability (25%), strong surrounding neighborhood traffic (25%), and weekend visitor boost (15%).</p>
+      </div>
+      <div class="qa-card">
+        <h4>2. What is Store Cannibalization Risk (CRI)?</h4>
+        <p>If a brand opens two coffee shops just 30 meters apart, customers simply split between both shops instead of bringing new revenue. Our model flags <strong>5 critical street pairs (&lt;50m apart)</strong> like Collins St North &amp; Australia on Collins (27.3m apart) so companies enforce a <strong>150m–350m safety buffer</strong>.</p>
+      </div>
+      <div class="qa-card">
+        <h4>3. How does the Stress Simulator work?</h4>
+        <p>Businesses don't run in ideal weather every day. We modeled <strong>Rain Shocks</strong> (open streets lose up to 38% traffic while covered malls gain +25%), <strong>Holiday Booms</strong> (+85% core lift), and <strong>Transit Strikes</strong> (-30% commuter loss) to identify weather-proof indoor winners.</p>
+      </div>
+      <div class="qa-card">
+        <h4>4. What is White-Space Opportunity?</h4>
+        <p>Busy central streets already have dozens of competing shops. White-Space highlights high-footfall areas with <strong>very low nearby competition</strong> — such as <em>Queen St (West)</em> and <em>Melbourne Convention Exhibition Centre</em> (0 nearby overlapping sensors).</p>
+      </div>
+      <div class="qa-card">
+        <h4>5. What is Huff Gravity &amp; Moran's I (in simple words)?</h4>
+        <p><strong>Huff Gravity</strong> measures how strongly major shopping hubs pull customers based on distance and shop attraction — showing Central Core captures ~35.6% gravity share. <strong>Moran's I (0.466)</strong> mathematically proves busy shops cluster together rather than appearing randomly.</p>
+      </div>
+      <div class="qa-card">
+        <h4>6. How does this save or make money for a company?</h4>
+        <p>A retail chain expanding into Melbourne gets a complete decision toolkit: <strong>where to open</strong> (3/5/8-store rollout worth $46M–$83M sales), <strong>what format to launch</strong> (Flagship vs QSR), <strong>what rent lease to sign</strong> (Fixed vs Hybrid), and <strong>how many staff to schedule per shift</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const DATA = {"sites": [{"rank": 1, "sensor_id": 41, "sensor_name": "Flinders La-Swanston St (West)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 83.72, "viability_tier": "Tier 1 - Flagship Catchment", "score_volume": 100.0, "score_stability": 94.93, "score_weekend_surge": 24.92, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 1928.4717948717948, "peak_single_hour": 5422, "weekend_surge_ratio": 0.85, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81668633, "longitude": 144.96689733, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 8222.9, "primary_recommended_tenant": "Luxury / Flagship Brand", "estimated_annual_turnover_aud": 34395491.39, "rent_per_sqm_annual_aud": 64491.55, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 34.31, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 2866290.95, "weather_shock_turnover_aud": 1777100.39, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 5302638.26, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 1003201.83, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 5, "midday_shift_fte": 4, "evening_shift_fte": 9, "late_night_shift_fte": 3, "peak_shift_fte": 9, "total_daily_staff_hours": 85, "staffing_deployment_model": "High-Throughput Multi-Shift Anchor", "proximate_competitors_350m": 7, "white_space_opportunity_index": 83.8, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 1607.1, "ocr_at_minus_30pct_footfall": 21.43, "recommended_lease_structure": "Fixed Base Lease (High landlord pricing power & strong tenant demand)"}, {"rank": 2, "sensor_id": 22, "sensor_name": "Flinders St-Elizabeth St (East)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 79.69, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 98.03, "score_stability": 97.78, "score_weekend_surge": 22.46, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 1804.268493150685, "peak_single_hour": 5384, "weekend_surge_ratio": 0.77, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81786445, "longitude": 144.96506823, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 7694.2, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 8515854.46, "rent_per_sqm_annual_aud": 12773.78, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 36.16, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 709654.54, "weather_shock_turnover_aud": 439985.81, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 922550.9, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 248379.09, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 4, "midday_shift_fte": 4, "evening_shift_fte": 7, "late_night_shift_fte": 2, "peak_shift_fte": 7, "total_daily_staff_hours": 70, "staffing_deployment_model": "High-Throughput Multi-Shift Anchor", "proximate_competitors_350m": 8, "white_space_opportunity_index": 80.36, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 1202.8, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Fixed Base Lease (High landlord pricing power & strong tenant demand)"}, {"rank": 3, "sensor_id": 4, "sensor_name": "Town Hall (West)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 79.07, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 91.65, "score_stability": 85.81, "score_weekend_surge": 27.69, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 1454.0617274230376, "peak_single_hour": 8052, "weekend_surge_ratio": 0.94, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81487988, "longitude": 144.9660878, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 8367.5, "primary_recommended_tenant": "Luxury / Flagship Brand", "estimated_annual_turnover_aud": 25605548.39, "rent_per_sqm_annual_aud": 48010.4, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 52.96, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Tier 1 Priority Anchor (Immediate Lease Acquisition)", "baseline_monthly_turnover_aud": 2133795.7, "weather_shock_turnover_aud": 1322953.33, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 3947522.05, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 1493656.99, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 3, "midday_shift_fte": 3, "evening_shift_fte": 7, "late_night_shift_fte": 2, "peak_shift_fte": 7, "total_daily_staff_hours": 61, "staffing_deployment_model": "High-Throughput Multi-Shift Anchor", "proximate_competitors_350m": 9, "white_space_opportunity_index": 75.89, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 1211.7, "ocr_at_minus_30pct_footfall": 21.43, "recommended_lease_structure": "Fixed Base Lease (High landlord pricing power & strong tenant demand)"}, {"rank": 4, "sensor_id": 3, "sensor_name": "Melbourne Central", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 76.65, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 83.01, "score_stability": 88.47, "score_weekend_surge": 27.38, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 1085.8828909759086, "peak_single_hour": 4558, "weekend_surge_ratio": 0.93, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81101523, "longitude": 144.96429485, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 6856.1, "primary_recommended_tenant": "Luxury / Flagship Brand", "estimated_annual_turnover_aud": 18994350.12, "rent_per_sqm_annual_aud": 35614.41, "catchment_resilience_score": 83.5, "max_cannibalization_risk": 64.41, "cannibalization_alert": "High Conflict Hazard", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 1582862.51, "weather_shock_turnover_aud": 1978578.14, "weather_shock_delta_pct": 25.0, "holiday_surge_turnover_aud": 2928295.64, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 1108003.76, "transit_strike_delta_pct": -30.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 2, "midday_shift_fte": 3, "evening_shift_fte": 5, "late_night_shift_fte": 2, "peak_shift_fte": 5, "total_daily_staff_hours": 49, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 12, "white_space_opportunity_index": 60.69, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 904.9, "ocr_at_minus_30pct_footfall": 21.43, "recommended_lease_structure": "Fixed Base Lease (High landlord pricing power & strong tenant demand)"}, {"rank": 5, "sensor_id": 47, "sensor_name": "Melbourne Central-Elizabeth St (East)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 75.73, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 80.7, "score_stability": 89.75, "score_weekend_surge": 25.23, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 1004.2606310013716, "peak_single_hour": 3196, "weekend_surge_ratio": 0.86, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81160331, "longitude": 144.96220077, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 6449.7, "primary_recommended_tenant": "Luxury / Flagship Brand", "estimated_annual_turnover_aud": 17521712.52, "rent_per_sqm_annual_aud": 32853.21, "catchment_resilience_score": 83.5, "max_cannibalization_risk": 39.77, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Tier 1 Priority Anchor (Immediate Lease Acquisition)", "baseline_monthly_turnover_aud": 1460142.71, "weather_shock_turnover_aud": 1825178.39, "weather_shock_delta_pct": 25.0, "holiday_surge_turnover_aud": 2701264.01, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 1022099.9, "transit_strike_delta_pct": -30.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 2, "midday_shift_fte": 3, "evening_shift_fte": 5, "late_night_shift_fte": 0, "peak_shift_fte": 5, "total_daily_staff_hours": 43, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 8, "white_space_opportunity_index": 66.66, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 836.9, "ocr_at_minus_30pct_footfall": 21.43, "recommended_lease_structure": "Fixed Base Lease (High landlord pricing power & strong tenant demand)"}, {"rank": 6, "sensor_id": 35, "sensor_name": "Southbank", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 75.66, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 82.19, "score_stability": 94.09, "score_weekend_surge": 26.46, "score_precinct_synergy": 90.37, "avg_hourly_footfall": 1056.1006802721088, "peak_single_hour": 3021, "weekend_surge_ratio": 0.9, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.82017828, "longitude": 144.96508877, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 5754.6, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 5111854.67, "rent_per_sqm_annual_aud": 6389.82, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 52.41, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Tier 1 Priority Anchor (Immediate Lease Acquisition)", "baseline_monthly_turnover_aud": 425987.89, "weather_shock_turnover_aud": 264112.49, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 638981.83, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 383389.1, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 3, "midday_shift_fte": 2, "evening_shift_fte": 4, "late_night_shift_fte": 2, "peak_shift_fte": 4, "total_daily_staff_hours": 44, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 6, "white_space_opportunity_index": 65.86, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 586.7, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Fixed Base Lease (High landlord pricing power & strong tenant demand)"}, {"rank": 7, "sensor_id": 28, "sensor_name": "The Arts Centre", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 75.23, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 82.39, "score_stability": 87.69, "score_weekend_surge": 32.0, "score_precinct_synergy": 90.37, "avg_hourly_footfall": 1063.5747282608695, "peak_single_hour": 4059, "weekend_surge_ratio": 1.08, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.82129924, "longitude": 144.96879309, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 3870.2, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 5141865.1, "rent_per_sqm_annual_aud": 6427.33, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 25.9, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Tier 1 Priority Anchor (Immediate Lease Acquisition)", "baseline_monthly_turnover_aud": 428488.76, "weather_shock_turnover_aud": 265663.03, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 642733.14, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 385639.88, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 3, "midday_shift_fte": 2, "evening_shift_fte": 5, "late_night_shift_fte": 0, "peak_shift_fte": 5, "total_daily_staff_hours": 42, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 3, "white_space_opportunity_index": 65.37, "market_saturation_tier": "Underserved White-Space Opportunity", "break_even_hourly_footfall": 590.9, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Fixed Base Lease (High landlord pricing power & strong tenant demand)"}, {"rank": 8, "sensor_id": 25, "sensor_name": "Melbourne Convention Exhibition Centre", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 74.96, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 82.47, "score_stability": 88.95, "score_weekend_surge": 28.92, "score_precinct_synergy": 90.37, "avg_hourly_footfall": 1066.1607142857142, "peak_single_hour": 3625, "weekend_surge_ratio": 0.98, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.82401776, "longitude": 144.95604426, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 1606.1, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 5150485.81, "rent_per_sqm_annual_aud": 6438.11, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 0.0, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 429207.15, "weather_shock_turnover_aud": 266108.43, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 643810.73, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 386286.44, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 3, "midday_shift_fte": 2, "evening_shift_fte": 5, "late_night_shift_fte": 0, "peak_shift_fte": 5, "total_daily_staff_hours": 42, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 0, "white_space_opportunity_index": 62.0, "market_saturation_tier": "Underserved White-Space Opportunity", "break_even_hourly_footfall": 592.3, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 9, "sensor_id": 45, "sensor_name": "Little Collins St-Swanston St (East)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 74.9, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 78.36, "score_stability": 89.46, "score_weekend_surge": 25.54, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 927.8106995884774, "peak_single_hour": 3563, "weekend_surge_ratio": 0.87, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81414074, "longitude": 144.9660938, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 8411.2, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 4321334.61, "rent_per_sqm_annual_aud": 6482.0, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 59.22, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 360111.22, "weather_shock_turnover_aud": 223268.96, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 666205.76, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 252077.85, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 2, "midday_shift_fte": 2, "evening_shift_fte": 4, "late_night_shift_fte": 1, "peak_shift_fte": 4, "total_daily_staff_hours": 37, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 11, "white_space_opportunity_index": 72.57, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 618.5, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 10, "sensor_id": 21, "sensor_name": "Bourke St-Russell St (West)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 74.56, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 67.9, "score_stability": 98.8, "score_weekend_surge": 30.46, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 651.3794520547946, "peak_single_hour": 1714, "weekend_surge_ratio": 1.03, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81244703, "longitude": 144.96778757, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 6669.4, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 3143217.66, "rent_per_sqm_annual_aud": 3929.02, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 50.38, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 261934.8, "weather_shock_turnover_aud": 162399.58, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 484579.38, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 183354.36, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 1, "midday_shift_fte": 2, "evening_shift_fte": 3, "late_night_shift_fte": 2, "peak_shift_fte": 3, "total_daily_staff_hours": 32, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 9, "white_space_opportunity_index": 63.8, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 361.9, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 11, "sensor_id": 55, "sensor_name": "Elizabeth St-La Trobe St (East)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 74.55, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 80.02, "score_stability": 100.0, "score_weekend_surge": 25.54, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 981.4046639231824, "peak_single_hour": 2484, "weekend_surge_ratio": 0.87, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.80988941, "longitude": 144.96134331, "lisa_cluster": "High-Low (Isolated Retail Island)", "effective_capture_potential": 5683.9, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 4566485.85, "rent_per_sqm_annual_aud": 6849.73, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 35.95, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 380540.49, "weather_shock_turnover_aud": 235935.1, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 494702.64, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 133189.17, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 2, "midday_shift_fte": 2, "evening_shift_fte": 4, "late_night_shift_fte": 2, "peak_shift_fte": 4, "total_daily_staff_hours": 40, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 11, "white_space_opportunity_index": 62.29, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 654.3, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 12, "sensor_id": 30, "sensor_name": "Lonsdale St (South)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 73.29, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 62.21, "score_stability": 99.24, "score_weekend_surge": 33.54, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 537.3561643835617, "peak_single_hour": 1447, "weekend_surge_ratio": 1.13, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81121849, "longitude": 144.96656807, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 6154.3, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 2583799.34, "rent_per_sqm_annual_aud": 3229.75, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 42.47, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 215316.61, "weather_shock_turnover_aud": 133496.3, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 398335.73, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 150721.63, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 1, "peak_shift_fte": 2, "total_daily_staff_hours": 20, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 8, "white_space_opportunity_index": 64.47, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 298.5, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 13, "sensor_id": 5, "sensor_name": "Princes Bridge", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 72.64, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 78.99, "score_stability": 90.33, "score_weekend_surge": 29.85, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 948.0712376159772, "peak_single_hour": 5534, "weekend_surge_ratio": 1.01, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81874249, "longitude": 144.96787656, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 7186.0, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 4550354.46, "rent_per_sqm_annual_aud": 5687.94, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 37.29, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 379196.21, "weather_shock_turnover_aud": 235101.65, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 492955.07, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 132718.67, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 3, "midday_shift_fte": 2, "evening_shift_fte": 4, "late_night_shift_fte": 2, "peak_shift_fte": 4, "total_daily_staff_hours": 44, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 7, "white_space_opportunity_index": 76.64, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 526.7, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 14, "sensor_id": 24, "sensor_name": "Spencer St-Collins St (North)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 71.53, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 91.55, "score_stability": 81.85, "score_weekend_surge": 12.92, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 1449.2191780821918, "peak_single_hour": 5627, "weekend_surge_ratio": 0.46, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81887962, "longitude": 144.95449198, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 2800.4, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 6686328.74, "rent_per_sqm_annual_aud": 10029.49, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 47.6, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 557194.06, "weather_shock_turnover_aud": 345460.32, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 724352.28, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 195017.92, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 6, "midday_shift_fte": 3, "evening_shift_fte": 7, "late_night_shift_fte": 0, "peak_shift_fte": 7, "total_daily_staff_hours": 67, "staffing_deployment_model": "High-Throughput Multi-Shift Anchor", "proximate_competitors_350m": 3, "white_space_opportunity_index": 55.12, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 966.1, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 15, "sensor_id": 2, "sensor_name": "Bourke Street Mall (South)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 70.74, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 82.88, "score_stability": 66.76, "score_weekend_surge": 25.23, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 1081.307716535433, "peak_single_hour": 7035, "weekend_surge_ratio": 0.86, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81380667, "longitude": 144.96516719, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 7883.5, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 4977772.53, "rent_per_sqm_annual_aud": 7466.66, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 76.54, "cannibalization_alert": "High Conflict Hazard", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 414814.38, "weather_shock_turnover_aud": 257184.92, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 767406.6, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 290370.07, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 2, "midday_shift_fte": 2, "evening_shift_fte": 5, "late_night_shift_fte": 0, "peak_shift_fte": 5, "total_daily_staff_hours": 38, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 10, "white_space_opportunity_index": 63.06, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 720.9, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 16, "sensor_id": 6, "sensor_name": "Flinders Street Station Underpass", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 70.34, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 81.15, "score_stability": 86.72, "score_weekend_surge": 19.08, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 1019.9059842519684, "peak_single_hour": 6134, "weekend_surge_ratio": 0.66, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81911704, "longitude": 144.96558256, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 7241.2, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 4689807.11, "rent_per_sqm_annual_aud": 7034.71, "catchment_resilience_score": 64.25, "max_cannibalization_risk": 52.41, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 390817.26, "weather_shock_turnover_aud": 488521.58, "weather_shock_delta_pct": 25.0, "holiday_surge_turnover_aud": 508062.44, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 136786.04, "transit_strike_delta_pct": -65.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 4, "midday_shift_fte": 2, "evening_shift_fte": 5, "late_night_shift_fte": 1, "peak_shift_fte": 5, "total_daily_staff_hours": 49, "staffing_deployment_model": "High-Throughput Multi-Shift Anchor", "proximate_competitors_350m": 6, "white_space_opportunity_index": 70.44, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 679.9, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 17, "sensor_id": 19, "sensor_name": "Chinatown-Swanston St (North)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 70.21, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 65.96, "score_stability": 85.36, "score_weekend_surge": 28.92, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 610.0643835616438, "peak_single_hour": 2544, "weekend_surge_ratio": 0.98, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81237202, "longitude": 144.96550671, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 7783.3, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 2908071.74, "rent_per_sqm_annual_aud": 3635.09, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 43.36, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Strategic Core Investment (Differentiate Store Concept)", "baseline_monthly_turnover_aud": 242339.31, "weather_shock_turnover_aud": 150250.37, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 448327.72, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 169637.52, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 1, "midday_shift_fte": 2, "evening_shift_fte": 3, "late_night_shift_fte": 2, "peak_shift_fte": 3, "total_daily_staff_hours": 32, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 12, "white_space_opportunity_index": 71.53, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 338.9, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 18, "sensor_id": 15, "sensor_name": "State Library", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 69.69, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 70.04, "score_stability": 82.02, "score_weekend_surge": 23.38, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 700.2797890760271, "peak_single_hour": 3671, "weekend_surge_ratio": 0.8, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81064378, "longitude": 144.96447132, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 6293.6, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 3214160.27, "rent_per_sqm_annual_aud": 4821.24, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 64.41, "cannibalization_alert": "High Conflict Hazard", "executive_decision": "Viable Growth Location (Standard Retail Lease)", "baseline_monthly_turnover_aud": 267846.69, "weather_shock_turnover_aud": 166064.95, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 495516.38, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 187492.68, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 1, "midday_shift_fte": 2, "evening_shift_fte": 3, "late_night_shift_fte": 1, "peak_shift_fte": 3, "total_daily_staff_hours": 29, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 10, "white_space_opportunity_index": 56.91, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 466.9, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 19, "sensor_id": 53, "sensor_name": "Collins St (North)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 69.14, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 72.72, "score_stability": 78.76, "score_weekend_surge": 20.0, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 766.8547945205479, "peak_single_hour": 3170, "weekend_surge_ratio": 0.69, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.8156419, "longitude": 144.965499, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 8834.4, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 3514244.13, "rent_per_sqm_annual_aud": 5271.37, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 82.83, "cannibalization_alert": "High Conflict Hazard", "executive_decision": "Viable Growth Location (Standard Retail Lease)", "baseline_monthly_turnover_aud": 292853.68, "weather_shock_turnover_aud": 181569.28, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 541779.31, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 204997.58, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 2, "midday_shift_fte": 2, "evening_shift_fte": 3, "late_night_shift_fte": 0, "peak_shift_fte": 3, "total_daily_staff_hours": 30, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 7, "white_space_opportunity_index": 68.83, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 511.2, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 20, "sensor_id": 1, "sensor_name": "Bourke Street Mall (North)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 68.73, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 77.35, "score_stability": 66.2, "score_weekend_surge": 25.54, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 896.7296062992126, "peak_single_hour": 5573, "weekend_surge_ratio": 0.87, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.8134944, "longitude": 144.96515324, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 8184.6, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 4104637.7, "rent_per_sqm_annual_aud": 6156.96, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 76.54, "cannibalization_alert": "High Conflict Hazard", "executive_decision": "Viable Growth Location (Standard Retail Lease)", "baseline_monthly_turnover_aud": 342053.14, "weather_shock_turnover_aud": 212072.95, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 632798.31, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 239437.2, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 2, "midday_shift_fte": 2, "evening_shift_fte": 4, "late_night_shift_fte": 0, "peak_shift_fte": 4, "total_daily_staff_hours": 34, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 14, "white_space_opportunity_index": 63.37, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 597.8, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 21, "sensor_id": 26, "sensor_name": "QV Market-Elizabeth St (West)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 68.07, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 64.54, "score_stability": 90.32, "score_weekend_surge": 32.31, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 581.5383561643836, "peak_single_hour": 2096, "weekend_surge_ratio": 1.09, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.80869542, "longitude": 144.96049404, "lisa_cluster": "High-Low (Isolated Retail Island)", "effective_capture_potential": 3666.6, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 2755313.59, "rent_per_sqm_annual_aud": 3444.14, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 35.95, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 229609.47, "weather_shock_turnover_aud": 142357.87, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 298492.31, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 80363.31, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 2, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 1, "peak_shift_fte": 2, "total_daily_staff_hours": 24, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 7, "white_space_opportunity_index": 50.85, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 323.1, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 22, "sensor_id": 52, "sensor_name": "Elizabeth St-Lonsdale St (South)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 67.48, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 57.12, "score_stability": 91.48, "score_weekend_surge": 23.08, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 452.36625514403295, "peak_single_hour": 1918, "weekend_surge_ratio": 0.79, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81252157, "longitude": 144.9619401, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 6407.7, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 2063283.08, "rent_per_sqm_annual_aud": 3094.92, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 71.9, "cannibalization_alert": "High Conflict Hazard", "executive_decision": "Viable Growth Location (Standard Retail Lease)", "baseline_monthly_turnover_aud": 171940.26, "weather_shock_turnover_aud": 106602.96, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 318089.48, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 120358.18, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 1, "peak_shift_fte": 2, "total_daily_staff_hours": 20, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 9, "white_space_opportunity_index": 55.4, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 301.6, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 23, "sensor_id": 58, "sensor_name": "Bourke St - Spencer St (North)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 66.94, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 74.81, "score_stability": 84.97, "score_weekend_surge": 15.38, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 823.0685871056241, "peak_single_hour": 3261, "weekend_surge_ratio": 0.54, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81686074, "longitude": 144.95358075, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 2480.0, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 3748311.08, "rent_per_sqm_annual_aud": 5622.47, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 22.89, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 312359.26, "weather_shock_turnover_aud": 193662.74, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 406067.04, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 109325.74, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 3, "midday_shift_fte": 2, "evening_shift_fte": 4, "late_night_shift_fte": 0, "peak_shift_fte": 4, "total_daily_staff_hours": 38, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 3, "white_space_opportunity_index": 60.31, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 548.7, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 24, "sensor_id": 16, "sensor_name": "Australia on Collins", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 65.43, "viability_tier": "Tier 2 - High-Yield Commercial Hub", "score_volume": 69.67, "score_stability": 68.92, "score_weekend_surge": 19.08, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 691.5929824561404, "peak_single_hour": 4640, "weekend_surge_ratio": 0.66, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81573422, "longitude": 144.96521044, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 8834.4, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 3135984.61, "rent_per_sqm_annual_aud": 4703.98, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 82.83, "cannibalization_alert": "High Conflict Hazard", "executive_decision": "Viable Growth Location (Standard Retail Lease)", "baseline_monthly_turnover_aud": 261332.05, "weather_shock_turnover_aud": 162025.87, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 483464.29, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 182932.43, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 2, "midday_shift_fte": 2, "evening_shift_fte": 3, "late_night_shift_fte": 0, "peak_shift_fte": 3, "total_daily_staff_hours": 30, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 7, "white_space_opportunity_index": 68.08, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 461.1, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 25, "sensor_id": 56, "sensor_name": "Lonsdale St - Elizabeth St (North)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 63.85, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 49.64, "score_stability": 88.91, "score_weekend_surge": 21.23, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 351.13903743315507, "peak_single_hour": 1219, "weekend_surge_ratio": 0.73, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81234775, "longitude": 144.96153311, "lisa_cluster": "Low-High (Underperforming Corridor Island)", "effective_capture_potential": 6308.4, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 1643708.4, "rent_per_sqm_annual_aud": 2054.64, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 71.9, "cannibalization_alert": "High Conflict Hazard", "executive_decision": "Viable Growth Location (Standard Retail Lease)", "baseline_monthly_turnover_aud": 136975.7, "weather_shock_turnover_aud": 84924.93, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 253405.05, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 95882.99, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 1, "peak_shift_fte": 2, "total_daily_staff_hours": 20, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 8, "white_space_opportunity_index": 54.27, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 195.1, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 26, "sensor_id": 61, "sensor_name": "Swanston St - RMIT Building 14", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 63.38, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 56.62, "score_stability": 92.99, "score_weekend_surge": 19.38, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 444.7750342935528, "peak_single_hour": 1240, "weekend_surge_ratio": 0.67, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.80767455, "longitude": 144.96309115, "lisa_cluster": "High-Low (Isolated Retail Island)", "effective_capture_potential": 3694.1, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 2004949.65, "rent_per_sqm_annual_aud": 3007.42, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 39.5, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 167079.14, "weather_shock_turnover_aud": 103589.07, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 217202.88, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 58477.7, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 1, "peak_shift_fte": 2, "total_daily_staff_hours": 20, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 5, "white_space_opportunity_index": 50.57, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 296.5, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 27, "sensor_id": 14, "sensor_name": "Sandridge Bridge", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 62.37, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 47.47, "score_stability": 91.28, "score_weekend_surge": 24.31, "score_precinct_synergy": 90.37, "avg_hourly_footfall": 326.1792913385827, "peak_single_hour": 3928, "weekend_surge_ratio": 0.83, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.82011242, "longitude": 144.96291898, "lisa_cluster": "Low-High (Underperforming Corridor Island)", "effective_capture_potential": 4601.2, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 1520361.08, "rent_per_sqm_annual_aud": 1900.45, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 21.41, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Viable Growth Location (Standard Retail Lease)", "baseline_monthly_turnover_aud": 126696.76, "weather_shock_turnover_aud": 78551.99, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 190045.14, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 114027.08, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 1, "peak_shift_fte": 2, "total_daily_staff_hours": 20, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 3, "white_space_opportunity_index": 66.8, "market_saturation_tier": "Underserved White-Space Opportunity", "break_even_hourly_footfall": 181.2, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 28, "sensor_id": 36, "sensor_name": "Queen St (West)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 60.62, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 48.07, "score_stability": 83.13, "score_weekend_surge": 15.08, "score_precinct_synergy": 100.0, "avg_hourly_footfall": 332.9575923392613, "peak_single_hour": 1334, "weekend_surge_ratio": 0.53, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81652527, "longitude": 144.96121063, "lisa_cluster": "Low-High (Underperforming Corridor Island)", "effective_capture_potential": 5225.0, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 1544099.34, "rent_per_sqm_annual_aud": 1930.12, "catchment_resilience_score": 66.4, "max_cannibalization_risk": 0.0, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Viable Growth Location (Standard Retail Lease)", "baseline_monthly_turnover_aud": 128674.94, "weather_shock_turnover_aud": 79778.46, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 238048.64, "holiday_surge_delta_pct": 85.0, "transit_strike_turnover_aud": 90072.46, "transit_strike_delta_pct": -30.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 1, "peak_shift_fte": 2, "total_daily_staff_hours": 20, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 0, "white_space_opportunity_index": 65.3, "market_saturation_tier": "Underserved White-Space Opportunity", "break_even_hourly_footfall": 185.0, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Hybrid Base + Turnover Rent (Shared upside, protected floor)"}, {"rank": 29, "sensor_id": 48, "sensor_name": "QVM-Queen St (East)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 57.76, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 43.19, "score_stability": 76.51, "score_weekend_surge": 35.38, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 282.2002743484225, "peak_single_hour": 1478, "weekend_surge_ratio": 1.19, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.80631581, "longitude": 144.95866698, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 1786.2, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 1297828.94, "rent_per_sqm_annual_aud": 1622.29, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 41.48, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 108152.41, "weather_shock_turnover_aud": 67054.49, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 140598.13, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 37853.34, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 0, "peak_shift_fte": 1, "total_daily_staff_hours": 13, "staffing_deployment_model": "Weekend-Heavy Casual Flex Roster", "proximate_competitors_350m": 4, "white_space_opportunity_index": 37.33, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 156.8, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 30, "sensor_id": 49, "sensor_name": "QVM-Therry St (South)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 56.89, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 31.04, "score_stability": 88.06, "score_weekend_surge": 37.85, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 186.8353909465021, "peak_single_hour": 929, "weekend_surge_ratio": 1.27, "behavior_profile": "Weekend Destination / Leisure Hub", "latitude": -37.80730067, "longitude": 144.95956055, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 2704.3, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 1001755.69, "rent_per_sqm_annual_aud": 1627.85, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 43.28, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 83479.64, "weather_shock_turnover_aud": 51757.38, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 108523.53, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 29217.87, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 1, "peak_shift_fte": 1, "total_daily_staff_hours": 16, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 7, "white_space_opportunity_index": 42.04, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 134.9, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 31, "sensor_id": 20, "sensor_name": "Chinatown-Lt Bourke St (South)", "precinct_name": "Chinatown & East End Dining", "store_viability_index": 56.24, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 53.81, "score_stability": 88.83, "score_weekend_surge": 35.08, "score_precinct_synergy": 40.91, "avg_hourly_footfall": 404.33698630136985, "peak_single_hour": 1581, "weekend_surge_ratio": 1.18, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81172913, "longitude": 144.9682466, "lisa_cluster": "Low-High (Underperforming Corridor Island)", "effective_capture_potential": 5490.5, "primary_recommended_tenant": "Experiential Dining / Nightlife", "estimated_annual_turnover_aud": 4087163.73, "rent_per_sqm_annual_aud": 7152.54, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 50.38, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 340596.98, "weather_shock_turnover_aud": 211170.13, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 510895.47, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 306537.28, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 1, "peak_shift_fte": 2, "total_daily_staff_hours": 20, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 6, "white_space_opportunity_index": 53.51, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 314.5, "ocr_at_minus_30pct_footfall": 20.0, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 32, "sensor_id": 23, "sensor_name": "Spencer St-Collins St (South)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 55.59, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 54.71, "score_stability": 72.64, "score_weekend_surge": 9.23, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 416.9054794520548, "peak_single_hour": 1805, "weekend_surge_ratio": 0.34, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81909256, "longitude": 144.95452749, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 2800.4, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 1837094.92, "rent_per_sqm_annual_aud": 2755.64, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 47.6, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 153091.24, "weather_shock_turnover_aud": 94916.57, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 199018.61, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 53581.93, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 2, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 0, "peak_shift_fte": 2, "total_daily_staff_hours": 21, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 3, "white_space_opportunity_index": 51.93, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 277.9, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 33, "sensor_id": 62, "sensor_name": "La Trobe St (North)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 55.24, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 24.22, "score_stability": 98.9, "score_weekend_surge": 28.0, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 148.18792866941016, "peak_single_hour": 475, "weekend_surge_ratio": 0.95, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.80996494, "longitude": 144.96216521, "lisa_cluster": "Low-High (Underperforming Corridor Island)", "effective_capture_potential": 5961.2, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 790686.19, "rent_per_sqm_annual_aud": 1284.87, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 33.91, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 65890.52, "weather_shock_turnover_aud": 40852.12, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 85657.68, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 23061.68, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 1, "peak_shift_fte": 1, "total_daily_staff_hours": 16, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 10, "white_space_opportunity_index": 60.78, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 107.0, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 34, "sensor_id": 29, "sensor_name": "St Kilda Rd-Alexandra Gardens", "precinct_name": "Chinatown & East End Dining", "store_viability_index": 54.74, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 56.63, "score_stability": 80.35, "score_weekend_surge": 33.23, "score_precinct_synergy": 40.91, "avg_hourly_footfall": 444.9465020576132, "peak_single_hour": 3086, "weekend_surge_ratio": 1.12, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.81965808, "longitude": 144.96863453, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 4956.5, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 2028175.37, "rent_per_sqm_annual_aud": 2535.22, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 37.29, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 169014.61, "weather_shock_turnover_aud": 104789.06, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 253521.91, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 152113.15, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 0, "peak_shift_fte": 2, "total_daily_staff_hours": 17, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 5, "white_space_opportunity_index": 58.85, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 247.2, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 35, "sensor_id": 27, "sensor_name": "QV Market-Peel St", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 54.32, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 24.01, "score_stability": 88.84, "score_weekend_surge": 36.31, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 147.1392, "peak_single_hour": 534, "weekend_surge_ratio": 1.22, "behavior_profile": "Weekend Destination / Leisure Hub", "latitude": -37.80606888, "longitude": 144.95644693, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 1144.3, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 782957.18, "rent_per_sqm_annual_aud": 1272.31, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 26.97, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 65246.43, "weather_shock_turnover_aud": 40452.79, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 84820.36, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 22836.25, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 0, "peak_shift_fte": 1, "total_daily_staff_hours": 13, "staffing_deployment_model": "Weekend-Heavy Casual Flex Roster", "proximate_competitors_350m": 3, "white_space_opportunity_index": 40.49, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 106.3, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 36, "sensor_id": 51, "sensor_name": "QVM-Franklin St (North)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 53.27, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 20.51, "score_stability": 94.71, "score_weekend_surge": 29.85, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 130.62825788751715, "peak_single_hour": 381, "weekend_surge_ratio": 1.01, "behavior_profile": "Balanced Commercial Zone", "latitude": -37.80841814, "longitude": 144.95906317, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 3492.0, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 692937.59, "rent_per_sqm_annual_aud": 1126.02, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 43.28, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 57744.8, "weather_shock_turnover_aud": 35801.78, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 75068.24, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 20210.68, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 1, "peak_shift_fte": 1, "total_daily_staff_hours": 16, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 6, "white_space_opportunity_index": 46.22, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 94.3, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 37, "sensor_id": 57, "sensor_name": "Bourke St Bridge", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 52.38, "viability_tier": "Tier 3 - Moderate Local Catchment", "score_volume": 73.98, "score_stability": 29.11, "score_weekend_surge": 13.85, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 800.3064516129032, "peak_single_hour": 15979, "weekend_surge_ratio": 0.49, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.8176735, "longitude": 144.95025595, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 1659.9, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 3493151.59, "rent_per_sqm_annual_aud": 5239.73, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 21.38, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Conditional Viability (Perform Secondary Traffic Audit)", "baseline_monthly_turnover_aud": 291095.97, "weather_shock_turnover_aud": 180479.5, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 378424.76, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 101883.59, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 5, "midday_shift_fte": 2, "evening_shift_fte": 5, "late_night_shift_fte": 0, "peak_shift_fte": 5, "total_daily_staff_hours": 50, "staffing_deployment_model": "High-Throughput Multi-Shift Anchor", "proximate_competitors_350m": 3, "white_space_opportunity_index": 52.1, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 533.5, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 38, "sensor_id": 13, "sensor_name": "Flagstaff Station", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 49.49, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 70.67, "score_stability": 33.25, "score_weekend_surge": 0.0, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 715.357590441975, "peak_single_hour": 7510, "weekend_surge_ratio": 0.04, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81239679, "longitude": 144.95652653, "lisa_cluster": "High-High (Prime Retail Hotspot)", "effective_capture_potential": 3121.0, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 3095490.54, "rent_per_sqm_annual_aud": 4643.24, "catchment_resilience_score": 64.25, "max_cannibalization_risk": 0.0, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 257957.54, "weather_shock_turnover_aud": 322446.92, "weather_shock_delta_pct": 25.0, "holiday_surge_turnover_aud": 335344.8, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 90285.14, "transit_strike_delta_pct": -65.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 6, "midday_shift_fte": 2, "evening_shift_fte": 5, "late_night_shift_fte": 0, "peak_shift_fte": 6, "total_daily_staff_hours": 54, "staffing_deployment_model": "High-Throughput Multi-Shift Anchor", "proximate_competitors_350m": 0, "white_space_opportunity_index": 58.98, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 476.9, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 39, "sensor_id": 40, "sensor_name": "Lonsdale St-Spring St (West)", "precinct_name": "Chinatown & East End Dining", "store_viability_index": 46.22, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 44.81, "score_stability": 78.57, "score_weekend_surge": 13.54, "score_precinct_synergy": 40.91, "avg_hourly_footfall": 298.1111111111111, "peak_single_hour": 1424, "weekend_surge_ratio": 0.48, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.80999341, "longitude": 144.97227588, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 2255.7, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 1324618.04, "rent_per_sqm_annual_aud": 1655.77, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 0.0, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 110384.84, "weather_shock_turnover_aud": 68438.6, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 165577.26, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 99346.36, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 0, "peak_shift_fte": 1, "total_daily_staff_hours": 13, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 0, "white_space_opportunity_index": 49.95, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 165.6, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 40, "sensor_id": 17, "sensor_name": "Collins Place (South)", "precinct_name": "Chinatown & East End Dining", "store_viability_index": 45.83, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 57.43, "score_stability": 64.28, "score_weekend_surge": 7.38, "score_precinct_synergy": 40.91, "avg_hourly_footfall": 457.0796850393701, "peak_single_hour": 3370, "weekend_surge_ratio": 0.28, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81362542, "longitude": 144.97323592, "lisa_cluster": "High-Low (Isolated Retail Island)", "effective_capture_potential": 2845.5, "primary_recommended_tenant": "QSR / Grab-and-Go", "estimated_annual_turnover_aud": 1956121.81, "rent_per_sqm_annual_aud": 2934.18, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 79.31, "cannibalization_alert": "High Conflict Hazard", "executive_decision": "High Cannibalization Hazard (Enforce Territory Buffer)", "baseline_monthly_turnover_aud": 163010.15, "weather_shock_turnover_aud": 101066.29, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 244515.22, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 146709.14, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 3, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 0, "peak_shift_fte": 3, "total_daily_staff_hours": 25, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 3, "white_space_opportunity_index": 29.53, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 304.7, "ocr_at_minus_30pct_footfall": 17.14, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 41, "sensor_id": 59, "sensor_name": "Swanston St - RMIT Building 80", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 45.39, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 20.96, "score_stability": 72.44, "score_weekend_surge": 17.54, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 132.67078189300412, "peak_single_hour": 640, "weekend_surge_ratio": 0.61, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.80825648, "longitude": 144.96304859, "lisa_cluster": "Low-High (Underperforming Corridor Island)", "effective_capture_potential": 4168.9, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 687296.92, "rent_per_sqm_annual_aud": 1116.86, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 39.5, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 57274.74, "weather_shock_turnover_aud": 35510.34, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 74457.16, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 20046.16, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 0, "peak_shift_fte": 1, "total_daily_staff_hours": 13, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 7, "white_space_opportunity_index": 49.2, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 95.8, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 42, "sensor_id": 50, "sensor_name": "Faraday St-Lygon St (West)", "precinct_name": "Northern University Corridor", "store_viability_index": 43.95, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 43.17, "score_stability": 86.32, "score_weekend_surge": 36.31, "score_precinct_synergy": 0.0, "avg_hourly_footfall": 282.01097393689986, "peak_single_hour": 1148, "weekend_surge_ratio": 1.22, "behavior_profile": "Weekend Destination / Leisure Hub", "latitude": -37.79808191, "longitude": 144.96721014, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 459.8, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 1244447.82, "rent_per_sqm_annual_aud": 1555.56, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 16.32, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 103703.98, "weather_shock_turnover_aud": 64296.47, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 134815.17, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 93333.58, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 1, "peak_shift_fte": 2, "total_daily_staff_hours": 20, "staffing_deployment_model": "Weekend-Heavy Casual Flex Roster", "proximate_competitors_350m": 2, "white_space_opportunity_index": 36.53, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 156.7, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 43, "sensor_id": 31, "sensor_name": "Lygon St (West)", "precinct_name": "Northern University Corridor", "store_viability_index": 43.35, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 40.27, "score_stability": 82.8, "score_weekend_surge": 42.77, "score_precinct_synergy": 0.0, "avg_hourly_footfall": 255.5603799185889, "peak_single_hour": 1444, "weekend_surge_ratio": 1.43, "behavior_profile": "Weekend Destination / Leisure Hub", "latitude": -37.8016968, "longitude": 144.96658911, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 744.4, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 1125660.16, "rent_per_sqm_annual_aud": 1407.08, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 35.94, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 93805.01, "weather_shock_turnover_aud": 58159.11, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 121946.51, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 84424.51, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 1, "peak_shift_fte": 1, "total_daily_staff_hours": 16, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 2, "white_space_opportunity_index": 32.69, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 142.0, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 44, "sensor_id": 9, "sensor_name": "Southern Cross Station", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 43.22, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 48.35, "score_stability": 37.22, "score_weekend_surge": 2.77, "score_precinct_synergy": 82.2, "avg_hourly_footfall": 336.06566929133857, "peak_single_hour": 4753, "weekend_surge_ratio": 0.13, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81982992, "longitude": 144.95102556, "lisa_cluster": "Low-High (Underperforming Corridor Island)", "effective_capture_potential": 1661.4, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 1729485.19, "rent_per_sqm_annual_aud": 2810.41, "catchment_resilience_score": 64.25, "max_cannibalization_risk": 18.65, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 144123.77, "weather_shock_turnover_aud": 180154.71, "weather_shock_delta_pct": 25.0, "holiday_surge_turnover_aud": 187360.9, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 50443.32, "transit_strike_delta_pct": -65.0, "resilience_tier": "Moderate Shock Resilience", "morning_shift_fte": 3, "midday_shift_fte": 1, "evening_shift_fte": 3, "late_night_shift_fte": 0, "peak_shift_fte": 3, "total_daily_staff_hours": 29, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 3, "white_space_opportunity_index": 51.09, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 242.7, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 45, "sensor_id": 34, "sensor_name": "Flinders St-Spark La", "precinct_name": "Chinatown & East End Dining", "store_viability_index": 41.61, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 22.29, "score_stability": 88.24, "score_weekend_surge": 17.85, "score_precinct_synergy": 40.91, "avg_hourly_footfall": 138.76849315068492, "peak_single_hour": 494, "weekend_surge_ratio": 0.62, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81537985, "longitude": 144.9741505, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 2462.5, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 710619.43, "rent_per_sqm_annual_aud": 1154.76, "catchment_resilience_score": 47.15, "max_cannibalization_risk": 19.19, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 59218.29, "weather_shock_turnover_aud": 36715.34, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 88827.43, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 20726.4, "transit_strike_delta_pct": -65.0, "resilience_tier": "Vulnerable to External Urban Shocks", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 0, "peak_shift_fte": 1, "total_daily_staff_hours": 13, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 2, "white_space_opportunity_index": 46.27, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 100.2, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 46, "sensor_id": 18, "sensor_name": "Collins Place (North)", "precinct_name": "Chinatown & East End Dining", "store_viability_index": 40.95, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 51.23, "score_stability": 55.67, "score_weekend_surge": 4.62, "score_precinct_synergy": 40.91, "avg_hourly_footfall": 370.52996298921175, "peak_single_hour": 3286, "weekend_surge_ratio": 0.19, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81344861, "longitude": 144.97305354, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 2845.5, "primary_recommended_tenant": "Convenience Retail / Essential Services", "estimated_annual_turnover_aud": 1620073.63, "rent_per_sqm_annual_aud": 2025.09, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 79.31, "cannibalization_alert": "High Conflict Hazard", "executive_decision": "High Cannibalization Hazard (Enforce Territory Buffer)", "baseline_monthly_turnover_aud": 135006.14, "weather_shock_turnover_aud": 83703.81, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 202509.21, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 121505.53, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 3, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 0, "peak_shift_fte": 3, "total_daily_staff_hours": 25, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 3, "white_space_opportunity_index": 28.55, "market_saturation_tier": "Hyper-Saturated Cluster", "break_even_hourly_footfall": 205.8, "ocr_at_minus_30pct_footfall": 14.29, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 47, "sensor_id": 8, "sensor_name": "Webb Bridge", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 40.74, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 8.99, "score_stability": 63.8, "score_weekend_surge": 17.85, "score_precinct_synergy": 90.37, "avg_hourly_footfall": 88.19813786344332, "peak_single_hour": 1043, "weekend_surge_ratio": 0.62, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.82293543, "longitude": 144.94717511, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 646.4, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 450444.5, "rent_per_sqm_annual_aud": 731.97, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 0.0, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 37537.04, "weather_shock_turnover_aud": 23272.96, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 56305.56, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 33783.34, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 0, "peak_shift_fte": 1, "total_daily_staff_hours": 13, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 0, "white_space_opportunity_index": 39.87, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 63.7, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 48, "sensor_id": 37, "sensor_name": "Lygon St (East)", "precinct_name": "Northern University Corridor", "store_viability_index": 37.42, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 26.14, "score_stability": 84.02, "score_weekend_surge": 36.31, "score_precinct_synergy": 0.0, "avg_hourly_footfall": 158.21380243572395, "peak_single_hour": 814, "weekend_surge_ratio": 1.22, "behavior_profile": "Weekend Destination / Leisure Hub", "latitude": -37.80310271, "longitude": 144.96671452, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 1138.5, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 799749.77, "rent_per_sqm_annual_aud": 1299.59, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 35.94, "cannibalization_alert": "Moderate Overlap", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 66645.81, "weather_shock_turnover_aud": 41320.4, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 86639.55, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 59981.23, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 1, "peak_shift_fte": 1, "total_daily_staff_hours": 16, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 2, "white_space_opportunity_index": 34.21, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 114.3, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 49, "sensor_id": 12, "sensor_name": "New Quay", "precinct_name": "Docklands Harbourside Precinct", "store_viability_index": 36.15, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 32.83, "score_stability": 50.65, "score_weekend_surge": 55.69, "score_precinct_synergy": 4.31, "avg_hourly_footfall": 198.5793488518402, "peak_single_hour": 10354, "weekend_surge_ratio": 1.85, "behavior_profile": "Weekend Destination / Leisure Hub", "latitude": -37.81457987, "longitude": 144.94292398, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 398.4, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 999817.8, "rent_per_sqm_annual_aud": 1624.7, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 16.62, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 83318.15, "weather_shock_turnover_aud": 51657.25, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 108313.6, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 74986.33, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 1, "peak_shift_fte": 1, "total_daily_staff_hours": 16, "staffing_deployment_model": "24/7 Extended Night-Shift Rotation", "proximate_competitors_350m": 1, "white_space_opportunity_index": 34.25, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 143.4, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 50, "sensor_id": 7, "sensor_name": "Birrarung Marr", "precinct_name": "Chinatown & East End Dining", "store_viability_index": 34.68, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 41.09, "score_stability": 9.83, "score_weekend_surge": 48.31, "score_precinct_synergy": 40.91, "avg_hourly_footfall": 262.8094035594036, "peak_single_hour": 6691, "weekend_surge_ratio": 1.61, "behavior_profile": "Weekend Destination / Leisure Hub", "latitude": -37.81862929, "longitude": 144.97169395, "lisa_cluster": "Low-High (Underperforming Corridor Island)", "effective_capture_potential": 3410.7, "primary_recommended_tenant": "Experiential Dining / Nightlife", "estimated_annual_turnover_aud": 2487890.25, "rent_per_sqm_annual_aud": 4353.81, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 17.84, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 207324.19, "weather_shock_turnover_aud": 128541.0, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 310986.29, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 186591.77, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 1, "peak_shift_fte": 2, "total_daily_staff_hours": 20, "staffing_deployment_model": "Weekend-Heavy Casual Flex Roster", "proximate_competitors_350m": 2, "white_space_opportunity_index": 51.75, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 204.4, "ocr_at_minus_30pct_footfall": 20.0, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 51, "sensor_id": 42, "sensor_name": "Grattan St-Swanston St (West)", "precinct_name": "Northern University Corridor", "store_viability_index": 34.28, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 36.36, "score_stability": 76.37, "score_weekend_surge": 12.31, "score_precinct_synergy": 0.0, "avg_hourly_footfall": 223.81893004115227, "peak_single_hour": 1640, "weekend_surge_ratio": 0.44, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.80008565, "longitude": 144.96386412, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 658.7, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 1120299.44, "rent_per_sqm_annual_aud": 1820.49, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 28.86, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 93358.29, "weather_shock_turnover_aud": 57882.14, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 121365.78, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 84022.46, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 1, "peak_shift_fte": 1, "total_daily_staff_hours": 16, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 3, "white_space_opportunity_index": 32.42, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 161.6, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 52, "sensor_id": 54, "sensor_name": "Lincoln-Swanston(West)", "precinct_name": "Northern University Corridor", "store_viability_index": 32.93, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 20.22, "score_stability": 90.12, "score_weekend_surge": 16.62, "score_precinct_synergy": 0.0, "avg_hourly_footfall": 129.36488340192045, "peak_single_hour": 600, "weekend_surge_ratio": 0.58, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.804024, "longitude": 144.963084, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 1400.5, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 644768.51, "rent_per_sqm_annual_aud": 1047.75, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 27.44, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 53730.71, "weather_shock_turnover_aud": 33313.04, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 69849.92, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 48357.64, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 1, "peak_shift_fte": 1, "total_daily_staff_hours": 16, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 2, "white_space_opportunity_index": 34.69, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 93.4, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 53, "sensor_id": 39, "sensor_name": "Alfred Place", "precinct_name": "Chinatown & East End Dining", "store_viability_index": 32.23, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 32.96, "score_stability": 45.86, "score_weekend_surge": 5.23, "score_precinct_synergy": 40.91, "avg_hourly_footfall": 199.47413793103448, "peak_single_hour": 1315, "weekend_surge_ratio": 0.21, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81379749, "longitude": 144.96995745, "lisa_cluster": "Low-High (Underperforming Corridor Island)", "effective_capture_potential": 5288.0, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 992000.08, "rent_per_sqm_annual_aud": 1612.0, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 18.58, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 82666.67, "weather_shock_turnover_aud": 51253.34, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 124000.01, "holiday_surge_delta_pct": 50.0, "transit_strike_turnover_aud": 74400.0, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 0, "peak_shift_fte": 1, "total_daily_staff_hours": 13, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 5, "white_space_opportunity_index": 56.49, "market_saturation_tier": "High-Density Contested Core", "break_even_hourly_footfall": 144.1, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 54, "sensor_id": 10, "sensor_name": "Victoria Point", "precinct_name": "Docklands Harbourside Precinct", "store_viability_index": 29.77, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 35.26, "score_stability": 59.63, "score_weekend_surge": 8.31, "score_precinct_synergy": 4.31, "avg_hourly_footfall": 215.65821115506944, "peak_single_hour": 1505, "weekend_surge_ratio": 0.31, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.81876473, "longitude": 144.94710545, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 872.5, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 1064124.07, "rent_per_sqm_annual_aud": 1729.2, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 11.46, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 88677.01, "weather_shock_turnover_aud": 54979.75, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 115280.11, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 79809.31, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 2, "midday_shift_fte": 1, "evening_shift_fte": 2, "late_night_shift_fte": 0, "peak_shift_fte": 2, "total_daily_staff_hours": 21, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 1, "white_space_opportunity_index": 36.64, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 155.8, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 55, "sensor_id": 11, "sensor_name": "Waterfront City", "precinct_name": "Docklands Harbourside Precinct", "store_viability_index": 26.97, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 17.45, "score_stability": 0.0, "score_weekend_surge": 100.0, "score_precinct_synergy": 4.31, "avg_hourly_footfall": 117.70853322847032, "peak_single_hour": 7314, "weekend_surge_ratio": 3.29, "behavior_profile": "Weekend Destination / Leisure Hub", "latitude": -37.81564989, "longitude": 144.93970695, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 221.9, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 575616.14, "rent_per_sqm_annual_aud": 935.38, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 16.62, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 47968.01, "weather_shock_turnover_aud": 29740.17, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 62358.41, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 43171.21, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 1, "peak_shift_fte": 1, "total_daily_staff_hours": 16, "staffing_deployment_model": "Weekend-Heavy Casual Flex Roster", "proximate_competitors_350m": 1, "white_space_opportunity_index": 30.75, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 85.0, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 56, "sensor_id": 43, "sensor_name": "Monash Rd-Swanston St (West)", "precinct_name": "Northern University Corridor", "store_viability_index": 26.39, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 17.29, "score_stability": 72.25, "score_weekend_surge": 11.38, "score_precinct_synergy": 0.0, "avg_hourly_footfall": 117.08230452674896, "peak_single_hour": 572, "weekend_surge_ratio": 0.41, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.79844525, "longitude": 144.96411782, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 580.1, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 571483.59, "rent_per_sqm_annual_aud": 928.66, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 31.31, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 47623.63, "weather_shock_turnover_aud": 29526.65, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 61910.72, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 42861.27, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 0, "peak_shift_fte": 1, "total_daily_staff_hours": 13, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 3, "white_space_opportunity_index": 28.98, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 84.6, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 57, "sensor_id": 46, "sensor_name": "Pelham St (S)", "precinct_name": "Northern University Corridor", "store_viability_index": 25.93, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 10.0, "score_stability": 78.89, "score_weekend_surge": 13.54, "score_precinct_synergy": 0.0, "avg_hourly_footfall": 91.29308005427409, "peak_single_hour": 486, "weekend_surge_ratio": 0.48, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.80240719, "longitude": 144.96156731, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 908.3, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 444943.5, "rent_per_sqm_annual_aud": 723.03, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 27.44, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 37078.63, "weather_shock_turnover_aud": 22988.75, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 48202.22, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 33370.77, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 0, "peak_shift_fte": 1, "total_daily_staff_hours": 13, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 2, "white_space_opportunity_index": 31.28, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 65.9, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}, {"rank": 58, "sensor_id": 44, "sensor_name": "Tin Alley-Swanston St (West)", "precinct_name": "Northern University Corridor", "store_viability_index": 23.27, "viability_tier": "Tier 4 - Peripheral / Low-Footfall", "score_volume": 0.0, "score_stability": 82.0, "score_weekend_surge": 13.85, "score_precinct_synergy": 0.0, "avg_hourly_footfall": 64.84087791495199, "peak_single_hour": 262, "weekend_surge_ratio": 0.49, "behavior_profile": "Weekday Commuter-Dominant Corridor", "latitude": -37.79690473, "longitude": 144.96440378, "lisa_cluster": "Low-Low (Peripheral Coldspot)", "effective_capture_potential": 436.1, "primary_recommended_tenant": "Artisan Boutique / Specialty Retail", "estimated_annual_turnover_aud": 313302.84, "rent_per_sqm_annual_aud": 509.12, "catchment_resilience_score": 77.4, "max_cannibalization_risk": 31.31, "cannibalization_alert": "Clear / Low Conflict", "executive_decision": "Non-Prime / Peripheral (Selective Concession Only)", "baseline_monthly_turnover_aud": 26108.57, "weather_shock_turnover_aud": 16187.31, "weather_shock_delta_pct": -38.0, "holiday_surge_turnover_aud": 33941.14, "holiday_surge_delta_pct": 30.0, "transit_strike_turnover_aud": 23497.71, "transit_strike_delta_pct": -10.0, "resilience_tier": "High Shock Resilience (All-Weather Asset)", "morning_shift_fte": 1, "midday_shift_fte": 1, "evening_shift_fte": 1, "late_night_shift_fte": 0, "peak_shift_fte": 1, "total_daily_staff_hours": 13, "staffing_deployment_model": "Lean Core Daytime Roster", "proximate_competitors_350m": 2, "white_space_opportunity_index": 27.8, "market_saturation_tier": "Balanced Growth Pocket", "break_even_hourly_footfall": 46.8, "ocr_at_minus_30pct_footfall": 18.57, "recommended_lease_structure": "Turnover-Linked Concession (High volatility mitigation for tenant)"}], "hourly": [{"time": 0, "mean_footfall": 360.4, "median_footfall": 88.0, "std_footfall": 635.6659786340641, "total_volume": 6986640}, {"time": 1, "mean_footfall": 71.7, "median_footfall": 24.0, "std_footfall": 136.95285025094947, "total_volume": 721339}, {"time": 2, "mean_footfall": 50.1, "median_footfall": 15.0, "std_footfall": 104.28431835939068, "total_volume": 503860}, {"time": 3, "mean_footfall": 37.6, "median_footfall": 11.0, "std_footfall": 83.88121234382403, "total_volume": 378093}, {"time": 4, "mean_footfall": 26.5, "median_footfall": 11.0, "std_footfall": 52.10625750625245, "total_volume": 266842}, {"time": 5, "mean_footfall": 42.8, "median_footfall": 27.0, "std_footfall": 55.96408493662367, "total_volume": 430962}, {"time": 6, "mean_footfall": 143.2, "median_footfall": 86.0, "std_footfall": 179.06443357831972, "total_volume": 1439814}, {"time": 7, "mean_footfall": 397.0, "median_footfall": 227.0, "std_footfall": 500.0771473626489, "total_volume": 3995786}, {"time": 8, "mean_footfall": 871.8, "median_footfall": 519.0, "std_footfall": 1085.518646003935, "total_volume": 8771763}, {"time": 9, "mean_footfall": 653.0, "median_footfall": 539.0, "std_footfall": 587.4668636094397, "total_volume": 6552718}, {"time": 10, "mean_footfall": 646.5, "median_footfall": 581.0, "std_footfall": 533.0724073148559, "total_volume": 6477643}, {"time": 11, "mean_footfall": 815.2, "median_footfall": 639.0, "std_footfall": 696.6467527652632, "total_volume": 8157548}, {"time": 12, "mean_footfall": 1278.5, "median_footfall": 1043.0, "std_footfall": 1042.0973059716905, "total_volume": 12789081}, {"time": 13, "mean_footfall": 1398.5, "median_footfall": 1110.0, "std_footfall": 1182.368652956099, "total_volume": 13989270}, {"time": 14, "mean_footfall": 1148.4, "median_footfall": 831.5, "std_footfall": 1003.9274437110286, "total_volume": 11472543}, {"time": 15, "mean_footfall": 1132.8, "median_footfall": 770.0, "std_footfall": 987.9107819279384, "total_volume": 11313457}, {"time": 16, "mean_footfall": 1228.2, "median_footfall": 979.0, "std_footfall": 991.7936430360932, "total_volume": 12283544}, {"time": 17, "mean_footfall": 1429.8, "median_footfall": 1299.0, "std_footfall": 1123.89043889115, "total_volume": 14302589}, {"time": 18, "mean_footfall": 974.0, "median_footfall": 755.0, "std_footfall": 805.6185733283048, "total_volume": 9751164}, {"time": 19, "mean_footfall": 650.7, "median_footfall": 404.0, "std_footfall": 627.1711905004473, "total_volume": 6510728}, {"time": 20, "mean_footfall": 497.5, "median_footfall": 276.0, "std_footfall": 528.1056198668558, "total_volume": 4980157}, {"time": 21, "mean_footfall": 410.8, "median_footfall": 215.0, "std_footfall": 461.8678596666379, "total_volume": 4115146}, {"time": 22, "mean_footfall": 333.0, "median_footfall": 173.0, "std_footfall": 402.2949355081348, "total_volume": 3332775}, {"time": 23, "mean_footfall": 232.6, "median_footfall": 108.0, "std_footfall": 353.304420235405, "total_volume": 2327852}], "precincts": [{"precinct_name": "Southbank Promenade & Waterfront", "active_sensor_count": 5, "mean_store_viability_index": 65.79, "peak_sensor_svi": 75.66, "mean_hourly_footfall": 720.0, "total_precinct_annual_gmv_aud": 17375011.16, "mean_site_annual_gmv_aud": 3475002.23, "mean_rent_per_sqm_aud": 4377.54, "mean_weekend_surge_ratio": 0.88, "mean_resilience_score": 77.4, "landlord_pricing_power_index": 80.67, "pricing_power_tier": "Premium Landlord Market (High pricing leverage / premium leases)", "commercial_role": "Omni-Channel 7-Day Retail Core"}, {"precinct_name": "Central Retail Core (Bourke St Mall)", "active_sensor_count": 16, "mean_store_viability_index": 71.49, "peak_sensor_svi": 83.72, "mean_hourly_footfall": 842.0, "total_precinct_annual_gmv_aud": 133671415.83, "mean_site_annual_gmv_aud": 8354463.49, "mean_rent_per_sqm_aud": 14609.08, "mean_weekend_surge_ratio": 0.84, "mean_resilience_score": 67.33, "landlord_pricing_power_index": 80.43, "pricing_power_tier": "Premium Landlord Market (High pricing leverage / premium leases)", "commercial_role": "Weekday Commuter Spine & Office Conduit"}, {"precinct_name": "Flinders Transit Hub (Commuter Spine)", "active_sensor_count": 18, "mean_store_viability_index": 60.59, "peak_sensor_svi": 79.69, "mean_hourly_footfall": 630.5, "total_precinct_annual_gmv_aud": 52926089.69, "mean_site_annual_gmv_aud": 2940338.32, "mean_rent_per_sqm_aud": 4330.49, "mean_weekend_surge_ratio": 0.74, "mean_resilience_score": 50.0, "landlord_pricing_power_index": 71.74, "pricing_power_tier": "Balanced Commercial Market (Standard market terms / steady yield)", "commercial_role": "Weekday Commuter Spine & Office Conduit"}, {"precinct_name": "Chinatown & East End Dining", "active_sensor_count": 8, "mean_store_viability_index": 44.06, "peak_sensor_svi": 56.24, "mean_hourly_footfall": 322.0, "total_precinct_annual_gmv_aud": 15206662.34, "mean_site_annual_gmv_aud": 1900832.79, "mean_rent_per_sqm_aud": 2927.92, "mean_weekend_surge_ratio": 0.71, "mean_resilience_score": 73.62, "landlord_pricing_power_index": 71.03, "pricing_power_tier": "Balanced Commercial Market (Standard market terms / steady yield)", "commercial_role": "Weekday Commuter Spine & Office Conduit"}, {"precinct_name": "Docklands Harbourside Precinct", "active_sensor_count": 3, "mean_store_viability_index": 30.96, "peak_sensor_svi": 36.15, "mean_hourly_footfall": 177.3, "total_precinct_annual_gmv_aud": 2639558.01, "mean_site_annual_gmv_aud": 879852.67, "mean_rent_per_sqm_aud": 1429.76, "mean_weekend_surge_ratio": 1.82, "mean_resilience_score": 77.4, "landlord_pricing_power_index": 51.75, "pricing_power_tier": "Tenant-Favorable Market (Concessions & flexible rent structures)", "commercial_role": "Weekend Leisure & Dining Destination"}, {"precinct_name": "Northern University Corridor", "active_sensor_count": 8, "mean_store_viability_index": 33.44, "peak_sensor_svi": 43.95, "mean_hourly_footfall": 165.3, "total_precinct_annual_gmv_aud": 6264655.63, "mean_site_annual_gmv_aud": 783081.95, "mean_rent_per_sqm_aud": 1161.41, "mean_weekend_surge_ratio": 0.78, "mean_resilience_score": 77.4, "landlord_pricing_power_index": 48.99, "pricing_power_tier": "Tenant-Favorable Market (Concessions & flexible rent structures)", "commercial_role": "Weekday Commuter Spine & Office Conduit"}], "conflicts": [{"sensor_a_id": 53, "sensor_a_name": "Collins St (North)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 16, "sensor_b_name": "Australia on Collins", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 27.3, "footfall_a": 766.9, "footfall_b": 691.6, "cannibalization_risk_index": 82.83, "risk_tier": "Critical Cannibalization Risk", "recommendation": "Enforce single-store exclusivity; avoid sister franchise deployment within 300m"}, {"sensor_a_id": 17, "sensor_a_name": "Collins Place (South)", "sensor_a_precinct": "Chinatown & East End Dining", "sensor_b_id": 18, "sensor_b_name": "Collins Place (North)", "sensor_b_precinct": "Chinatown & East End Dining", "distance_meters": 25.4, "footfall_a": 457.1, "footfall_b": 370.5, "cannibalization_risk_index": 79.31, "risk_tier": "Critical Cannibalization Risk", "recommendation": "Enforce single-store exclusivity; avoid sister franchise deployment within 300m"}, {"sensor_a_id": 2, "sensor_a_name": "Bourke Street Mall (South)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 1, "sensor_b_name": "Bourke Street Mall (North)", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 34.7, "footfall_a": 1081.3, "footfall_b": 896.7, "cannibalization_risk_index": 76.54, "risk_tier": "Critical Cannibalization Risk", "recommendation": "Enforce single-store exclusivity; avoid sister franchise deployment within 300m"}, {"sensor_a_id": 52, "sensor_a_name": "Elizabeth St-Lonsdale St (South)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 56, "sensor_b_name": "Lonsdale St - Elizabeth St (North)", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 40.6, "footfall_a": 452.4, "footfall_b": 351.1, "cannibalization_risk_index": 71.9, "risk_tier": "Critical Cannibalization Risk", "recommendation": "Enforce single-store exclusivity; avoid sister franchise deployment within 300m"}, {"sensor_a_id": 3, "sensor_a_name": "Melbourne Central", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 15, "sensor_b_name": "State Library", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 44.1, "footfall_a": 1085.9, "footfall_b": 700.3, "cannibalization_risk_index": 64.41, "risk_tier": "Critical Cannibalization Risk", "recommendation": "Enforce single-store exclusivity; avoid sister franchise deployment within 300m"}, {"sensor_a_id": 45, "sensor_a_name": "Little Collins St-Swanston St (East)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 2, "sensor_b_name": "Bourke Street Mall (South)", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 89.5, "footfall_a": 927.8, "footfall_b": 1081.3, "cannibalization_risk_index": 59.22, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 45, "sensor_a_name": "Little Collins St-Swanston St (East)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 1, "sensor_b_name": "Bourke Street Mall (North)", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 109.5, "footfall_a": 927.8, "footfall_b": 896.7, "cannibalization_risk_index": 56.86, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 4, "sensor_a_name": "Town Hall (West)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 45, "sensor_b_name": "Little Collins St-Swanston St (East)", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 82.2, "footfall_a": 1454.1, "footfall_b": 927.8, "cannibalization_risk_index": 52.96, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 35, "sensor_a_name": "Southbank", "sensor_a_precinct": "Southbank Promenade & Waterfront", "sensor_b_id": 6, "sensor_b_name": "Flinders Street Station Underpass", "sensor_b_precinct": "Flinders Transit Hub (Commuter Spine)", "distance_meters": 125.7, "footfall_a": 1056.1, "footfall_b": 1019.9, "cannibalization_risk_index": 52.41, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 21, "sensor_a_name": "Bourke St-Russell St (West)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 20, "sensor_b_name": "Chinatown-Lt Bourke St (South)", "sensor_b_precinct": "Chinatown & East End Dining", "distance_meters": 89.4, "footfall_a": 651.4, "footfall_b": 404.3, "cannibalization_risk_index": 50.38, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 24, "sensor_a_name": "Spencer St-Collins St (North)", "sensor_a_precinct": "Flinders Transit Hub (Commuter Spine)", "sensor_b_id": 23, "sensor_b_name": "Spencer St-Collins St (South)", "sensor_b_precinct": "Flinders Transit Hub (Commuter Spine)", "distance_meters": 23.9, "footfall_a": 1449.2, "footfall_b": 416.9, "cannibalization_risk_index": 47.6, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 4, "sensor_a_name": "Town Hall (West)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 53, "sensor_b_name": "Collins St (North)", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 99.3, "footfall_a": 1454.1, "footfall_b": 766.9, "cannibalization_risk_index": 44.21, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 19, "sensor_a_name": "Chinatown-Swanston St (North)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 1, "sensor_b_name": "Bourke Street Mall (North)", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 128.6, "footfall_a": 610.1, "footfall_b": 896.7, "cannibalization_risk_index": 43.36, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 49, "sensor_a_name": "QVM-Therry St (South)", "sensor_a_precinct": "Flinders Transit Hub (Commuter Spine)", "sensor_b_id": 51, "sensor_b_name": "QVM-Franklin St (North)", "sensor_b_precinct": "Flinders Transit Hub (Commuter Spine)", "distance_meters": 131.7, "footfall_a": 186.8, "footfall_b": 130.6, "cannibalization_risk_index": 43.28, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 30, "sensor_a_name": "Lonsdale St (South)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 19, "sensor_b_name": "Chinatown-Swanston St (North)", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 158.6, "footfall_a": 537.4, "footfall_b": 610.1, "cannibalization_risk_index": 42.47, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 4, "sensor_a_name": "Town Hall (West)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 2, "sensor_b_name": "Bourke Street Mall (South)", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 144.2, "footfall_a": 1454.1, "footfall_b": 1081.3, "cannibalization_risk_index": 41.94, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 48, "sensor_a_name": "QVM-Queen St (East)", "sensor_a_precinct": "Flinders Transit Hub (Commuter Spine)", "sensor_b_id": 49, "sensor_b_name": "QVM-Therry St (South)", "sensor_b_precinct": "Flinders Transit Hub (Commuter Spine)", "distance_meters": 134.7, "footfall_a": 282.2, "footfall_b": 186.8, "cannibalization_risk_index": 41.48, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 47, "sensor_a_name": "Melbourne Central-Elizabeth St (East)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 52, "sensor_b_name": "Elizabeth St-Lonsdale St (South)", "sensor_b_precinct": "Central Retail Core (Bourke St Mall)", "distance_meters": 104.6, "footfall_a": 1004.3, "footfall_b": 452.4, "cannibalization_risk_index": 39.77, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 61, "sensor_a_name": "Swanston St - RMIT Building 14", "sensor_a_precinct": "Flinders Transit Hub (Commuter Spine)", "sensor_b_id": 59, "sensor_b_name": "Swanston St - RMIT Building 80", "sensor_b_precinct": "Flinders Transit Hub (Commuter Spine)", "distance_meters": 64.8, "footfall_a": 444.8, "footfall_b": 132.7, "cannibalization_risk_index": 39.5, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}, {"sensor_a_id": 30, "sensor_a_name": "Lonsdale St (South)", "sensor_a_precinct": "Central Retail Core (Bourke St Mall)", "sensor_b_id": 20, "sensor_b_name": "Chinatown-Lt Bourke St (South)", "sensor_b_precinct": "Chinatown & East End Dining", "distance_meters": 158.0, "footfall_a": 537.4, "footfall_b": 404.3, "cannibalization_risk_index": 39.37, "risk_tier": "Moderate Catchment Overlap", "recommendation": "Differentiate store formats (e.g., Flagship vs. Express Grab-and-Go)"}], "portfolios": [{"portfolio_plan": "Portfolio A: 3-Store Flagship Rollout", "store_sequence_rank": 1, "sensor_id": 41, "sensor_name": "Flinders La-Swanston St (West)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 83.72, "avg_hourly_footfall": 1928.4717948717948, "estimated_annual_turnover_aud": 34395491.39, "latitude": -37.81668633, "longitude": 144.96689733}, {"portfolio_plan": "Portfolio A: 3-Store Flagship Rollout", "store_sequence_rank": 2, "sensor_id": 28, "sensor_name": "The Arts Centre", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 75.23, "avg_hourly_footfall": 1063.5747282608695, "estimated_annual_turnover_aud": 5141865.1, "latitude": -37.82129924, "longitude": 144.96879309}, {"portfolio_plan": "Portfolio A: 3-Store Flagship Rollout", "store_sequence_rank": 3, "sensor_id": 24, "sensor_name": "Spencer St-Collins St (North)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 71.53, "avg_hourly_footfall": 1449.2191780821918, "estimated_annual_turnover_aud": 6686328.74, "latitude": -37.81887962, "longitude": 144.95449198}, {"portfolio_plan": "Portfolio B: 5-Store Fast Casual Network", "store_sequence_rank": 1, "sensor_id": 41, "sensor_name": "Flinders La-Swanston St (West)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 83.72, "avg_hourly_footfall": 1928.4717948717948, "estimated_annual_turnover_aud": 34395491.39, "latitude": -37.81668633, "longitude": 144.96689733}, {"portfolio_plan": "Portfolio B: 5-Store Fast Casual Network", "store_sequence_rank": 2, "sensor_id": 3, "sensor_name": "Melbourne Central", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 76.65, "avg_hourly_footfall": 1085.8828909759086, "estimated_annual_turnover_aud": 18994350.12, "latitude": -37.81101523, "longitude": 144.96429485}, {"portfolio_plan": "Portfolio B: 5-Store Fast Casual Network", "store_sequence_rank": 3, "sensor_id": 35, "sensor_name": "Southbank", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 75.66, "avg_hourly_footfall": 1056.1006802721088, "estimated_annual_turnover_aud": 5111854.67, "latitude": -37.82017828, "longitude": 144.96508877}, {"portfolio_plan": "Portfolio B: 5-Store Fast Casual Network", "store_sequence_rank": 4, "sensor_id": 25, "sensor_name": "Melbourne Convention Exhibition Centre", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 74.96, "avg_hourly_footfall": 1066.1607142857142, "estimated_annual_turnover_aud": 5150485.81, "latitude": -37.82401776, "longitude": 144.95604426}, {"portfolio_plan": "Portfolio B: 5-Store Fast Casual Network", "store_sequence_rank": 5, "sensor_id": 24, "sensor_name": "Spencer St-Collins St (North)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 71.53, "avg_hourly_footfall": 1449.2191780821918, "estimated_annual_turnover_aud": 6686328.74, "latitude": -37.81887962, "longitude": 144.95449198}, {"portfolio_plan": "Portfolio C: 8-Store Convenience Footprint", "store_sequence_rank": 1, "sensor_id": 41, "sensor_name": "Flinders La-Swanston St (West)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 83.72, "avg_hourly_footfall": 1928.4717948717948, "estimated_annual_turnover_aud": 34395491.39, "latitude": -37.81668633, "longitude": 144.96689733}, {"portfolio_plan": "Portfolio C: 8-Store Convenience Footprint", "store_sequence_rank": 2, "sensor_id": 3, "sensor_name": "Melbourne Central", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 76.65, "avg_hourly_footfall": 1085.8828909759086, "estimated_annual_turnover_aud": 18994350.12, "latitude": -37.81101523, "longitude": 144.96429485}, {"portfolio_plan": "Portfolio C: 8-Store Convenience Footprint", "store_sequence_rank": 3, "sensor_id": 35, "sensor_name": "Southbank", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 75.66, "avg_hourly_footfall": 1056.1006802721088, "estimated_annual_turnover_aud": 5111854.67, "latitude": -37.82017828, "longitude": 144.96508877}, {"portfolio_plan": "Portfolio C: 8-Store Convenience Footprint", "store_sequence_rank": 4, "sensor_id": 28, "sensor_name": "The Arts Centre", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 75.23, "avg_hourly_footfall": 1063.5747282608695, "estimated_annual_turnover_aud": 5141865.1, "latitude": -37.82129924, "longitude": 144.96879309}, {"portfolio_plan": "Portfolio C: 8-Store Convenience Footprint", "store_sequence_rank": 5, "sensor_id": 25, "sensor_name": "Melbourne Convention Exhibition Centre", "precinct_name": "Southbank Promenade & Waterfront", "store_viability_index": 74.96, "avg_hourly_footfall": 1066.1607142857142, "estimated_annual_turnover_aud": 5150485.81, "latitude": -37.82401776, "longitude": 144.95604426}, {"portfolio_plan": "Portfolio C: 8-Store Convenience Footprint", "store_sequence_rank": 6, "sensor_id": 24, "sensor_name": "Spencer St-Collins St (North)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 71.53, "avg_hourly_footfall": 1449.2191780821918, "estimated_annual_turnover_aud": 6686328.74, "latitude": -37.81887962, "longitude": 144.95449198}, {"portfolio_plan": "Portfolio C: 8-Store Convenience Footprint", "store_sequence_rank": 7, "sensor_id": 2, "sensor_name": "Bourke Street Mall (South)", "precinct_name": "Central Retail Core (Bourke St Mall)", "store_viability_index": 70.74, "avg_hourly_footfall": 1081.307716535433, "estimated_annual_turnover_aud": 4977772.53, "latitude": -37.81380667, "longitude": 144.96516719}, {"portfolio_plan": "Portfolio C: 8-Store Convenience Footprint", "store_sequence_rank": 8, "sensor_id": 26, "sensor_name": "QV Market-Elizabeth St (West)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "store_viability_index": 68.07, "avg_hourly_footfall": 581.5383561643836, "estimated_annual_turnover_aud": 2755313.59, "latitude": -37.80869542, "longitude": 144.96049404}], "affinity": [{"origin_category": "Luxury / Flagship Brand", "destination_category": "High-Street Apparel / Lifestyle", "forward_propensity": 0.74, "reverse_propensity": 0.65, "bidirectional_synergy_score": 69.5, "chaining_lift_factor": 1.591, "synergy_tier": "High Complementarity (Anchor Cluster)"}, {"origin_category": "High-Street Apparel / Lifestyle", "destination_category": "Luxury / Flagship Brand", "forward_propensity": 0.65, "reverse_propensity": 0.74, "bidirectional_synergy_score": 69.5, "chaining_lift_factor": 1.591, "synergy_tier": "High Complementarity (Anchor Cluster)"}, {"origin_category": "Specialty Dining & Cafe", "destination_category": "High-Street Apparel / Lifestyle", "forward_propensity": 0.65, "reverse_propensity": 0.72, "bidirectional_synergy_score": 68.5, "chaining_lift_factor": 1.582, "synergy_tier": "High Complementarity (Anchor Cluster)"}, {"origin_category": "High-Street Apparel / Lifestyle", "destination_category": "Specialty Dining & Cafe", "forward_propensity": 0.72, "reverse_propensity": 0.65, "bidirectional_synergy_score": 68.5, "chaining_lift_factor": 1.582, "synergy_tier": "High Complementarity (Anchor Cluster)"}, {"origin_category": "Luxury / Flagship Brand", "destination_category": "Specialty Dining & Cafe", "forward_propensity": 0.68, "reverse_propensity": 0.58, "bidirectional_synergy_score": 63.0, "chaining_lift_factor": 1.535, "synergy_tier": "Moderate Synergy (Flow Extension)"}, {"origin_category": "Specialty Dining & Cafe", "destination_category": "Luxury / Flagship Brand", "forward_propensity": 0.58, "reverse_propensity": 0.68, "bidirectional_synergy_score": 63.0, "chaining_lift_factor": 1.535, "synergy_tier": "Moderate Synergy (Flow Extension)"}, {"origin_category": "QSR / Grab-and-Go", "destination_category": "Convenience Retail / Essential Services", "forward_propensity": 0.62, "reverse_propensity": 0.55, "bidirectional_synergy_score": 58.5, "chaining_lift_factor": 1.497, "synergy_tier": "Moderate Synergy (Flow Extension)"}, {"origin_category": "Convenience Retail / Essential Services", "destination_category": "QSR / Grab-and-Go", "forward_propensity": 0.55, "reverse_propensity": 0.62, "bidirectional_synergy_score": 58.5, "chaining_lift_factor": 1.497, "synergy_tier": "Moderate Synergy (Flow Extension)"}, {"origin_category": "High-Street Apparel / Lifestyle", "destination_category": "High-Street Apparel / Lifestyle", "forward_propensity": 0.52, "reverse_propensity": 0.52, "bidirectional_synergy_score": 52.0, "chaining_lift_factor": 1.442, "synergy_tier": "Moderate Synergy (Flow Extension)"}, {"origin_category": "Luxury / Flagship Brand", "destination_category": "Luxury / Flagship Brand", "forward_propensity": 0.42, "reverse_propensity": 0.42, "bidirectional_synergy_score": 42.0, "chaining_lift_factor": 1.357, "synergy_tier": "Moderate Synergy (Flow Extension)"}], "whitespaceTop": [{"sensor_name": "Sandridge Bridge", "precinct_name": "Southbank Promenade & Waterfront", "white_space_opportunity_index": 66.8, "proximate_competitors_350m": 3, "max_overlap_cri": 21.41, "market_saturation_tier": "Underserved White-Space Opportunity"}, {"sensor_name": "The Arts Centre", "precinct_name": "Southbank Promenade & Waterfront", "white_space_opportunity_index": 65.37, "proximate_competitors_350m": 3, "max_overlap_cri": 25.9, "market_saturation_tier": "Underserved White-Space Opportunity"}, {"sensor_name": "Queen St (West)", "precinct_name": "Central Retail Core (Bourke St Mall)", "white_space_opportunity_index": 65.3, "proximate_competitors_350m": 0, "max_overlap_cri": 0.0, "market_saturation_tier": "Underserved White-Space Opportunity"}, {"sensor_name": "Melbourne Convention Exhibition Centre", "precinct_name": "Southbank Promenade & Waterfront", "white_space_opportunity_index": 62.0, "proximate_competitors_350m": 0, "max_overlap_cri": 0.0, "market_saturation_tier": "Underserved White-Space Opportunity"}, {"sensor_name": "Bourke St - Spencer St (North)", "precinct_name": "Flinders Transit Hub (Commuter Spine)", "white_space_opportunity_index": 60.31, "proximate_competitors_350m": 3, "max_overlap_cri": 22.89, "market_saturation_tier": "Balanced Growth Pocket"}], "moransI": 0.4661, "totalFootfallVolume": 151851314, "totalDailyStaffHours": 1656};
+
+let currentPrecinct = "ALL";
+let currentScenario = "baseline";
+let selectedSensorId = DATA.sites.length ? DATA.sites[0].sensor_id : null;
+let selectedPortfolio = "Portfolio A: 3-Store Flagship Rollout";
+let cuesVisible = false;
+
+const TIER_COLORS = {
+  "Tier 1 - Flagship Catchment": "#f59e0b",
+  "Tier 2 - High-Yield Commercial Hub": "#10b981",
+  "Tier 3 - Moderate Local Catchment": "#38bdf8",
+  "Tier 4 - Peripheral / Low-Footfall": "#64748b"
+};
+
+function fmtAUD(n) {
+  const v = Number(n || 0);
+  if (v >= 1e6) return "$" + (v / 1e6).toFixed(2) + "M";
+  if (v >= 1e3) return "$" + (v / 1e3).toFixed(1) + "K";
+  return "$" + v.toFixed(0);
+}
+
+function fmtNum(n) {
+  return Number(n || 0).toLocaleString("en-US");
+}
+
+function toggleCueCards() {
+  cuesVisible = !cuesVisible;
+  const btn = document.getElementById("toggleCuesBtn");
+  btn.textContent = cuesVisible ? "Presenter Cue Notes: ON" : "Presenter Cue Notes: OFF";
+  btn.classList.toggle("active", cuesVisible);
+  document.querySelectorAll(".cue-banner").forEach(el => el.classList.toggle("visible", cuesVisible));
+}
+
+function switchTab(tabId, btnEl) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + tabId).classList.add("active");
+  btnEl.classList.add("active");
+  if (tabId === "mapfinder") renderMap();
+}
+
+function getFilteredSites() {
+  if (currentPrecinct === "ALL") return DATA.sites;
+  return DATA.sites.filter(s => s.precinct_name === currentPrecinct);
+}
+
+function initDropdowns() {
+  const pSelect = document.getElementById("globalPrecinctFilter");
+  const precincts = [...new Set(DATA.sites.map(s => s.precinct_name))];
+  precincts.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p;
+    opt.textContent = p;
+    pSelect.appendChild(opt);
+  });
+  pSelect.addEventListener("change", (e) => {
+    currentPrecinct = e.target.value;
+    const filtered = getFilteredSites();
+    if (filtered.length && !filtered.some(s => s.sensor_id === selectedSensorId)) {
+      selectedSensorId = filtered[0].sensor_id;
+    }
+    renderAll();
+  });
+
+  const tSelect = document.getElementById("tenantFilter");
+  const tenants = [...new Set(DATA.sites.map(s => s.primary_recommended_tenant))].sort();
+  tenants.forEach(t => {
+    const opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = t;
+    tSelect.appendChild(opt);
+  });
+
+  const pBtns = document.getElementById("portfolioButtons");
+  const plans = [...new Set(DATA.portfolios.map(p => p.portfolio_plan))];
+  plans.forEach((plan, idx) => {
+    const b = document.createElement("button");
+    b.className = "btn" + (idx === 0 ? " active" : "");
+    b.textContent = plan.replace("Portfolio ", "");
+    b.onclick = () => {
+      selectedPortfolio = plan;
+      pBtns.querySelectorAll(".btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderGrowthTab();
+    };
+    pBtns.appendChild(b);
+  });
+}
+
+function renderOverview() {
+  const sites = getFilteredSites();
+  const count = sites.length;
+  const meanSvi = count ? (sites.reduce((a, b) => a + b.store_viability_index, 0) / count) : 0;
+  const totalTurnover = sites.reduce((a, b) => a + b.estimated_annual_turnover_aud, 0);
+  const avgFootfall = count ? (sites.reduce((a, b) => a + b.avg_hourly_footfall, 0) / count) : 0;
+  const criticalCount = sites.filter(s => s.max_cannibalization_risk >= 65).length;
+
+  document.getElementById("overviewKpis").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">Active Catchments</div>
+      <div class="kpi-val">${count} <span style="font-size:0.9rem;color:var(--muted);">/ 58</span></div>
+      <div class="kpi-sub">Total volume studied: 151.85M</div>
+    </div>
+    <div class="kpi-card emerald">
+      <div class="kpi-label">Mean Viability (SVI)</div>
+      <div class="kpi-val">${meanSvi.toFixed(1)}</div>
+      <div class="kpi-sub">Top score: 83.72 (Flinders La-Swanston)</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Est. Annual Sales</div>
+      <div class="kpi-val">${fmtAUD(totalTurnover)}</div>
+      <div class="kpi-sub">Across selected precincts (AUD)</div>
+    </div>
+    <div class="kpi-card indigo">
+      <div class="kpi-label">Mean Hourly Traffic</div>
+      <div class="kpi-val">${avgFootfall.toFixed(0)}</div>
+      <div class="kpi-sub">Peak CBD hour: 17:00 (1,430 pax/hr)</div>
+    </div>
+    <div class="kpi-card rose">
+      <div class="kpi-label">High Conflict Nodes</div>
+      <div class="kpi-val">${criticalCount}</div>
+      <div class="kpi-sub">CRI &ge; 65 sister-store overlap risk</div>
+    </div>
+  `;
+
+  // Hourly Chart SVG
+  const svg = document.getElementById("hourlyChart");
+  const W = 760, H = 260, padL = 48, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxVal = Math.max(...DATA.hourly.map(d => d.mean_footfall), 100);
+  const barW = plotW / DATA.hourly.length - 6;
+
+  let svgHtml = "";
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (plotH * i / 4);
+    const val = Math.round(maxVal * (1 - i / 4));
+    svgHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#334155" stroke-dasharray="3,4" stroke-width="1"/>`;
+    svgHtml += `<text x="${padL - 8}" y="${y + 4}" fill="#94a3b8" font-size="11" text-anchor="end">${val}</text>`;
+  }
+
+  DATA.hourly.forEach((d, idx) => {
+    const x = padL + idx * (plotW / DATA.hourly.length) + 3;
+    const h = (d.mean_footfall / maxVal) * plotH;
+    const y = padT + plotH - h;
+    const isPeak = (d.time === 13 || d.time === 17 || d.time === 12);
+    const fill = isPeak ? "#f59e0b" : (d.time >= 11 && d.time <= 18 ? "#38bdf8" : "#1e3a5f");
+    svgHtml += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${fill}"
+      style="cursor:pointer;"
+      onmouseenter="document.getElementById('hourlyHoverText').innerHTML='Hour <strong>${String(d.time).padStart(2,'0')}:00</strong>: Avg <strong>${d.mean_footfall.toFixed(1)}</strong> pedestrians/hr (Total volume: ${fmtNum(d.total_volume)})'"
+      />`;
+    if (d.time % 2 === 0 || d.time === 17 || d.time === 13) {
+      svgHtml += `<text x="${x + barW/2}" y="${H - 12}" fill="#94a3b8" font-size="11" text-anchor="middle">${String(d.time).padStart(2,'0')}</text>`;
+    }
+  });
+  svg.innerHTML = svgHtml;
+
+  // Precinct Leaderboard Bars
+  const pBars = document.getElementById("precinctBars");
+  pBars.innerHTML = DATA.precincts
+    .slice()
+    .sort((a, b) => b.mean_store_viability_index - a.mean_store_viability_index)
+    .map(p => {
+      const active = currentPrecinct === "ALL" || currentPrecinct === p.precinct_name;
+      const color = p.mean_store_viability_index >= 65 ? "var(--emerald)" : (p.mean_store_viability_index >= 44 ? "var(--sky)" : "var(--gold)");
+      return `
+        <div class="bar-row" style="opacity:${active ? 1 : 0.35}">
+          <div class="bar-meta">
+            <span><strong>${p.precinct_name}</strong> (${p.active_sensor_count} sites)</span>
+            <span>SVI <strong>${p.mean_store_viability_index.toFixed(1)}</strong> &bull; PPI ${p.landlord_pricing_power_index.toFixed(1)} &bull; ${fmtAUD(p.total_precinct_annual_gmv_aud)}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${p.mean_store_viability_index}%; background:${color};"></div></div>
+        </div>
+      `;
+    }).join("");
+
+  // Executive Decision Counts
+  const decCounts = {};
+  sites.forEach(s => {
+    decCounts[s.executive_decision] = (decCounts[s.executive_decision] || 0) + 1;
+  });
+  const dBars = document.getElementById("decisionBars");
+  dBars.innerHTML = Object.entries(decCounts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([label, cnt]) => {
+      const pct = count ? (cnt / count * 100) : 0;
+      const color = label.includes("Tier 1") ? "var(--emerald)" : (label.includes("Strategic") ? "var(--sky)" : (label.includes("Hazard") ? "var(--rose)" : "var(--gold)"));
+      return `
+        <div class="bar-row">
+          <div class="bar-meta"><span>${label}</span><span><strong>${cnt}</strong> sites (${pct.toFixed(0)}%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+        </div>
+      `;
+    }).join("");
+
+  // Mini Top Table
+  document.getElementById("topSitesMiniTable").innerHTML = sites.slice(0, 8).map(s => `
+    <tr onclick="jumpToSite(${s.sensor_id})">
+      <td>#${s.rank}</td>
+      <td><strong>${s.sensor_name}</strong></td>
+      <td><span class="badge ${s.store_viability_index >= 75 ? 'badge-emerald' : 'badge-sky'}">${s.store_viability_index.toFixed(1)}</span></td>
+      <td>${s.primary_recommended_tenant}</td>
+      <td>${fmtAUD(s.estimated_annual_turnover_aud)}</td>
+    </tr>
+  `).join("");
+}
+
+function jumpToSite(sensorId) {
+  selectedSensorId = sensorId;
+  const mapBtn = document.querySelectorAll(".tab-btn")[1];
+  switchTab("mapfinder", mapBtn);
+  renderInspector(DATA.sites.find(s => s.sensor_id === sensorId));
+}
+
+function renderMap() {
+  const svg = document.getElementById("cbdMapSvg");
+  const allSites = DATA.sites;
+  const visibleIds = new Set(getFilteredSites().map(s => s.sensor_id));
+  const lats = allSites.map(s => s.latitude);
+  const lons = allSites.map(s => s.longitude);
+  const minLat = Math.min(...lats) - 0.0018, maxLat = Math.max(...lats) + 0.0018;
+  const minLon = Math.min(...lons) - 0.0025, maxLon = Math.max(...lons) + 0.0025;
+
+  const W = 760, H = 440, pad = 28;
+  const toX = lon => pad + ((lon - minLon) / (maxLon - minLon)) * (W - 2 * pad);
+  const toY = lat => H - pad - ((lat - minLat) / (maxLat - minLat)) * (H - 2 * pad);
+
+  let html = "";
+  // Subtle spatial coordinate grid
+  for (let i = 1; i < 6; i++) {
+    const gx = pad + (W - 2 * pad) * i / 6;
+    const gy = pad + (H - 2 * pad) * i / 6;
+    html += `<line x1="${gx}" y1="${pad}" x2="${gx}" y2="${H-pad}" stroke="#1e293b" stroke-width="1"/>`;
+    html += `<line x1="${pad}" y1="${gy}" x2="${W-pad}" y2="${gy}" stroke="#1e293b" stroke-width="1"/>`;
+  }
+
+  // Landmarks helper labels
+  html += `<text x="${toX(144.965)}" y="${pad - 8}" fill="#64748b" font-size="11" text-anchor="middle">North: Lygon / Melbourne Central Corridor</text>`;
+  html += `<text x="${toX(144.965)}" y="${H - 8}" fill="#64748b" font-size="11" text-anchor="middle">South: Flinders St &amp; Southbank Yarra Waterfront</text>`;
+
+  // Critical cannibalization lines
+  if (document.getElementById("chkConflicts").checked) {
+    const siteMap = Object.fromEntries(allSites.map(s => [s.sensor_id, s]));
+    DATA.conflicts.filter(c => c.cannibalization_risk_index >= 55).forEach(c => {
+      const a = siteMap[c.sensor_a_id], b = siteMap[c.sensor_b_id];
+      if (a && b && (visibleIds.has(a.sensor_id) || visibleIds.has(b.sensor_id))) {
+        html += `<line x1="${toX(a.longitude)}" y1="${toY(a.latitude)}" x2="${toX(b.longitude)}" y2="${toY(b.latitude)}" stroke="#f43f5e" stroke-width="2.2" stroke-dasharray="4,3" opacity="0.85"/>`;
+      }
+    });
+  }
+
+  const showWS = document.getElementById("chkWhiteSpace").checked;
+  allSites.forEach(s => {
+    const x = toX(s.longitude), y = toY(s.latitude);
+    const active = visibleIds.has(s.sensor_id);
+    const r = Math.max(5.5, Math.min(16, 4.5 + Math.sqrt(s.avg_hourly_footfall) / 4.2));
+    const color = TIER_COLORS[s.viability_tier] || "#64748b";
+    const isSelected = s.sensor_id === selectedSensorId;
+
+    if (showWS && active && s.market_saturation_tier === "Underserved White-Space Opportunity") {
+      html += `<circle cx="${x}" cy="${y}" r="${r + 6}" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="3,2"/>`;
+    }
+    if (isSelected) {
+      html += `<circle cx="${x}" cy="${y}" r="${r + 7}" fill="none" stroke="#ffffff" stroke-width="2.5"/>`;
+    }
+
+    html += `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity="${active ? 0.92 : 0.16}"
+      stroke="#0b1120" stroke-width="1.5" style="cursor:pointer;"
+      onclick="selectSite(${s.sensor_id})"
+      onmouseenter="showMapTip(event, ${s.sensor_id})"
+      onmouseleave="hideMapTip()"/>`;
+  });
+
+  svg.innerHTML = html;
+
+  const activeSite = allSites.find(s => s.sensor_id === selectedSensorId) || getFilteredSites()[0];
+  if (activeSite) renderInspector(activeSite);
+}
+
+function selectSite(sensorId) {
+  selectedSensorId = sensorId;
+  renderMap();
+}
+
+function showMapTip(evt, sensorId) {
+  const s = DATA.sites.find(x => x.sensor_id === sensorId);
+  if (!s) return;
+  const tip = document.getElementById("mapTooltip");
+  tip.innerHTML = `<strong>${s.sensor_name}</strong><br>SVI: <b>${s.store_viability_index}</b> &bull; ${s.avg_hourly_footfall.toFixed(0)} pax/hr<br><span style="color:#94a3b8;">${s.precinct_name}</span>`;
+  const rect = document.querySelector(".map-wrap").getBoundingClientRect();
+  tip.style.left = (evt.clientX - rect.left + 12) + "px";
+  tip.style.top = (evt.clientY - rect.top - 10) + "px";
+  tip.style.display = "block";
+}
+
+function hideMapTip() {
+  document.getElementById("mapTooltip").style.display = "none";
+}
+
+function renderInspector(s) {
+  if (!s) return;
+  document.getElementById("inspectorTitle").textContent = s.sensor_name;
+  const b = document.getElementById("inspectorBadge");
+  b.textContent = "Rank #" + s.rank + " • SVI " + s.store_viability_index.toFixed(1);
+  b.className = "badge " + (s.store_viability_index >= 80 ? "badge-gold" : (s.store_viability_index >= 60 ? "badge-emerald" : "badge-sky"));
+
+  document.getElementById("siteInspectorBody").innerHTML = `
+    <div class="inspector-row"><span class="inspector-key">Retail Precinct</span><span class="inspector-val">${s.precinct_name}</span></div>
+    <div class="inspector-row"><span class="inspector-key">Best Tenant Match</span><span class="inspector-val" style="color:var(--sky);">${s.primary_recommended_tenant}</span></div>
+    <div class="inspector-row"><span class="inspector-key">Mean Hourly Footfall</span><span class="inspector-val">${s.avg_hourly_footfall.toFixed(0)} pedestrians/hr</span></div>
+    <div class="inspector-row"><span class="inspector-key">Est. Annual Turnover</span><span class="inspector-val" style="color:var(--emerald);">${fmtAUD(s.estimated_annual_turnover_aud)}</span></div>
+    <div class="inspector-row"><span class="inspector-key">Lease Structure Advice</span><span class="inspector-val">${s.recommended_lease_structure}</span></div>
+    <div class="inspector-row"><span class="inspector-key">Break-Even Footfall</span><span class="inspector-val">${Number(s.break_even_hourly_footfall || 0).toFixed(0)} pax/hr</span></div>
+    <div class="inspector-row"><span class="inspector-key">Cannibalization Alert</span><span class="inspector-val">${s.cannibalization_alert} (${s.max_cannibalization_risk})</span></div>
+    <div class="inspector-row"><span class="inspector-key">White-Space / Saturation</span><span class="inspector-val">${s.market_saturation_tier} (WSOI: ${s.white_space_opportunity_index})</span></div>
+    <div class="inspector-row"><span class="inspector-key">Daily Staffing Need</span><span class="inspector-val">Peak ${s.peak_shift_fte} staff &bull; ${s.total_daily_staff_hours} hrs/day</span></div>
+    <div class="inspector-row"><span class="inspector-key">Executive Decision</span><span class="inspector-val">${s.executive_decision}</span></div>
+  `;
+}
+
+function renderSiteTable() {
+  const query = document.getElementById("siteSearchInput").value.trim().toLowerCase();
+  const tierVal = document.getElementById("tierFilter").value;
+  const tenantVal = document.getElementById("tenantFilter").value;
+
+  const filtered = getFilteredSites().filter(s => {
+    const matchText = !query || s.sensor_name.toLowerCase().includes(query) || s.precinct_name.toLowerCase().includes(query);
+    const matchTier = tierVal === "ALL" || s.viability_tier === tierVal;
+    const matchTenant = tenantVal === "ALL" || s.primary_recommended_tenant === tenantVal;
+    return matchText && matchTier && matchTenant;
+  });
+
+  document.getElementById("tableCountBadge").textContent = "Showing " + filtered.length + " locations";
+  document.getElementById("masterSiteTableBody").innerHTML = filtered.map(s => {
+    const alertCls = s.cannibalization_alert.includes("High") ? "badge-rose" : (s.cannibalization_alert.includes("Moderate") ? "badge-gold" : "badge-emerald");
+    return `
+      <tr onclick="selectSite(${s.sensor_id})">
+        <td>#${s.rank}</td>
+        <td><strong>${s.sensor_name}</strong></td>
+        <td>${s.precinct_name}</td>
+        <td><strong>${s.store_viability_index.toFixed(1)}</strong></td>
+        <td>${s.avg_hourly_footfall.toFixed(0)}</td>
+        <td>${s.primary_recommended_tenant}</td>
+        <td>${fmtAUD(s.estimated_annual_turnover_aud)}</td>
+        <td><span class="badge ${alertCls}">${s.cannibalization_alert}</span></td>
+        <td>${s.executive_decision}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function selectScenario(mode, cardEl) {
+  currentScenario = mode;
+  document.querySelectorAll(".scenario-card").forEach(c => c.classList.remove("active"));
+  cardEl.classList.add("active");
+  renderRiskTab();
+}
+
+function renderRiskTab() {
+  const sites = getFilteredSites();
+  const fieldMap = {
+    baseline: { col: "baseline_monthly_turnover_aud", delta: null, title: "Normal Baseline" },
+    weather: { col: "weather_shock_turnover_aud", delta: "weather_shock_delta_pct", title: "Heavy Rain Shock" },
+    holiday: { col: "holiday_surge_turnover_aud", delta: "holiday_surge_delta_pct", title: "Holiday Shopping Surge" },
+    strike: { col: "transit_strike_turnover_aud", delta: "transit_strike_delta_pct", title: "Transit Disruption" }
+  };
+  const cfg = fieldMap[currentScenario];
+
+  const baseSum = sites.reduce((a, b) => a + b.baseline_monthly_turnover_aud, 0);
+  const simSum = sites.reduce((a, b) => a + b[cfg.col], 0);
+  const netDeltaPct = baseSum ? ((simSum - baseSum) / baseSum * 100) : 0;
+  const resilientCnt = sites.filter(s => s.resilience_tier.includes("High")).length;
+  const vulnerableCnt = sites.filter(s => s.resilience_tier.includes("Vulnerable")).length;
+
+  document.getElementById("scenarioKpis").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">Scenario Mode</div>
+      <div class="kpi-val" style="font-size:1.25rem;">${cfg.title}</div>
+      <div class="kpi-sub">Testing ${sites.length} active sites</div>
+    </div>
+    <div class="kpi-card emerald">
+      <div class="kpi-label">Simulated Monthly Sales</div>
+      <div class="kpi-val">${fmtAUD(simSum)}</div>
+      <div class="kpi-sub">Baseline: ${fmtAUD(baseSum)} / month</div>
+    </div>
+    <div class="kpi-card ${netDeltaPct >= 0 ? 'emerald' : 'rose'}">
+      <div class="kpi-label">Net Revenue Impact</div>
+      <div class="kpi-val">${netDeltaPct >= 0 ? '+' : ''}${netDeltaPct.toFixed(1)}%</div>
+      <div class="kpi-sub">${fmtAUD(simSum - baseSum)} monthly shift</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Shock-Resilient / Vulnerable</div>
+      <div class="kpi-val">${resilientCnt} <span style="font-size:0.95rem;color:var(--muted);">vs</span> ${vulnerableCnt}</div>
+      <div class="kpi-sub">All-weather indoor vs exposed nodes</div>
+    </div>
+  `;
+
+  document.getElementById("scenarioTableBody").innerHTML = sites.slice().sort((a, b) => b[cfg.col] - a[cfg.col]).slice(0, 15).map(s => {
+    const pct = cfg.delta ? s[cfg.delta] : 0;
+    const badgeCls = pct > 0 ? "badge-emerald" : (pct < 0 ? "badge-rose" : "badge-slate");
+    return `
+      <tr>
+        <td><strong>${s.sensor_name}</strong></td>
+        <td>${fmtAUD(s.baseline_monthly_turnover_aud)}</td>
+        <td><strong>${fmtAUD(s[cfg.col])}</strong></td>
+        <td><span class="badge ${badgeCls}">${pct > 0 ? '+' : ''}${pct}%</span></td>
+        <td>${s.resilience_tier}</td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("conflictsTableBody").innerHTML = DATA.conflicts.slice(0, 10).map(c => `
+    <tr>
+      <td><strong>${c.sensor_a_name}</strong></td>
+      <td>${c.sensor_b_name}</td>
+      <td>${c.distance_meters}m</td>
+      <td><span class="badge ${c.cannibalization_risk_index >= 65 ? 'badge-rose' : 'badge-gold'}">${c.cannibalization_risk_index}</span></td>
+      <td>${c.risk_tier}</td>
+    </tr>
+  `).join("");
+}
+
+function renderGrowthTab() {
+  const stores = DATA.portfolios.filter(p => p.portfolio_plan === selectedPortfolio);
+  const totalGmv = stores.reduce((a, b) => a + b.estimated_annual_turnover_aud, 0);
+  const meanSvi = stores.length ? stores.reduce((a, b) => a + b.store_viability_index, 0) / stores.length : 0;
+  const precincts = new Set(stores.map(s => s.precinct_name)).size;
+
+  document.getElementById("portfolioKpis").innerHTML = `
+    <div class="kpi-card emerald">
+      <div class="kpi-label">Selected Stores</div>
+      <div class="kpi-val">${stores.length}</div>
+      <div class="kpi-sub">Zero overlap (&ge;350m safe distance)</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Projected Network Sales</div>
+      <div class="kpi-val">${fmtAUD(totalGmv)}</div>
+      <div class="kpi-sub">Combined annual turnover (AUD)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Portfolio Mean SVI</div>
+      <div class="kpi-val">${meanSvi.toFixed(1)}</div>
+      <div class="kpi-sub">Covering ${precincts} distinct CBD precincts</div>
+    </div>
+  `;
+
+  document.getElementById("portfolioTableBody").innerHTML = stores.map(st => `
+    <tr>
+      <td><strong>#${st.store_sequence_rank}</strong></td>
+      <td><strong>${st.sensor_name}</strong></td>
+      <td>${st.precinct_name}</td>
+      <td><span class="badge badge-emerald">${st.store_viability_index.toFixed(1)}</span></td>
+      <td>${Number(st.avg_hourly_footfall).toFixed(0)} pax/hr</td>
+      <td><strong>${fmtAUD(st.estimated_annual_turnover_aud)}</strong></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("whitespaceTableBody").innerHTML = DATA.whitespaceTop.map(w => `
+    <tr>
+      <td><strong>${w.sensor_name}</strong></td>
+      <td>${w.precinct_name}</td>
+      <td><span class="badge badge-emerald">${w.white_space_opportunity_index}</span></td>
+      <td>${w.proximate_competitors_350m} nearby</td>
+      <td>${w.max_overlap_cri}</td>
+    </tr>
+  `).join("");
+
+  const sites = getFilteredSites();
+  document.getElementById("staffingTableBody").innerHTML = sites.slice().sort((a, b) => b.total_daily_staff_hours - a.total_daily_staff_hours).slice(0, 12).map(s => `
+    <tr>
+      <td><strong>${s.sensor_name}</strong></td>
+      <td>${s.morning_shift_fte} / ${s.midday_shift_fte} / ${s.evening_shift_fte} / ${s.late_night_shift_fte}</td>
+      <td><strong>${s.peak_shift_fte} FTE</strong></td>
+      <td>${s.total_daily_staff_hours} hrs</td>
+      <td>${s.staffing_deployment_model}</td>
+    </tr>
+  `).join("");
+}
+
+function renderAll() {
+  renderOverview();
+  renderMap();
+  renderSiteTable();
+  renderRiskTab();
+  renderGrowthTab();
+}
+
+initDropdowns();
+renderAll();
+</script>
+</body>
+</html>
