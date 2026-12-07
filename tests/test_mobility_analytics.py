@@ -5,12 +5,15 @@ Role: Member 3 - Infotact Batch 22.1
 """
 
 import os
+import sys
 import unittest
 import sqlite3
 import pandas as pd
 import json
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
 DB_PATH = os.path.join(BASE_DIR, "data", "processed", "geopulse.db")
 REPORTS_DIR = os.path.join(BASE_DIR, "reports")
 
@@ -326,6 +329,259 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
             data = json.load(f)
         self.assertIn("highest_synergy_pair", data)
         self.assertIn("precinct_tenant_diversity_profiles", data)
+
+    def test_21_shift_staffing_optimizer(self):
+        """Verify shift staffing FTE scheduling and deployment model classifications."""
+        staffing_csv = os.path.join(REPORTS_DIR, "shift_staffing_recommendations.csv")
+        staffing_json = os.path.join(REPORTS_DIR, "staffing_optimization_summary.json")
+
+        self.assertTrue(os.path.exists(staffing_csv), "shift_staffing_recommendations.csv must exist")
+        self.assertTrue(os.path.exists(staffing_json), "staffing_optimization_summary.json must exist")
+
+        df_staff = pd.read_csv(staffing_csv)
+        self.assertIn("morning_shift_fte", df_staff.columns)
+        self.assertIn("peak_shift_fte", df_staff.columns)
+        self.assertIn("total_daily_staff_hours", df_staff.columns)
+        self.assertIn("staffing_deployment_model", df_staff.columns)
+        self.assertEqual(len(df_staff), 58, "Must schedule all 58 active catchment sensors")
+        self.assertTrue((df_staff['peak_shift_fte'] >= 1).all())
+        self.assertTrue((df_staff['total_daily_staff_hours'] > 0).all())
+        self.assertTrue((df_staff['labor_efficiency_score'] >= 0.0).all())
+        self.assertTrue((df_staff['labor_efficiency_score'] <= 100.0).all())
+
+        with open(staffing_json, 'r') as f:
+            summary = json.load(f)
+        self.assertEqual(summary["total_nodes_scheduled"], 58)
+        self.assertIn("precinct_labor_benchmarks", summary)
+
+    def test_22_catchment_saturation_profiler(self):
+        """Verify spatial saturation index, proximate competitor count, and white-space scores."""
+        sat_csv = os.path.join(REPORTS_DIR, "catchment_saturation_index.csv")
+        sat_json = os.path.join(REPORTS_DIR, "white_space_opportunity_summary.json")
+
+        self.assertTrue(os.path.exists(sat_csv), "catchment_saturation_index.csv must exist")
+        self.assertTrue(os.path.exists(sat_json), "white_space_opportunity_summary.json must exist")
+
+        df_sat = pd.read_csv(sat_csv)
+        self.assertIn("proximate_competitors_350m", df_sat.columns)
+        self.assertIn("white_space_opportunity_index", df_sat.columns)
+        self.assertIn("market_saturation_tier", df_sat.columns)
+        self.assertEqual(len(df_sat), 58, "Must profile all 58 active catchment sensors")
+        self.assertTrue((df_sat['white_space_opportunity_index'] >= 0.0).all())
+        self.assertTrue((df_sat['white_space_opportunity_index'] <= 100.0).all())
+        self.assertTrue((df_sat['max_overlap_cri'] >= 0.0).all())
+
+        with open(sat_json, 'r') as f:
+            data = json.load(f)
+        self.assertEqual(data["total_catchments_profiled"], 58)
+        self.assertIn("top_white_space_opportunities", data)
+        self.assertIn("most_saturated_nodes", data)
+
+    def test_23_mid_review_dashboard_assets(self):
+        """Verify unified dashboard loader, interactive HTML dashboard, Streamlit app, and review script."""
+        from src.dashboard_data_loader import load_dashboard_bundle
+
+        bundle = load_dashboard_bundle()
+        sites_df = bundle["sites_df"]
+        self.assertEqual(len(sites_df), 58, "Merged dashboard bundle must include all 58 sensors")
+        for col in (
+            "store_viability_index", "primary_recommended_tenant",
+            "estimated_annual_turnover_aud", "weather_shock_turnover_aud",
+            "peak_shift_fte", "white_space_opportunity_index",
+        ):
+            self.assertIn(col, sites_df.columns)
+
+        dash_html = os.path.join(REPORTS_DIR, "geopulse_mid_review_dashboard.html")
+        self.assertTrue(os.path.exists(dash_html), "geopulse_mid_review_dashboard.html must exist")
+        with open(dash_html, "r", encoding="utf-8") as f:
+            content = f.read()
+        self.assertIn("Flinders La-Swanston St (West)", content)
+        self.assertIn("Heavy Rain Weather Shock", content)
+
+        self.assertTrue(os.path.exists(os.path.join(BASE_DIR, "app.py")), "Streamlit app.py must exist")
+        self.assertTrue(
+            os.path.exists(os.path.join(BASE_DIR, "docs", "MID_REVIEW_PRESENTATION_SCRIPT.md")),
+            "MID_REVIEW_PRESENTATION_SCRIPT.md must exist",
+        )
+
+    def test_24_seasonal_retail_forecast(self):
+        """Verify Q1-Q4 seasonal demand forecasts and swing amplitudes."""
+        forecast_csv = os.path.join(REPORTS_DIR, "seasonal_demand_forecasts.csv")
+        forecast_json = os.path.join(REPORTS_DIR, "seasonal_forecast_summary.json")
+
+        self.assertTrue(os.path.exists(forecast_csv), "seasonal_demand_forecasts.csv must exist")
+        self.assertTrue(os.path.exists(forecast_json), "seasonal_forecast_summary.json must exist")
+
+        df_f = pd.read_csv(forecast_csv)
+        self.assertEqual(len(df_f), 58)
+        for col in ("q1_turnover_aud", "q2_turnover_aud", "q3_turnover_aud", "q4_turnover_aud", "peak_to_trough_swing_pct"):
+            self.assertIn(col, df_f.columns)
+            self.assertTrue((df_f[col] >= 0.0).all())
+
+        with open(forecast_json, "r", encoding="utf-8") as f:
+            summary = json.load(f)
+        self.assertEqual(summary["total_sites_forecasted"], 58)
+        self.assertIn("quarterly_citywide_gmv_aud", summary)
+
+    def test_25_omnichannel_fulfillment_router(self):
+        """Verify omnichannel BOPIS lockers and dark-store micro-fulfillment scoring."""
+        omni_csv = os.path.join(REPORTS_DIR, "omnichannel_fulfillment_nodes.csv")
+        omni_json = os.path.join(REPORTS_DIR, "omnichannel_network_summary.json")
+
+        self.assertTrue(os.path.exists(omni_csv), "omnichannel_fulfillment_nodes.csv must exist")
+        self.assertTrue(os.path.exists(omni_json), "omnichannel_network_summary.json must exist")
+
+        df_o = pd.read_csv(omni_csv)
+        self.assertEqual(len(df_o), 58)
+        for col in ("bopis_suitability_score", "dark_store_suitability_score", "omnichannel_fulfillment_role"):
+            self.assertIn(col, df_o.columns)
+        self.assertTrue((df_o["bopis_suitability_score"].between(0.0, 100.0)).all())
+        self.assertTrue((df_o["dark_store_suitability_score"].between(0.0, 100.0)).all())
+
+        with open(omni_json, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        self.assertEqual(data["total_nodes_classified"], 58)
+        self.assertIn("top_5_bopis_commuter_hubs", data)
+
+    def test_26_lease_roi_payback_calculator(self):
+        """Verify CapEx fit-out modeling, EBITDA margins, and 5-year lease payback."""
+        roi_csv = os.path.join(REPORTS_DIR, "store_roi_payback_analysis.csv")
+        roi_json = os.path.join(REPORTS_DIR, "investment_payback_summary.json")
+
+        self.assertTrue(os.path.exists(roi_csv), "store_roi_payback_analysis.csv must exist")
+        self.assertTrue(os.path.exists(roi_json), "investment_payback_summary.json must exist")
+
+        df_r = pd.read_csv(roi_csv)
+        self.assertEqual(len(df_r), 58)
+        for col in ("fitout_capex_aud", "estimated_annual_ebitda_aud", "payback_period_months", "five_year_lease_npv_aud", "investment_rating"):
+            self.assertIn(col, df_r.columns)
+        self.assertTrue((df_r["fitout_capex_aud"] > 0).all())
+        self.assertTrue((df_r["payback_period_months"] > 0).all())
+
+        with open(roi_json, "r", encoding="utf-8") as f:
+            summary = json.load(f)
+        self.assertEqual(summary["total_sites_evaluated"], 58)
+        self.assertGreater(summary["profitable_sites_count"], 0)
+
+    def test_27_pipeline_audit_validator(self):
+        """Verify end-to-end pipeline deliverables inventory and cross-report reconciliation."""
+        inv_csv = os.path.join(REPORTS_DIR, "analytical_deliverables_inventory.csv")
+        audit_json = os.path.join(REPORTS_DIR, "pipeline_integrity_audit.json")
+
+        self.assertTrue(os.path.exists(inv_csv), "analytical_deliverables_inventory.csv must exist")
+        self.assertTrue(os.path.exists(audit_json), "pipeline_integrity_audit.json must exist")
+
+        df_inv = pd.read_csv(inv_csv)
+        self.assertGreaterEqual(len(df_inv), 13)
+        self.assertTrue((df_inv["audit_status"] == "PASS").all(), "All audited analytical tables must PASS")
+
+        with open(audit_json, "r", encoding="utf-8") as f:
+            audit = json.load(f)
+        self.assertEqual(audit["overall_pipeline_status"], "PASS")
+        self.assertTrue(audit["cross_report_gmv_reconciliation_aud"]["reconciled"])
+
+    def test_28_final_documentation_completeness(self):
+        """Verify final Week 4 executive summary, analytics guide, and dossier artifacts."""
+        final_doc = os.path.join(BASE_DIR, "docs", "WEEK4_FINAL_EXECUTIVE_SUMMARY.md")
+        guide_doc = os.path.join(BASE_DIR, "docs", "MEMBER3_RETAIL_MOBILITY_ANALYTICS_GUIDE.md")
+        dossier_doc = os.path.join(BASE_DIR, "docs", "WEEK2_MID_TERM_EXECUTIVE_DOSSIER.md")
+
+        for doc_path in (final_doc, guide_doc, dossier_doc):
+            self.assertTrue(os.path.exists(doc_path), f"Missing required documentation: {doc_path}")
+
+        with open(final_doc, "r", encoding="utf-8") as f:
+            final_txt = f.read()
+        self.assertIn("151,851,314", final_txt)
+        self.assertIn("28/28", final_txt)
+
+    def test_29_digital_signage_ooh_pricing(self):
+        """Verify DOOH billboard impressions, effective CPM, and annual media valuation."""
+        dooh_csv = os.path.join(REPORTS_DIR, "dooh_signage_valuation.csv")
+        dooh_json = os.path.join(REPORTS_DIR, "dooh_advertising_summary.json")
+
+        self.assertTrue(os.path.exists(dooh_csv), "dooh_signage_valuation.csv must exist")
+        self.assertTrue(os.path.exists(dooh_json), "dooh_advertising_summary.json must exist")
+
+        df_d = pd.read_csv(dooh_csv)
+        self.assertEqual(len(df_d), 58)
+        for col in ("daily_viewable_impressions", "effective_cpm_aud", "estimated_annual_media_value_aud"):
+            self.assertIn(col, df_d.columns)
+            self.assertTrue((df_d[col] > 0).all())
+
+        with open(dooh_json, "r", encoding="utf-8") as f:
+            summary = json.load(f)
+        self.assertEqual(summary["total_media_locations"], 58)
+        self.assertIn("top_5_media_billboard_sites", summary)
+
+    def test_30_pedestrian_congestion_safety(self):
+        """Verify congestion pressure index, burst ratio, and crowd tiers."""
+        cong_csv = os.path.join(REPORTS_DIR, "pedestrian_congestion_risk.csv")
+        safe_json = os.path.join(REPORTS_DIR, "crowd_safety_summary.json")
+
+        self.assertTrue(os.path.exists(cong_csv), "pedestrian_congestion_risk.csv must exist")
+        self.assertTrue(os.path.exists(safe_json), "crowd_safety_summary.json must exist")
+
+        df_c = pd.read_csv(cong_csv)
+        self.assertEqual(len(df_c), 58)
+        for col in ("peak_burst_ratio", "congestion_pressure_score", "crowd_management_tier"):
+            self.assertIn(col, df_c.columns)
+        self.assertTrue(df_c["congestion_pressure_score"].between(0.0, 100.0).all())
+        self.assertTrue((df_c["peak_burst_ratio"] >= 1.0).all())
+
+        with open(safe_json, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        self.assertEqual(data["total_corridors_audited"], 58)
+        self.assertIn("top_5_bottleneck_corridors", data)
+
+    def test_31_sustainability_esg_retail_index(self):
+        """Verify ESG sustainable location scoring and public transit feeder ratios."""
+        esg_csv = os.path.join(REPORTS_DIR, "esg_sustainable_location_scores.csv")
+        esg_json = os.path.join(REPORTS_DIR, "sustainability_esg_summary.json")
+
+        self.assertTrue(os.path.exists(esg_csv), "esg_sustainable_location_scores.csv must exist")
+        self.assertTrue(os.path.exists(esg_json), "sustainability_esg_summary.json must exist")
+
+        df_e = pd.read_csv(esg_csv)
+        self.assertEqual(len(df_e), 58)
+        for col in ("public_transit_feeder_pct", "esg_retail_location_score", "esg_certification_tier"):
+            self.assertIn(col, df_e.columns)
+        self.assertTrue(df_e["esg_retail_location_score"].between(0.0, 100.0).all())
+
+        with open(esg_json, "r", encoding="utf-8") as f:
+            summary = json.load(f)
+        self.assertEqual(summary["total_locations_scored"], 58)
+        self.assertIn("top_5_esg_sustainable_hubs", summary)
+
+    def test_32_integrated_analytics_and_app(self):
+        """Verify unified bundle includes seasonal, omnichannel, ROI, DOOH, safety, and ESG columns."""
+        from src.dashboard_data_loader import load_dashboard_bundle
+
+        bundle = load_dashboard_bundle()
+        sites_df = bundle["sites_df"]
+        self.assertEqual(len(sites_df), 58)
+        for col in (
+            "seasonal_projected_annual_aud",
+            "omnichannel_fulfillment_role",
+            "five_year_lease_npv_aud",
+            "estimated_annual_media_value_aud",
+            "congestion_pressure_score",
+            "esg_retail_location_score",
+        ):
+            self.assertIn(col, sites_df.columns)
+        for key in ("seasonal", "omnichannel", "roi", "dooh", "safety", "esg"):
+            self.assertIn(key, bundle["summaries"])
+
+    def test_33_extended_suite_integrity(self):
+        """Verify refreshed pipeline audit validates all 16 site-level tables cleanly."""
+        inv_csv = os.path.join(REPORTS_DIR, "analytical_deliverables_inventory.csv")
+        audit_json = os.path.join(REPORTS_DIR, "pipeline_integrity_audit.json")
+        df_inv = pd.read_csv(inv_csv)
+        self.assertGreaterEqual(len(df_inv), 16)
+        self.assertTrue((df_inv["audit_status"] == "PASS").all())
+        with open(audit_json, "r", encoding="utf-8") as f:
+            audit = json.load(f)
+        self.assertGreaterEqual(audit["site_level_tables_passed"], 16)
+        self.assertEqual(audit["overall_pipeline_status"], "PASS")
 
 if __name__ == '__main__':
     unittest.main()
