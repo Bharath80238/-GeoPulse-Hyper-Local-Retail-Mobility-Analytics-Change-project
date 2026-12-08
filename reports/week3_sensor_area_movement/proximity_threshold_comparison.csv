@@ -1,0 +1,4 @@
+Threshold_Meters,GPS_Ping_Count,Unique_Devices,Percentage_of_Valid_GPS_Pings
+100,7591,1951,15.182
+250,22658,2000,45.316
+500,34405,2000,68.81

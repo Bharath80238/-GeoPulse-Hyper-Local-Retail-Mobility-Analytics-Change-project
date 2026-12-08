@@ -1,0 +1,10 @@
+Metric,Value
+Valid GPS Records,50000.0
+Valid Sensor Locations,91.0
+Unique GPS Devices,2000.0
+Average Nearest Sensor Distance (Meters),476.50281815416383
+Median Nearest Sensor Distance (Meters),280.08521797665173
+GPS Pings Within 100m,7591.0
+GPS Pings Within 250m,22658.0
+GPS Pings Within 500m,34405.0
+Unique Devices Within 250m,2000.0
