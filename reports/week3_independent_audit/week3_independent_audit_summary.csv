@@ -1,0 +1,6 @@
+file_name,row_count,column_count,missing_cells,duplicate_rows,status
+store_viability_rankings.csv,58,16,0,0,PASS
+pedestrian_catchment_radii.csv,58,16,0,0,PASS
+cross_shopping_affinity_matrix.csv,25,7,0,0,PASS
+store_cannibalization_risk.csv,148,12,0,0,PASS
+catchment_monetization_estimates.csv,58,15,0,0,PASS

@@ -1,0 +1,6 @@
+file_name,row_count,missing_cells,duplicate_rows,range_checks_passed,range_checks_total,range_check_details,status
+store_viability_rankings.csv,58,0,0,5,5,"{'SVI score': True, 'score_volume': True, 'score_stability': True, 'score_weekend_surge': True, 'score_precinct_synergy': True}",PASS
+pedestrian_catchment_radii.csv,58,0,0,2,2,"{'Effective capture': True, 'Gravity accessibility': True}",PASS
+cross_shopping_affinity_matrix.csv,25,0,0,2,2,"{'Forward propensity': True, 'Reverse propensity': True}",PASS
+store_cannibalization_risk.csv,148,0,0,2,2,"{'Risk index': True, 'Distance': True}",PASS
+catchment_monetization_estimates.csv,58,0,0,6,6,"{'monthly_paying_customers': True, 'estimated_monthly_turnover_aud': True, 'estimated_annual_turnover_aud': True, 'sustainable_monthly_rent_aud': True, 'sustainable_annual_rent_aud': True, 'rent_per_sqm_annual_aud': True}",PASS
