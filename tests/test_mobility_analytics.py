@@ -404,5 +404,24 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
             "MID_REVIEW_PRESENTATION_SCRIPT.md must exist",
         )
 
+    def test_24_seasonal_retail_forecast(self):
+        """Verify Q1-Q4 seasonal demand forecasts and swing amplitudes."""
+        forecast_csv = os.path.join(REPORTS_DIR, "seasonal_demand_forecasts.csv")
+        forecast_json = os.path.join(REPORTS_DIR, "seasonal_forecast_summary.json")
+
+        self.assertTrue(os.path.exists(forecast_csv), "seasonal_demand_forecasts.csv must exist")
+        self.assertTrue(os.path.exists(forecast_json), "seasonal_forecast_summary.json must exist")
+
+        df_f = pd.read_csv(forecast_csv)
+        self.assertEqual(len(df_f), 58)
+        for col in ("q1_turnover_aud", "q2_turnover_aud", "q3_turnover_aud", "q4_turnover_aud", "peak_to_trough_swing_pct"):
+            self.assertIn(col, df_f.columns)
+            self.assertTrue((df_f[col] >= 0.0).all())
+
+        with open(forecast_json, "r", encoding="utf-8") as f:
+            summary = json.load(f)
+        self.assertEqual(summary["total_sites_forecasted"], 58)
+        self.assertIn("quarterly_citywide_gmv_aud", summary)
+
 if __name__ == '__main__':
     unittest.main()
