@@ -443,5 +443,25 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
         self.assertEqual(data["total_nodes_classified"], 58)
         self.assertIn("top_5_bopis_commuter_hubs", data)
 
+    def test_26_lease_roi_payback_calculator(self):
+        """Verify CapEx fit-out modeling, EBITDA margins, and 5-year lease payback."""
+        roi_csv = os.path.join(REPORTS_DIR, "store_roi_payback_analysis.csv")
+        roi_json = os.path.join(REPORTS_DIR, "investment_payback_summary.json")
+
+        self.assertTrue(os.path.exists(roi_csv), "store_roi_payback_analysis.csv must exist")
+        self.assertTrue(os.path.exists(roi_json), "investment_payback_summary.json must exist")
+
+        df_r = pd.read_csv(roi_csv)
+        self.assertEqual(len(df_r), 58)
+        for col in ("fitout_capex_aud", "estimated_annual_ebitda_aud", "payback_period_months", "five_year_lease_npv_aud", "investment_rating"):
+            self.assertIn(col, df_r.columns)
+        self.assertTrue((df_r["fitout_capex_aud"] > 0).all())
+        self.assertTrue((df_r["payback_period_months"] > 0).all())
+
+        with open(roi_json, "r", encoding="utf-8") as f:
+            summary = json.load(f)
+        self.assertEqual(summary["total_sites_evaluated"], 58)
+        self.assertGreater(summary["profitable_sites_count"], 0)
+
 if __name__ == '__main__':
     unittest.main()
