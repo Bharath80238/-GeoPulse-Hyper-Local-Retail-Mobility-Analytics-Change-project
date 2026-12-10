@@ -1,0 +1,20 @@
+{
+  "module": "pipeline_audit_validator",
+  "author": "Amit Prajapati (Member 3)",
+  "overall_pipeline_status": "PASS",
+  "site_level_tables_audited": 13,
+  "site_level_tables_passed": 13,
+  "sqlite_warehouse_status": {
+    "database_present": true,
+    "sensor_locations_rows": 91,
+    "hourly_counts_rows": 250000
+  },
+  "cross_report_gmv_reconciliation_aud": {
+    "monetization_total_aud": 228083392.66,
+    "scorecard_total_aud": 228083392.66,
+    "precinct_benchmark_total_aud": 228083392.66,
+    "max_discrepancy_aud": 0.0,
+    "reconciled": true
+  },
+  "total_analytical_csv_json_files": 74
+}

@@ -463,5 +463,22 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
         self.assertEqual(summary["total_sites_evaluated"], 58)
         self.assertGreater(summary["profitable_sites_count"], 0)
 
+    def test_27_pipeline_audit_validator(self):
+        """Verify end-to-end pipeline deliverables inventory and cross-report reconciliation."""
+        inv_csv = os.path.join(REPORTS_DIR, "analytical_deliverables_inventory.csv")
+        audit_json = os.path.join(REPORTS_DIR, "pipeline_integrity_audit.json")
+
+        self.assertTrue(os.path.exists(inv_csv), "analytical_deliverables_inventory.csv must exist")
+        self.assertTrue(os.path.exists(audit_json), "pipeline_integrity_audit.json must exist")
+
+        df_inv = pd.read_csv(inv_csv)
+        self.assertGreaterEqual(len(df_inv), 13)
+        self.assertTrue((df_inv["audit_status"] == "PASS").all(), "All audited analytical tables must PASS")
+
+        with open(audit_json, "r", encoding="utf-8") as f:
+            audit = json.load(f)
+        self.assertEqual(audit["overall_pipeline_status"], "PASS")
+        self.assertTrue(audit["cross_report_gmv_reconciliation_aud"]["reconciled"])
+
 if __name__ == '__main__':
     unittest.main()

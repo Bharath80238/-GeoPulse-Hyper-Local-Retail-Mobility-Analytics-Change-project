@@ -1,0 +1,14 @@
+artifact_file,domain,exists,row_count,column_count,null_critical_count,bounds_valid,file_size_kb,audit_status
+store_viability_rankings.csv,Store Viability Index (SVI),True,58,16,0,True,12.31,PASS
+pedestrian_catchment_radii.csv,Isochrone Catchment Buffers,True,58,16,0,True,9.32,PASS
+master_retail_site_scorecard.csv,Master Executive Site Scorecard,True,58,15,0,True,16.07,PASS
+catchment_monetization_estimates.csv,Turnover & Rent Monetization,True,58,15,0,True,14.77,PASS
+catchment_scenario_simulation.csv,Urban Shock Stress Simulator,True,58,16,0,True,10.69,PASS
+day_night_mobility_profiles.csv,Day-to-Night Activation Profiler,True,58,12,0,True,10.25,PASS
+corridor_pedestrian_velocity.csv,Corridor Street Velocity Model,True,58,9,0,True,9.65,PASS
+rent_sensitivity_simulation.csv,Lease OCR & Rent Sensitivity,True,58,14,0,True,13.3,PASS
+shift_staffing_recommendations.csv,Shift Staffing FTE Scheduler,True,58,14,0,True,11.03,PASS
+catchment_saturation_index.csv,White-Space & Saturation Index,True,58,13,0,True,9.44,PASS
+seasonal_demand_forecasts.csv,Q1-Q4 Seasonal Demand Forecaster,True,58,17,0,True,15.46,PASS
+omnichannel_fulfillment_nodes.csv,BOPIS & Dark-Store Router,True,58,11,0,True,10.65,PASS
+store_roi_payback_analysis.csv,"CapEx, EBITDA & 5-Yr Lease ROI",True,58,13,0,True,11.4,PASS
