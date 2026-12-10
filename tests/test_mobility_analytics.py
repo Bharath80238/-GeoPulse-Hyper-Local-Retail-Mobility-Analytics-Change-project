@@ -423,5 +423,25 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
         self.assertEqual(summary["total_sites_forecasted"], 58)
         self.assertIn("quarterly_citywide_gmv_aud", summary)
 
+    def test_25_omnichannel_fulfillment_router(self):
+        """Verify omnichannel BOPIS lockers and dark-store micro-fulfillment scoring."""
+        omni_csv = os.path.join(REPORTS_DIR, "omnichannel_fulfillment_nodes.csv")
+        omni_json = os.path.join(REPORTS_DIR, "omnichannel_network_summary.json")
+
+        self.assertTrue(os.path.exists(omni_csv), "omnichannel_fulfillment_nodes.csv must exist")
+        self.assertTrue(os.path.exists(omni_json), "omnichannel_network_summary.json must exist")
+
+        df_o = pd.read_csv(omni_csv)
+        self.assertEqual(len(df_o), 58)
+        for col in ("bopis_suitability_score", "dark_store_suitability_score", "omnichannel_fulfillment_role"):
+            self.assertIn(col, df_o.columns)
+        self.assertTrue((df_o["bopis_suitability_score"].between(0.0, 100.0)).all())
+        self.assertTrue((df_o["dark_store_suitability_score"].between(0.0, 100.0)).all())
+
+        with open(omni_json, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        self.assertEqual(data["total_nodes_classified"], 58)
+        self.assertIn("top_5_bopis_commuter_hubs", data)
+
 if __name__ == '__main__':
     unittest.main()
