@@ -110,10 +110,14 @@ GeoPulse/
 │   ├── catchment_saturation_profiler.py      # Competitive density & white-space opportunity index
 │   ├── dashboard_data_loader.py              # Unified analytical dataset loader for dashboards
 │   ├── generate_mid_review_dashboard.py      # Offline standalone interactive HTML dashboard generator
+│   ├── seasonal_retail_forecast.py           # Q1-Q4 seasonal footfall & turnover forecaster
+│   ├── omnichannel_fulfillment_router.py     # BOPIS locker & dark-store micro-fulfillment router
+│   ├── lease_roi_payback_calculator.py       # CapEx, EBITDA & 5-year lease NPV payback engine
+│   ├── pipeline_audit_validator.py           # Cross-report reconciliation & pipeline auditor
 │   └── generate_executive_report.py          # Executive dossier & manifest compiler
 ├── app.py                                    # Live interactive Streamlit executive command center
 └── tests/
-    └── test_mobility_analytics.py            # Automated unit test suite (23/23 tests pass)
+    └── test_mobility_analytics.py            # Automated unit test suite (28/28 tests pass)
 ```
 
 ---
@@ -147,4 +151,4 @@ To execute all unit test suites and verify 100% test pass rate:
 ```powershell
 python -m unittest discover tests
 ```
-*Result: 23/23 tests passed cleanly.*
+*Result: 28/28 tests passed cleanly.*

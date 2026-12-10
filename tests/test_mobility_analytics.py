@@ -480,5 +480,19 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
         self.assertEqual(audit["overall_pipeline_status"], "PASS")
         self.assertTrue(audit["cross_report_gmv_reconciliation_aud"]["reconciled"])
 
+    def test_28_final_documentation_completeness(self):
+        """Verify final Week 4 executive summary, analytics guide, and dossier artifacts."""
+        final_doc = os.path.join(BASE_DIR, "docs", "WEEK4_FINAL_EXECUTIVE_SUMMARY.md")
+        guide_doc = os.path.join(BASE_DIR, "docs", "MEMBER3_RETAIL_MOBILITY_ANALYTICS_GUIDE.md")
+        dossier_doc = os.path.join(BASE_DIR, "docs", "WEEK2_MID_TERM_EXECUTIVE_DOSSIER.md")
+
+        for doc_path in (final_doc, guide_doc, dossier_doc):
+            self.assertTrue(os.path.exists(doc_path), f"Missing required documentation: {doc_path}")
+
+        with open(final_doc, "r", encoding="utf-8") as f:
+            final_txt = f.read()
+        self.assertIn("151,851,314", final_txt)
+        self.assertIn("28/28", final_txt)
+
 if __name__ == '__main__':
     unittest.main()
