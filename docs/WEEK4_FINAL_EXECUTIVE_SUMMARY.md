@@ -49,3 +49,12 @@ Over the four-week GeoPulse delivery cycle, Member 3 designed and validated an e
 - **Interactive Executive Presentation App**: Launch locally via `streamlit run app.py` or offline via `reports/geopulse_mid_review_dashboard.html`.
 - **Panel Presentation Script**: Easy-to-follow panel walkthrough available in `docs/MID_REVIEW_PRESENTATION_SCRIPT.md`.
 - **Test Verification**: Executed `python -m unittest discover tests` — **28/28 tests passing (100%)**.
+
+---
+
+## 4. Extended Spatial Intelligence & Operational Modules Addendum
+
+Following the baseline Week 4 milestone, the GeoPulse analytical suite was expanded with a shared core helper layer (`src/mobility_report_helpers.py`) and **16 operational retail intelligence modules** spanning tourist vs. local cohort profiling, pop-up kiosk placement, night economy hospitality yield, EV micromobility siting, smart BOPIS locker sizing, rent negotiation leverage, dwell monetization, weather contingency playbooks, LISA anchor halo estimation, crowd security patrol rostering, lease renewal downside risk, franchise territory bundling, smart signage lighting optimization, retail category supply-gap detection, step-free accessibility auditing, and a composite executive KPI leaderboard:
+
+- **Audited Site-Level Tables**: Scaled from `16` to **`32/32` passing 58-sensor CSV tables** in `src/pipeline_audit_validator.py` and `src/dashboard_data_loader.py` (`$0.00 AUD` GMV discrepancy across core monetization, scorecard, and precinct benchmarks).
+- **Expanded Verification Suite**: Expanded `tests/test_mobility_analytics.py` from `33` to **`50/50` automated unit tests passing cleanly (`100%`)**.

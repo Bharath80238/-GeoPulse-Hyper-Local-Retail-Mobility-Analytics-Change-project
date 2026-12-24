@@ -116,11 +116,28 @@ GeoPulse/
 │   ├── digital_signage_ooh_pricing.py        # DOOH billboard impressions & CPM valuation
 │   ├── pedestrian_congestion_safety.py       # Crowd bottleneck & queue spillover profiler
 │   ├── sustainability_esg_retail_index.py    # Walkability, transit feeder & ESG scorecard
-│   ├── pipeline_audit_validator.py           # Cross-report reconciliation & pipeline auditor
+│   ├── pipeline_audit_validator.py           # Cross-report reconciliation & 32-table pipeline auditor
+│   ├── mobility_report_helpers.py            # Shared report loader, normalizer & export utilities
+│   ├── tourist_vs_local_cohort_profiler.py   # Tourist vs commuter corridor segmentation
+│   ├── popup_kiosk_placement_scorer.py       # Pop-up kiosk & cart placement suitability
+│   ├── night_economy_hospitality_index.py    # Post-18:00 F&B hospitality yield modeling
+│   ├── ev_micromobility_hub_siting.py        # EV & e-bike dock hub priority siting
+│   ├── click_collect_locker_optimizer.py     # Smart BOPIS parcel locker capacity optimizer
+│   ├── rent_negotiation_leverage_index.py    # Tenant vs landlord lease bargaining leverage
+│   ├── retail_dwell_monetization_matrix.py   # Dwell capture efficiency & 1k pedestrian yield
+│   ├── weather_contingency_retail_planner.py # Wet-day turnover defense & contingency plans
+│   ├── anchor_tenant_spillover_estimator.py  # Anchor LISA halo spillover demand estimation
+│   ├── crowd_security_patrol_scheduler.py    # Peak burst crowd security & patrol roster
+│   ├── retail_lease_renewal_risk_scorer.py   # Multi-year lease renewal downside risk audit
+│   ├── franchise_territory_bundling_engine.py # Multi-unit franchise territory cluster bundling
+│   ├── smart_lighting_energy_optimizer.py    # Storefront & DOOH lighting dimming schedule
+│   ├── retail_category_gap_detector.py       # Precinct retail category supply-gap detector
+│   ├── store_accessibility_inclusion_audit.py # Universal step-free walkway inclusion audit
+│   ├── executive_kpi_leaderboard_generator.py # Multi-pillar composite KPI executive leaderboard
 │   └── generate_executive_report.py          # Executive dossier & manifest compiler
 ├── app.py                                    # Live interactive Streamlit executive command center
 └── tests/
-    └── test_mobility_analytics.py            # Automated unit test suite (33/33 tests pass)
+    └── test_mobility_analytics.py            # Automated unit test suite (50/50 tests pass)
 ```
 
 ---
@@ -154,4 +171,4 @@ To execute all unit test suites and verify 100% test pass rate:
 ```powershell
 python -m unittest discover tests
 ```
-*Result: 33/33 tests passed cleanly.*
+*Result: 50/50 tests passed cleanly across all 32 audited 58-sensor deliverables and core analytics engines.*
