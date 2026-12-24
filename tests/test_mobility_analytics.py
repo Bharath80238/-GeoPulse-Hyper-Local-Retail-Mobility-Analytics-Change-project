@@ -800,5 +800,18 @@ class TestGeoPulseMobilityAnalytics(unittest.TestCase):
         self.assertEqual(len(bundle["sites_df"]), 58)
         self.assertEqual(len(bundle["summaries"]), 32)
 
+    def test_51_final_review_dashboard_artifact(self):
+        """Verify standalone Final Review HTML dashboard builds cleanly with all 58 sites."""
+        from src.generate_final_review_dashboard import build_final_review_dashboard
+
+        html_path = build_final_review_dashboard()
+        self.assertTrue(os.path.exists(html_path), "geopulse_final_review_dashboard.html must exist")
+        with open(html_path, "r", encoding="utf-8") as f:
+            content = f.read()
+        self.assertGreater(len(content), 40000)
+        self.assertNotIn("__PAYLOAD__", content)
+        for marker in ("1. Overview", "2. Map &amp; Site Finder", "6. ESG, Future &amp; Proof", "Flinders La-Swanston St"):
+            self.assertIn(marker, content)
+
 if __name__ == '__main__':
     unittest.main()

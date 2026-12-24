@@ -83,7 +83,7 @@ def load_dashboard_bundle():
             "sensor_id", "public_transit_feeder_pct", "esg_retail_location_score", "esg_certification_tier",
         ]),
         ("tourist_local_cohort_profiles.csv", [
-            "sensor_id", "tourist_leisure_index", "cohort_classification",
+            "sensor_id", "tourist_leisure_index", "local_commuter_share_pct", "cohort_classification",
         ]),
         ("popup_kiosk_suitability.csv", [
             "sensor_id", "popup_kiosk_suitability_score", "recommended_popup_tier",
